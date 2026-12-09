@@ -1,0 +1,2 @@
+/* kosong */
+window.SNAPSHOTS = {};
