@@ -1,0 +1,26 @@
+ANALISIS PENOLAKAN REVISI UU KPK 2019 - WEBSITE OFFLINE
+
+Cara membuka
+  Ekstrak folder ini, lalu klik dua kali index.html (Chrome, Edge, Firefox).
+  Semua font, gambar, dan gaya sudah ada di dalam folder, jadi situs tampil
+  tanpa internet. Hanya saat tautan sumber diklik, internet dibutuhkan.
+
+Preview tautan
+  Setiap tautan tampil sebagai kartu (media, judul, domain, aktor terkait).
+  Agar kartu memuat thumbnail dan deskripsi ASLI dari tiap berita:
+    1. Sambungkan komputer ke internet.
+    2. Jalankan di terminal, di dalam folder ini:  python3 fetch_previews.py
+    3. Buka ulang index.html. Gambar tersimpan lokal di folder previews/.
+  Tautan yang diblokir situs akan tetap tampil sebagai kartu bergaya bawaan.
+  Skrip ini aman dijalankan ulang kapan saja.
+
+Sumber tertanam di halaman
+  Setiap sumber tampil sebagai bingkai kecil langsung di bagiannya.
+  - Tab "Situs": situs aslinya (butuh internet). Banyak situs berita menolak
+    ditampilkan di dalam halaman lain; jika kosong, pakai tab "Teks".
+  - Tab "Teks": isi artikel tersimpan lokal, bisa dibaca OFFLINE. Terisi
+    setelah fetch_previews.py dijalankan sekali.
+  - Tombol "Perbesar" membuka bingkai versi besar; "Tab baru" membuka situsnya.
+
+Mengubah isi
+  Teks ada di index.html. Daftar tautan ada di data.js.

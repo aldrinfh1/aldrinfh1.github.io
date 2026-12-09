@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Penolakan Revisi UU KPK 2019</title>
+<meta name="description" content="Analisis peran dan sikap aktor infrastruktur politik dalam penolakan revisi UU KPK tahun 2019.">
+<style>
+@font-face{font-family:"Anton";src:url("fonts/Anton-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+:root{
+  --ink:#15110F; --ink2:#2A2321; --red:#C8102E; --red-on-dark:#E8445B;
+  --paper:#F3EFE7; --sand:#E4DCCB; --line:#D9D0BE; --muted:#6E655B; --blue:#1A4FA3;
+  --white:#fff;
+  --gutter:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Poppins",system-ui,sans-serif;font-size:1.125rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+.display{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:.005em}
+.eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.dark .eyebrow,.hero .eyebrow{color:var(--red-on-dark)}
+p{margin:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(21,17,15,.94);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none}
+.brand b{color:var(--red-on-dark)}
+.top nav{display:flex;gap:22px}
+.top nav a{font-size:.8rem;color:#d9d0be;text-decoration:none;font-weight:500}
+.top nav a:hover{color:#fff}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+@media(max-width:760px){.top nav{display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;display:grid;grid-template-columns:1.12fr .88fr;min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+.hero-text{padding:clamp(40px,8vw,96px) var(--gutter) clamp(40px,6vw,72px);display:flex;flex-direction:column;justify-content:center;max-width:760px;margin-left:auto;width:100%}
+.hero h1{font-size:clamp(2.7rem,5.9vw,5.4rem);margin:22px 0 26px}
+.hero .tag{font-size:1.15rem;color:#d9d0be;margin-bottom:28px}
+.team b{display:block;font-size:1rem;margin-bottom:6px}
+.team ul{list-style:none;margin:0;padding:0;color:#d9d0be;font-weight:500}
+.team li{padding-left:18px;position:relative;font-size:.98rem}
+.team li:before{content:"";position:absolute;left:2px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--red-on-dark)}
+.hero-img{position:relative;min-height:340px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(21,17,15,0) 22%)}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-img{order:-1;min-height:46vw;max-height:320px}
+  .hero-img:after{background:linear-gradient(180deg,rgba(21,17,15,0) 55%,var(--ink) 100%)}
+  .hero-text{max-width:none}
+}
+
+/* background */
+.bg{background:#FBF9F4;padding:clamp(56px,8vw,96px) 0 clamp(48px,6vw,80px)}
+.sec-title{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+.bg-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,64px);margin-top:34px;align-items:start}
+.bg-grid p{font-size:1.15rem;line-height:1.65}
+.bg-grid p+p{color:var(--muted);margin-top:14px}
+.focus{background:var(--red);color:#fff;padding:26px 28px}
+.focus .eyebrow{color:#fff;margin-bottom:10px}
+.focus p{font-size:1.15rem;line-height:1.55;color:#fff;margin:0}
+.tiles-h{margin:56px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tile{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px 10px;text-decoration:none;font-weight:700;font-size:.92rem;line-height:1.3;border-bottom:3px solid transparent;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--red);transform:translateY(-3px)}
+.tile img{width:44px;height:44px}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)}.bg-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* actors */
+.actor{padding-top:clamp(48px,7vw,88px);border-top:16px solid var(--ink);position:relative}
+.actor.a0{background:#E9E1D0}
+.actor.a0 .analysis{background:var(--ink);color:#fff}
+.actor.a0 .analysis .eyebrow{color:var(--red-on-dark)}
+.actor.a0 .seg-bar i:not(.on){background:#cfc5ae}
+.actor.a1{background:var(--paper)}
+.actor.a1 .analysis{background:var(--sand)}
+.actor::before{content:attr(data-n);position:absolute;right:var(--gutter);top:34px;font-family:"Anton",Impact,sans-serif;font-size:clamp(5rem,14vw,11rem);line-height:1;color:rgba(21,17,15,.06);pointer-events:none}
+.actor-top{display:flex;justify-content:space-between;align-items:center}
+.pg{display:none;font-size:.78rem;color:var(--muted)}
+.seg-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:14px 0 clamp(26px,4vw,44px)}
+.seg-bar i{height:4px;background:var(--line)}
+.seg-bar i.on{background:var(--red)}
+.actor-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.actor-head .display{font-size:clamp(2.4rem,6vw,4.6rem)}
+.sub{color:var(--muted);margin-top:12px;font-size:1rem}
+.ico{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ico img{width:32px;height:32px;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.cols>div{background:#fff;padding:24px 28px;border-left:5px solid var(--red)}
+.cols .eyebrow{margin-bottom:8px}
+.cols p{font-size:1.2rem;line-height:1.5;padding:2px 0}
+.analysis{background:var(--sand);margin-top:clamp(36px,5vw,56px);padding:30px 0 34px}
+.analysis .eyebrow{margin-bottom:8px}
+.analysis p{font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.5;max-width:60ch}
+.srcline{font-size:.82rem;color:var(--muted);margin:22px 0 4px}
+.cards-h{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:26px 0 12px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.fig{background:#fff;padding:20px 24px}
+.fig strong{display:block;font-size:1.1rem}
+.fig span{display:block;color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:2px}
+@media(max-width:760px){.cols,.figs{grid-template-columns:1fr}.ico{width:52px;height:52px}.ico img{width:26px;height:26px}}
+
+/* link cards (preview) */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:clamp(40px,6vw,72px)}
+.lc{display:flex;flex-direction:column;background:#fff;text-decoration:none;color:var(--ink);border:1px solid var(--line);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+.lc:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(21,17,15,.5);border-color:var(--red)}
+.lc-thumb{position:relative;aspect-ratio:16/8.5;background:var(--ink) center/cover no-repeat;display:flex;align-items:flex-end;padding:14px 16px;overflow:hidden}
+.lc-thumb:before{content:"";position:absolute;right:-30px;top:-10px;width:120px;height:200%;background:var(--red);transform:rotate(18deg);opacity:.9}
+.lc-thumb:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--red)}
+.lc-outlet{position:relative;z-index:1;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:1.55rem;line-height:1.05;color:#fff;max-width:75%}
+.lc-tag{position:absolute;z-index:1;left:16px;top:12px;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-on-dark);background:rgba(21,17,15,.0)}
+.lc-thumb.has-img:before{display:none}
+.lc-thumb.has-img .lc-outlet{display:none}
+.lc-thumb.has-img .lc-tag{background:var(--ink);color:#fff;padding:3px 8px;left:12px;top:12px}
+.lc-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.lc-src{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lc-title{font-size:1rem;line-height:1.4}
+.lc-desc{font-size:.85rem;color:var(--muted);line-height:1.5}
+.lc-open-unused:before{content:"Baca di sini · ";font-weight:500;color:var(--muted)}
+.lc-open{margin-top:auto;padding-top:8px;font-size:.8rem;font-weight:700;color:var(--red);display:inline-flex;align-items:center;gap:6px}
+
+
+/* embedded sources */
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.em{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.em-h{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:12px 14px;background:var(--ink);color:#fff}
+.em-ttl{min-width:0}
+.em-o{display:block;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red-on-dark)}
+.em-ttl strong{display:block;font-size:.88rem;line-height:1.35;margin-top:2px}
+.em-c{display:block;font-size:.72rem;color:#cfc8bd;margin-top:2px}
+.em-tabs{display:flex;flex:none}
+.em-tabs button,.em-f button{font:inherit;font-size:.72rem;font-weight:700;border:0;cursor:pointer;padding:6px 10px;background:#3a322e;color:#fff}
+.em-tabs button[aria-selected=true]{background:var(--red)}
+.em-b{position:relative;flex:1;min-height:340px;background:#fff;border-top:3px solid var(--red)}
+.em-b iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.em-txt{position:absolute;inset:0;overflow:auto;padding:14px 16px;background:var(--paper);font-size:.9rem;line-height:1.65}
+.em-txt p{margin:0 0 .8em}
+.em-txt .none{border-left:4px solid var(--red);background:#fff;padding:12px 14px;font-size:.85rem;line-height:1.55}
+.em-txt code{background:var(--sand);padding:1px 5px;font-size:.9em}
+.em .em-f{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;font-size:.72rem;color:var(--muted);border-top:1px solid var(--line)}
+.em .em-f span:last-child{display:flex;gap:8px;align-items:center}
+.em-f button{background:var(--sand);color:var(--ink)}
+.em-f a{font-weight:700;color:var(--red);text-decoration:none;padding:6px 4px}
+
+/* references */
+.refs{background:var(--paper);padding:clamp(56px,8vw,96px) 0;border-top:16px solid var(--ink)}
+.refs-note{color:var(--muted);margin-top:12px;max-width:62ch;font-size:.95rem}
+.refs-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px clamp(24px,5vw,72px);margin-top:40px}
+.refgrp ul{list-style:none;margin:8px 0 0;padding:0}
+.refgrp li+li{margin-top:2px}
+.pname{font-size:.95rem;margin:14px 0 2px}
+.ref{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:0;padding:10px 12px;margin:0 -12px;text-decoration:none;transition:background .12s}
+.ref:hover{background:#fff}
+.ref-o{grid-row:1/3;align-self:start;margin-top:3px;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 7px;min-width:62px;text-align:center}
+.ref-t{font-size:.95rem;line-height:1.4;font-weight:500;color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ref-d{font-size:.74rem;color:var(--muted)}
+@media(max-width:860px){.refs-grid{grid-template-columns:1fr}}
+
+/* conclusion */
+.dark{border-top:16px solid var(--red);background:var(--ink);color:#fff;padding:clamp(56px,8vw,96px) 0}
+.dark .sec-title{color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+.cc{background:var(--ink2);display:flex;gap:16px;align-items:center;padding:20px 22px}
+.cc .ico{width:52px;height:52px}
+.cc .ico img{width:26px;height:26px}
+.cc strong{display:block;font-size:1rem;line-height:1.3}
+.cc span{display:block;font-size:.88rem;color:#cfc8bd;line-height:1.45;margin-top:3px}
+.msg{margin-top:44px}
+.msg .eyebrow{margin-bottom:10px}
+.msg p{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.5;max-width:56ch}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cgrid{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#a89f93;font-size:.8rem;padding:0 0 36px}
+footer .wrap{border-top:1px solid #3a322e;padding-top:22px}
+
+
+
+/* analysis: kotak kecil terpisah */
+.actor .analysis,.actor.a0 .analysis,.actor.a1 .analysis{background:none;color:var(--ink);padding:0;margin-top:34px}
+.analysis .abox{background:#fff;border-left:6px solid var(--red);padding:18px 24px 20px;max-width:640px;box-shadow:0 10px 24px -18px rgba(21,17,15,.45)}
+.actor.a0 .analysis .eyebrow{color:var(--red)}
+.analysis .abox .eyebrow{margin-bottom:6px}
+.analysis .abox p{font-size:1.02rem;line-height:1.6;max-width:none}
+
+/* reader panel */
+.rv{position:fixed;inset:0;z-index:100;display:none;background:rgba(21,17,15,.72);padding:clamp(0px,2.5vw,28px)}
+.rv.open{display:flex}
+.rv-box{margin:auto;width:min(1240px,100%);height:100%;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.rv-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--ink);color:#fff;flex-wrap:wrap}
+.rv-ttl{flex:1;min-width:200px}
+.rv-ttl small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-on-dark)}
+.rv-ttl strong{display:block;font-size:.98rem;line-height:1.35}
+.rv-tabs{display:flex;gap:4px}
+.rv-tabs button,.rv-act,.rv-x{font:inherit;font-size:.82rem;font-weight:700;border:0;cursor:pointer;padding:9px 14px;background:#3a322e;color:#fff}
+.rv-tabs button[aria-selected=true]{background:var(--red)}
+.rv-act{background:#fff;color:var(--ink);text-decoration:none}
+.rv-x{background:transparent;font-size:1.4rem;line-height:1;padding:4px 10px}
+.rv-hint{background:var(--sand);font-size:.82rem;padding:8px 18px;color:var(--ink)}
+.rv-body{position:relative;flex:1;min-height:0;background:#fff}
+.rv-body iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.rv-txt{position:absolute;inset:0;overflow:auto;padding:clamp(18px,4vw,48px);background:var(--paper)}
+.rv-txt article{max-width:70ch;margin:0 auto}
+.rv-txt h3{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;text-transform:uppercase;margin:0 0 18px}
+.rv-txt p{margin:0 0 1em;font-size:1.08rem;line-height:1.75}
+.rv-txt .none{background:#fff;border-left:5px solid var(--red);padding:20px 24px}
+.rv-txt code{background:var(--sand);padding:2px 6px;font-size:.9em}
+[hidden]{display:none!important}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#atas">KPK <b>·</b> 2019</a>
+    <nav aria-label="Navigasi">
+      <a href="#latar">Latar</a><a href="#partai">Aktor</a><a href="#pustaka">Pustaka</a><a href="#kesimpulan">Kesimpulan</a>
+    </nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main id="atas">
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Analisis kasus &nbsp;·&nbsp; 2019</span>
+    <h1 class="display">Analisis kasus<br>penolakan revisi<br>UU KPK tahun 2019</h1>
+    <p class="tag">Peran dan sikap aktor infrastruktur politik</p>
+    <div class="team">
+      <b>Kelompok 4:</b>
+      <ul>
+        <li>Aldrin Fahrul Hidayat (25312332)</li>
+        <li>Nadia Eka Nartika Sari (25312323)</li>
+        <li>Luthfia Ranggi Nastiti (25312313)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hero-img"><img src="assets/hero.webp" alt="Siluet massa mahasiswa membawa bendera dan keranda di depan gedung berpilar, langit merah" width="980" height="1311"></div>
+</section>
+
+<section class="bg" id="latar">
+  <div class="wrap">
+    <h2 class="display sec-title">Latar belakang kasus</h2>
+    <div class="bg-grid">
+      <div>
+        <p>Penolakan revisi UU KPK tahun 2019 adalah gerakan masyarakat untuk menyampaikan aspirasi terhadap kebijakan pemerintah dan DPR.</p>
+        <p>Mahasiswa, akademisi, dan masyarakat sipil khawatir revisi tersebut melemahkan independensi serta kewenangan KPK dalam memberantas korupsi.</p>
+      </div>
+      <div class="focus"><span class="eyebrow">Fokus analisis</span><p>Peran aktor infrastruktur politik dalam kasus ini, lengkap dengan sumber pemberitaan.</p></div>
+    </div>
+    <span class="eyebrow tiles-h">Aktor yang dianalisis</span>
+    <div class="tiles"><a class="tile" href="#partai"><img src="assets/icon2.png" alt="" width="44" height="44"><span>Partai Politik</span></a><a class="tile" href="#penekan"><img src="assets/icon3.png" alt="" width="44" height="44"><span>Kelompok Penekan</span></a><a class="tile" href="#kepentingan"><img src="assets/icon4.png" alt="" width="44" height="44"><span>Kelompok Kepentingan</span></a><a class="tile" href="#media"><img src="assets/icon5.png" alt="" width="44" height="44"><span>Media Massa</span></a><a class="tile" href="#masyarakat"><img src="assets/icon6.png" alt="" width="44" height="44"><span>Tokoh Masyarakat</span></a><a class="tile" href="#publik"><img src="assets/icon7.png" alt="" width="44" height="44"><span>Tokoh Publik</span></a></div>
+  </div>
+</section>
+
+
+<section class="actor a1" data-n="01" id="partai">
+  <div class="wrap">
+    <div class="actor-top"><span class="eyebrow">Aktor 1 dari 6</span><span class="pg">3/9</span></div>
+    <div class="seg-bar" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="actor-head">
+      <div><h2 class="display">Partai Politik</h2><p class="sub">Political Parties</p></div>
+      <span class="ico"><img src="assets/icon2.png" alt="" width="40" height="40"></span>
+    </div>
+    <div class="cols">
+      <div><span class="eyebrow">Peran dalam kasus</span><p>Pengambil keputusan di parlemen</p></div>
+      <div><span class="eyebrow">Sikap di DPR</span><p>Fraksi DPR menyetujui revisi</p><p>Ada kritik dan penolakan publik</p><p>Perlu menampung aspirasi</p></div>
+    </div>
+  </div>
+  <div class="analysis"><div class="wrap"><div class="abox"><span class="eyebrow">Analisis</span><p>Partai perlu mendengar suara masyarakat, bukan hanya memutuskan di parlemen.</p></div></div></div>
+  <div class="wrap">
+    <p class="srcline">Sumber: ANTARA, Putusan MK No. 73/PUU-XVII/2019</p>
+    <h3 class="cards-h">Sumber pemberitaan (tertanam)</h3>
+    <div class="cards">
+<article class="em" data-url="https://www.antaranews.com/berita/1066072/baleg-dpr-setujui-revisi-ruu-kpk-menjadi-uu" data-title="Baleg DPR Setujui Revisi RUU KPK Menjadi UU" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Baleg DPR Setujui Revisi RUU KPK Menjadi UU</strong><span class="em-c">Sumber untuk: Partai Politik</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/berita/1066072/baleg-dpr-setujui-revisi-ruu-kpk-menjadi-uu" title="Baleg DPR Setujui Revisi RUU KPK Menjadi UU" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/berita/1066072/baleg-dpr-setujui-revisi-ruu-kpk-menjadi-uu" data-title="Baleg DPR Setujui Revisi RUU KPK Menjadi UU" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/berita/1066072/baleg-dpr-setujui-revisi-ruu-kpk-menjadi-uu" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.antaranews.com/berita/1066528/seluruh-fraksi-dpr-sepakat-bawa-revisi-uu-kpk-ke-paripurna" data-title="Seluruh Fraksi DPR Sepakat Bawa Revisi UU KPK ke Paripurna" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Seluruh Fraksi DPR Sepakat Bawa Revisi UU KPK ke Paripurna</strong><span class="em-c">Sumber untuk: Partai Politik</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/berita/1066528/seluruh-fraksi-dpr-sepakat-bawa-revisi-uu-kpk-ke-paripurna" title="Seluruh Fraksi DPR Sepakat Bawa Revisi UU KPK ke Paripurna" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/berita/1066528/seluruh-fraksi-dpr-sepakat-bawa-revisi-uu-kpk-ke-paripurna" data-title="Seluruh Fraksi DPR Sepakat Bawa Revisi UU KPK ke Paripurna" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/berita/1066528/seluruh-fraksi-dpr-sepakat-bawa-revisi-uu-kpk-ke-paripurna" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_7836.pdf" data-title="Putusan Mahkamah Konstitusi Nomor 73/PUU-XVII/2019" data-outlet="Mahkamah Konstitusi">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">Mahkamah Konstitusi &middot; PDF</span><strong>Putusan Mahkamah Konstitusi Nomor 73/PUU-XVII/2019</strong><span class="em-c">Sumber untuk: Partai Politik</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_7836.pdf" title="Putusan Mahkamah Konstitusi Nomor 73/PUU-XVII/2019" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>s.mkri.id</span><span><button type="button" class="em-zoom" data-url="https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_7836.pdf" data-title="Putusan Mahkamah Konstitusi Nomor 73/PUU-XVII/2019" data-outlet="Mahkamah Konstitusi">Perbesar</button><a href="https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_7836.pdf" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="actor a0" data-n="02" id="penekan">
+  <div class="wrap">
+    <div class="actor-top"><span class="eyebrow">Aktor 2 dari 6</span><span class="pg">4/9</span></div>
+    <div class="seg-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="actor-head">
+      <div><h2 class="display">Kelompok Penekan</h2><p class="sub">Pressure Group</p></div>
+      <span class="ico"><img src="assets/icon3.png" alt="" width="40" height="40"></span>
+    </div>
+    <div class="cols">
+      <div><span class="eyebrow">Pelaku</span><p>Mahasiswa</p><p>Organisasi masyarakat sipil</p><p>Aktivis antikorupsi</p></div>
+      <div><span class="eyebrow">Bentuk tindakan</span><p>Demonstrasi di depan gedung DPR</p><p>Menyampaikan tuntutan penolakan</p><p>Kritik lewat media sosial</p></div>
+    </div>
+  </div>
+  <div class="analysis"><div class="wrap"><div class="abox"><span class="eyebrow">Analisis</span><p>Demonstrasi menjadi kontrol sosial agar pemerintah tidak memutuskan secara sepihak.</p></div></div></div>
+  <div class="wrap">
+    <p class="srcline">Sumber: detikNews, CNN Indonesia, ANTARA</p>
+    <h3 class="cards-h">Sumber pemberitaan (tertanam)</h3>
+    <div class="cards">
+<article class="em" data-url="https://news.detik.com/berita-jawa-barat/d-4709942/tolak-revisi-uu-kpk-mahasiswa-bandung-bawa-keranda-hitam" data-title="Tolak Revisi UU KPK, Mahasiswa Bandung Bawa Keranda Hitam" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>Tolak Revisi UU KPK, Mahasiswa Bandung Bawa Keranda Hitam</strong><span class="em-c">Sumber untuk: Kelompok Penekan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita-jawa-barat/d-4709942/tolak-revisi-uu-kpk-mahasiswa-bandung-bawa-keranda-hitam" title="Tolak Revisi UU KPK, Mahasiswa Bandung Bawa Keranda Hitam" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita-jawa-barat/d-4709942/tolak-revisi-uu-kpk-mahasiswa-bandung-bawa-keranda-hitam" data-title="Tolak Revisi UU KPK, Mahasiswa Bandung Bawa Keranda Hitam" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita-jawa-barat/d-4709942/tolak-revisi-uu-kpk-mahasiswa-bandung-bawa-keranda-hitam" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" data-title="Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita" data-outlet="CNN Indonesia">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">CNN Indonesia &middot; Berita</span><strong>Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita</strong><span class="em-c">Sumber untuk: Kelompok Penekan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" title="Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>cnnindonesia.com</span><span><button type="button" class="em-zoom" data-url="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" data-title="Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita" data-outlet="CNN Indonesia">Perbesar</button><a href="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" data-title="Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial</strong><span class="em-c">Sumber untuk: Kelompok Penekan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" title="Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" data-title="Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.cnnindonesia.com/nasional/20190923125205-20-432965/demo-mahasiswa-tolak-revisi-uu-kpk-di-kepri-ricuh/" data-title="Demo Mahasiswa Tolak Revisi UU KPK di Kepri Ricuh" data-outlet="CNN Indonesia">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">CNN Indonesia &middot; Berita</span><strong>Demo Mahasiswa Tolak Revisi UU KPK di Kepri Ricuh</strong><span class="em-c">Sumber untuk: Kelompok Penekan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.cnnindonesia.com/nasional/20190923125205-20-432965/demo-mahasiswa-tolak-revisi-uu-kpk-di-kepri-ricuh/" title="Demo Mahasiswa Tolak Revisi UU KPK di Kepri Ricuh" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>cnnindonesia.com</span><span><button type="button" class="em-zoom" data-url="https://www.cnnindonesia.com/nasional/20190923125205-20-432965/demo-mahasiswa-tolak-revisi-uu-kpk-di-kepri-ricuh/" data-title="Demo Mahasiswa Tolak Revisi UU KPK di Kepri Ricuh" data-outlet="CNN Indonesia">Perbesar</button><a href="https://www.cnnindonesia.com/nasional/20190923125205-20-432965/demo-mahasiswa-tolak-revisi-uu-kpk-di-kepri-ricuh/" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="actor a1" data-n="03" id="kepentingan">
+  <div class="wrap">
+    <div class="actor-top"><span class="eyebrow">Aktor 3 dari 6</span><span class="pg">5/9</span></div>
+    <div class="seg-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="actor-head">
+      <div><h2 class="display">Kelompok Kepentingan</h2><p class="sub">Interest Group</p></div>
+      <span class="ico"><img src="assets/icon4.png" alt="" width="40" height="40"></span>
+    </div>
+    <div class="cols">
+      <div><span class="eyebrow">Pelaku</span><p>ICW (Indonesia Corruption Watch)</p><p>Akademisi</p><p>Organisasi masyarakat sipil antikorupsi</p></div>
+      <div><span class="eyebrow">Bentuk tindakan</span><p>Mengkritik isi revisi UU KPK</p><p>Memberi kajian ke pemerintah &amp; DPR</p><p>Menjaga independensi KPK</p></div>
+    </div>
+  </div>
+  <div class="analysis"><div class="wrap"><div class="abox"><span class="eyebrow">Analisis</span><p>Mereka memberi masukan berbasis keahlian agar kebijakan tidak hanya menguntungkan pihak tertentu.</p></div></div></div>
+  <div class="wrap">
+    <p class="srcline">Sumber: CNN Indonesia, detikNews, ANTARA, ICW</p>
+    <h3 class="cards-h">Sumber pemberitaan (tertanam)</h3>
+    <div class="cards">
+<article class="em" data-url="https://www.cnnindonesia.com/nasional/20190905200207-12-427957/icw-sebut-dpr-berupaya-lemahkan-kpk-lewat-revisi-uu/" data-title="ICW Sebut DPR Berupaya Lemahkan KPK Lewat Revisi UU" data-outlet="CNN Indonesia">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">CNN Indonesia &middot; Berita</span><strong>ICW Sebut DPR Berupaya Lemahkan KPK Lewat Revisi UU</strong><span class="em-c">Sumber untuk: Kelompok Kepentingan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.cnnindonesia.com/nasional/20190905200207-12-427957/icw-sebut-dpr-berupaya-lemahkan-kpk-lewat-revisi-uu/" title="ICW Sebut DPR Berupaya Lemahkan KPK Lewat Revisi UU" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>cnnindonesia.com</span><span><button type="button" class="em-zoom" data-url="https://www.cnnindonesia.com/nasional/20190905200207-12-427957/icw-sebut-dpr-berupaya-lemahkan-kpk-lewat-revisi-uu/" data-title="ICW Sebut DPR Berupaya Lemahkan KPK Lewat Revisi UU" data-outlet="CNN Indonesia">Perbesar</button><a href="https://www.cnnindonesia.com/nasional/20190905200207-12-427957/icw-sebut-dpr-berupaya-lemahkan-kpk-lewat-revisi-uu/" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://news.detik.com/berita/d-4698021/koalisi-masyarakat-sipil-minta-jokowi-tolak-revisi-uu-kpk" data-title="Koalisi Masyarakat Sipil Minta Jokowi Tolak Revisi UU KPK" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>Koalisi Masyarakat Sipil Minta Jokowi Tolak Revisi UU KPK</strong><span class="em-c">Sumber untuk: Kelompok Kepentingan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita/d-4698021/koalisi-masyarakat-sipil-minta-jokowi-tolak-revisi-uu-kpk" title="Koalisi Masyarakat Sipil Minta Jokowi Tolak Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita/d-4698021/koalisi-masyarakat-sipil-minta-jokowi-tolak-revisi-uu-kpk" data-title="Koalisi Masyarakat Sipil Minta Jokowi Tolak Revisi UU KPK" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita/d-4698021/koalisi-masyarakat-sipil-minta-jokowi-tolak-revisi-uu-kpk" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.antaranews.com/berita/1051220/koalisi-masyarakat-sipil-desak-presiden-tolak-upaya-pelemahan-kpk" data-title="Koalisi Masyarakat Sipil Desak Presiden Tolak Upaya Pelemahan KPK" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Koalisi Masyarakat Sipil Desak Presiden Tolak Upaya Pelemahan KPK</strong><span class="em-c">Sumber untuk: Kelompok Kepentingan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/berita/1051220/koalisi-masyarakat-sipil-desak-presiden-tolak-upaya-pelemahan-kpk" title="Koalisi Masyarakat Sipil Desak Presiden Tolak Upaya Pelemahan KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/berita/1051220/koalisi-masyarakat-sipil-desak-presiden-tolak-upaya-pelemahan-kpk" data-title="Koalisi Masyarakat Sipil Desak Presiden Tolak Upaya Pelemahan KPK" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/berita/1051220/koalisi-masyarakat-sipil-desak-presiden-tolak-upaya-pelemahan-kpk" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://antikorupsi.org/sites/default/files/dokumen/laporan_akhir_tahun_icw_2019_web.pdf" data-title="Laporan Akhir Tahun 2019" data-outlet="ICW">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ICW &middot; PDF</span><strong>Laporan Akhir Tahun 2019</strong><span class="em-c">Sumber untuk: Kelompok Kepentingan</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://antikorupsi.org/sites/default/files/dokumen/laporan_akhir_tahun_icw_2019_web.pdf" title="Laporan Akhir Tahun 2019" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antikorupsi.org</span><span><button type="button" class="em-zoom" data-url="https://antikorupsi.org/sites/default/files/dokumen/laporan_akhir_tahun_icw_2019_web.pdf" data-title="Laporan Akhir Tahun 2019" data-outlet="ICW">Perbesar</button><a href="https://antikorupsi.org/sites/default/files/dokumen/laporan_akhir_tahun_icw_2019_web.pdf" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="actor a0" data-n="04" id="media">
+  <div class="wrap">
+    <div class="actor-top"><span class="eyebrow">Aktor 4 dari 6</span><span class="pg">6/9</span></div>
+    <div class="seg-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div>
+    <div class="actor-head">
+      <div><h2 class="display">Media Massa</h2><p class="sub">Mass Media</p></div>
+      <span class="ico"><img src="assets/icon5.png" alt="" width="40" height="40"></span>
+    </div>
+    <div class="cols">
+      <div><span class="eyebrow">Media yang memberitakan</span><p>Kompas</p><p>CNN Indonesia</p><p>detikNews</p><p>BBC Indonesia</p><p>ANTARA</p></div>
+      <div><span class="eyebrow">Isi pemberitaan</span><p>Perkembangan demonstrasi mahasiswa</p><p>Alasan masyarakat menolak revisi</p><p>Tanggapan pemerintah dan DPR</p></div>
+    </div>
+  </div>
+  <div class="analysis"><div class="wrap"><div class="abox"><span class="eyebrow">Analisis</span><p>Pemberitaan berimbang membuat publik tahu berbagai sudut pandang.</p></div></div></div>
+  <div class="wrap">
+    <p class="srcline">Sumber: BBC News Indonesia, ANTARA, detikNews, CNN Indonesia</p>
+    <h3 class="cards-h">Sumber pemberitaan (tertanam)</h3>
+    <div class="cards">
+<article class="em" data-url="https://bbcinsight.pages.dev/indonesia/indonesia-49806083" data-title="Demonstrasi Mahasiswa dan Revisi UU KPK" data-outlet="BBC News Indonesia">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">BBC News Indonesia &middot; Berita</span><strong>Demonstrasi Mahasiswa dan Revisi UU KPK</strong><span class="em-c">Sumber untuk: Media Massa</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://bbcinsight.pages.dev/indonesia/indonesia-49806083" title="Demonstrasi Mahasiswa dan Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>bbcinsight.pages.dev</span><span><button type="button" class="em-zoom" data-url="https://bbcinsight.pages.dev/indonesia/indonesia-49806083" data-title="Demonstrasi Mahasiswa dan Revisi UU KPK" data-outlet="BBC News Indonesia">Perbesar</button><a href="https://bbcinsight.pages.dev/indonesia/indonesia-49806083" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" data-title="Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial</strong><span class="em-c">Sumber untuk: Media Massa</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" title="Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" data-title="Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://news.detik.com/berita/d-4714460/seputar-demo-mahasiswa-yang-tolak-ruu-kuhp-dan-revisi-uu-kpk" data-title="Seputar Demo Mahasiswa yang Tolak RUU KUHP dan Revisi UU KPK" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>Seputar Demo Mahasiswa yang Tolak RUU KUHP dan Revisi UU KPK</strong><span class="em-c">Sumber untuk: Media Massa</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita/d-4714460/seputar-demo-mahasiswa-yang-tolak-ruu-kuhp-dan-revisi-uu-kpk" title="Seputar Demo Mahasiswa yang Tolak RUU KUHP dan Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita/d-4714460/seputar-demo-mahasiswa-yang-tolak-ruu-kuhp-dan-revisi-uu-kpk" data-title="Seputar Demo Mahasiswa yang Tolak RUU KUHP dan Revisi UU KPK" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita/d-4714460/seputar-demo-mahasiswa-yang-tolak-ruu-kuhp-dan-revisi-uu-kpk" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" data-title="Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita" data-outlet="CNN Indonesia">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">CNN Indonesia &middot; Berita</span><strong>Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita</strong><span class="em-c">Sumber untuk: Media Massa</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" title="Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>cnnindonesia.com</span><span><button type="button" class="em-zoom" data-url="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" data-title="Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita" data-outlet="CNN Indonesia">Perbesar</button><a href="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="actor a1" data-n="05" id="masyarakat">
+  <div class="wrap">
+    <div class="actor-top"><span class="eyebrow">Aktor 5 dari 6</span><span class="pg">7/9</span></div>
+    <div class="seg-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+    <div class="actor-head">
+      <div><h2 class="display">Tokoh Masyarakat</h2><p class="sub">Community Figures</p></div>
+      <span class="ico"><img src="assets/icon6.png" alt="" width="40" height="40"></span>
+    </div>
+    <div class="cols">
+      <div><span class="eyebrow">Peran dalam kasus</span><p>Pengaruh lewat pendapat dan kritik</p></div>
+      <div><span class="eyebrow">Bentuk sikap</span><p>Mendukung aspirasi demokratis</p><p>Mengajak masyarakat mengawal</p><p>Menjaga independensi KPK</p></div>
+    </div>
+  </div>
+  <div class="analysis"><div class="wrap"><div class="abox"><span class="eyebrow">Analisis</span><p>Mereka menghubungkan aspirasi masyarakat dengan pemerintah.</p></div></div></div>
+  <div class="wrap">
+    <p class="srcline">Sumber: ANTARA, CNN Indonesia, detikNews</p>
+    <h3 class="cards-h">Sumber pemberitaan (tertanam)</h3>
+    <div class="cards">
+<article class="em" data-url="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" data-title="Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang</strong><span class="em-c">Sumber untuk: Tokoh Masyarakat</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" title="Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" data-title="Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.cnnindonesia.com/nasional/20190920014927-20-432145/usai-demo-di-dpr-mahasiswa-dijanjikan-terlibat-kajian-ruu" data-title="Usai Demo di DPR, Mahasiswa Dijanjikan Terlibat Kajian RUU" data-outlet="CNN Indonesia">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">CNN Indonesia &middot; Berita</span><strong>Usai Demo di DPR, Mahasiswa Dijanjikan Terlibat Kajian RUU</strong><span class="em-c">Sumber untuk: Tokoh Masyarakat</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.cnnindonesia.com/nasional/20190920014927-20-432145/usai-demo-di-dpr-mahasiswa-dijanjikan-terlibat-kajian-ruu" title="Usai Demo di DPR, Mahasiswa Dijanjikan Terlibat Kajian RUU" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>cnnindonesia.com</span><span><button type="button" class="em-zoom" data-url="https://www.cnnindonesia.com/nasional/20190920014927-20-432145/usai-demo-di-dpr-mahasiswa-dijanjikan-terlibat-kajian-ruu" data-title="Usai Demo di DPR, Mahasiswa Dijanjikan Terlibat Kajian RUU" data-outlet="CNN Indonesia">Perbesar</button><a href="https://www.cnnindonesia.com/nasional/20190920014927-20-432145/usai-demo-di-dpr-mahasiswa-dijanjikan-terlibat-kajian-ruu" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://news.detik.com/berita/d-4718205/gelombang-demo-se-indonesia-tolak-uu-kpk-dan-4-ruu-jokowi-lempar-ke-dpr" data-title="Gelombang Demo Se-Indonesia Tolak UU KPK" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>Gelombang Demo Se-Indonesia Tolak UU KPK</strong><span class="em-c">Sumber untuk: Tokoh Masyarakat</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita/d-4718205/gelombang-demo-se-indonesia-tolak-uu-kpk-dan-4-ruu-jokowi-lempar-ke-dpr" title="Gelombang Demo Se-Indonesia Tolak UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita/d-4718205/gelombang-demo-se-indonesia-tolak-uu-kpk-dan-4-ruu-jokowi-lempar-ke-dpr" data-title="Gelombang Demo Se-Indonesia Tolak UU KPK" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita/d-4718205/gelombang-demo-se-indonesia-tolak-uu-kpk-dan-4-ruu-jokowi-lempar-ke-dpr" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="actor a0" data-n="06" id="publik">
+  <div class="wrap">
+    <div class="actor-top"><span class="eyebrow">Aktor 6 dari 6</span><span class="pg">8/9</span></div>
+    <div class="seg-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="actor-head">
+      <div><h2 class="display">Tokoh Publik atau Tokoh Umum</h2><p class="sub">Public Figures &nbsp;·&nbsp; Tokoh yang menyuarakan kritik</p></div>
+      <span class="ico"><img src="assets/icon7.png" alt="" width="40" height="40"></span>
+    </div>
+    <div class="figs"><div class="fig"><strong>Busyro Muqoddas</strong><span>mantan Ketua KPK: aktif mengkritik pelemahan pemberantasan korupsi.</span></div><div class="fig"><strong>Abraham Samad</strong><span>mantan Ketua KPK: mengkritik revisi UU KPK.</span></div><div class="fig"><strong>Saut Situmorang</strong><span>mantan pimpinan KPK: menyuarakan persoalan independensi KPK.</span></div><div class="fig"><strong>Bivitri Susanti</strong><span>akademisi hukum tata negara: mengkritik proses dan substansi perubahan UU KPK.</span></div></div>
+  </div>
+  <div class="analysis"><div class="wrap"><div class="abox"><span class="eyebrow">Analisis</span><p>Kritik mereka membantu publik memahami revisi UU KPK dari sisi hukum dan demokrasi.</p></div></div></div>
+  <div class="wrap">
+    <p class="srcline">Sumber: detikNews, ANTARA</p>
+    <h3 class="cards-h">Sumber pemberitaan (tertanam)</h3>
+    <div class="cards">
+<article class="em" data-url="https://news.detik.com/berita-jawa-tengah/d-4696212/busyro-sby-berani-setop-upaya-revisi-uu-kpk-jokowi-cuma-menunda" data-title="Busyro Kritik Penundaan Revisi UU KPK" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>Busyro Kritik Penundaan Revisi UU KPK</strong><span class="em-c">Sumber untuk: Busyro Muqoddas</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita-jawa-tengah/d-4696212/busyro-sby-berani-setop-upaya-revisi-uu-kpk-jokowi-cuma-menunda" title="Busyro Kritik Penundaan Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita-jawa-tengah/d-4696212/busyro-sby-berani-setop-upaya-revisi-uu-kpk-jokowi-cuma-menunda" data-title="Busyro Kritik Penundaan Revisi UU KPK" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita-jawa-tengah/d-4696212/busyro-sby-berani-setop-upaya-revisi-uu-kpk-jokowi-cuma-menunda" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.antaranews.com/berita/1048148/abraham-samad-soroti-enam-poin-terkait-revisi-uu-kpk" data-title="Abraham Samad Soroti Enam Poin Terkait Revisi UU KPK" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Abraham Samad Soroti Enam Poin Terkait Revisi UU KPK</strong><span class="em-c">Sumber untuk: Abraham Samad</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/berita/1048148/abraham-samad-soroti-enam-poin-terkait-revisi-uu-kpk" title="Abraham Samad Soroti Enam Poin Terkait Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/berita/1048148/abraham-samad-soroti-enam-poin-terkait-revisi-uu-kpk" data-title="Abraham Samad Soroti Enam Poin Terkait Revisi UU KPK" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/berita/1048148/abraham-samad-soroti-enam-poin-terkait-revisi-uu-kpk" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://news.detik.com/berita-jawa-tengah/d-4700255/abraham-samad-jokowi-harus-minta-dpr-setop-pembahasan-revisi-uu-kpk" data-title="Abraham Samad Minta Jokowi Hentikan Pembahasan Revisi UU KPK" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>Abraham Samad Minta Jokowi Hentikan Pembahasan Revisi UU KPK</strong><span class="em-c">Sumber untuk: Abraham Samad</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita-jawa-tengah/d-4700255/abraham-samad-jokowi-harus-minta-dpr-setop-pembahasan-revisi-uu-kpk" title="Abraham Samad Minta Jokowi Hentikan Pembahasan Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita-jawa-tengah/d-4700255/abraham-samad-jokowi-harus-minta-dpr-setop-pembahasan-revisi-uu-kpk" data-title="Abraham Samad Minta Jokowi Hentikan Pembahasan Revisi UU KPK" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita-jawa-tengah/d-4700255/abraham-samad-jokowi-harus-minta-dpr-setop-pembahasan-revisi-uu-kpk" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://news.detik.com/berita/d-4694085/saut-situmorang-kpk-tolak-revisi-uu-kpk" data-title="Saut Situmorang, KPK Tolak Revisi UU KPK" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>Saut Situmorang, KPK Tolak Revisi UU KPK</strong><span class="em-c">Sumber untuk: Saut Situmorang</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita/d-4694085/saut-situmorang-kpk-tolak-revisi-uu-kpk" title="Saut Situmorang, KPK Tolak Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita/d-4694085/saut-situmorang-kpk-tolak-revisi-uu-kpk" data-title="Saut Situmorang, KPK Tolak Revisi UU KPK" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita/d-4694085/saut-situmorang-kpk-tolak-revisi-uu-kpk" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://news.detik.com/berita/d-4694688/tiba-tiba-hendak-revisi-uu-kpk-dpr-dinilai-salahi-aturan" data-title="DPR Dinilai Salahi Aturan dalam Revisi UU KPK" data-outlet="detikNews">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">detikNews &middot; Berita</span><strong>DPR Dinilai Salahi Aturan dalam Revisi UU KPK</strong><span class="em-c">Sumber untuk: Bivitri Susanti</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://news.detik.com/berita/d-4694688/tiba-tiba-hendak-revisi-uu-kpk-dpr-dinilai-salahi-aturan" title="DPR Dinilai Salahi Aturan dalam Revisi UU KPK" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>news.detik.com</span><span><button type="button" class="em-zoom" data-url="https://news.detik.com/berita/d-4694688/tiba-tiba-hendak-revisi-uu-kpk-dpr-dinilai-salahi-aturan" data-title="DPR Dinilai Salahi Aturan dalam Revisi UU KPK" data-outlet="detikNews">Perbesar</button><a href="https://news.detik.com/berita/d-4694688/tiba-tiba-hendak-revisi-uu-kpk-dpr-dinilai-salahi-aturan" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+<article class="em" data-url="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" data-title="Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang" data-outlet="ANTARA">
+  <header class="em-h">
+    <div class="em-ttl"><span class="em-o">ANTARA &middot; Berita</span><strong>Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang</strong><span class="em-c">Sumber untuk: Bivitri Susanti</span></div>
+    <div class="em-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="web">Situs</button><button type="button" role="tab" aria-selected="false" data-m="txt">Teks</button></div>
+  </header>
+  <div class="em-b">
+    <iframe loading="lazy" src="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" title="Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="em-txt" hidden></div>
+  </div>
+  <footer class="em-f"><span>antaranews.com</span><span><button type="button" class="em-zoom" data-url="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" data-title="Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang" data-outlet="ANTARA">Perbesar</button><a href="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" target="_blank" rel="noopener noreferrer">Tab baru</a></span></footer>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="refs" id="pustaka">
+  <div class="wrap">
+    <h2 class="display sec-title">Daftar pustaka</h2>
+    <p class="refs-note">Setiap sumber sudah tertanam di bagiannya masing-masing. Tampilan situs asli butuh internet; tab Teks bisa dibaca offline.</p>
+    <div class="refs-grid"><div class="refgrp"><span class="eyebrow">Partai Politik</span><ul><li><a class="ref" href="https://www.antaranews.com/berita/1066072/baleg-dpr-setujui-revisi-ruu-kpk-menjadi-uu" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/berita/1066072/baleg-dpr-setujui-revisi-ruu-kpk-menjadi-uu" title="https://www.antaranews.com/berita/1066072/baleg-dpr-setujui-revisi-ruu-kpk-menjadi-uu"><span class="ref-o">ANTARA</span><span class="ref-t">Baleg DPR Setujui Revisi RUU KPK Menjadi UU</span><span class="ref-d">antaranews.com</span></a></li><li><a class="ref" href="https://www.antaranews.com/berita/1066528/seluruh-fraksi-dpr-sepakat-bawa-revisi-uu-kpk-ke-paripurna" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/berita/1066528/seluruh-fraksi-dpr-sepakat-bawa-revisi-uu-kpk-ke-paripurna" title="https://www.antaranews.com/berita/1066528/seluruh-fraksi-dpr-sepakat-bawa-revisi-uu-kpk-ke-paripurna"><span class="ref-o">ANTARA</span><span class="ref-t">Seluruh Fraksi DPR Sepakat Bawa Revisi UU KPK ke Paripurna</span><span class="ref-d">antaranews.com</span></a></li><li><a class="ref" href="https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_7836.pdf" target="_blank" rel="noopener noreferrer" data-url="https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_7836.pdf" title="https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_7836.pdf"><span class="ref-o">Mahkamah Konstitusi</span><span class="ref-t">Putusan Mahkamah Konstitusi Nomor 73/PUU-XVII/2019</span><span class="ref-d">s.mkri.id</span></a></li></ul></div><div class="refgrp"><span class="eyebrow">Kelompok Penekan</span><ul><li><a class="ref" href="https://news.detik.com/berita-jawa-barat/d-4709942/tolak-revisi-uu-kpk-mahasiswa-bandung-bawa-keranda-hitam" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita-jawa-barat/d-4709942/tolak-revisi-uu-kpk-mahasiswa-bandung-bawa-keranda-hitam" title="https://news.detik.com/berita-jawa-barat/d-4709942/tolak-revisi-uu-kpk-mahasiswa-bandung-bawa-keranda-hitam"><span class="ref-o">detikNews</span><span class="ref-t">Tolak Revisi UU KPK, Mahasiswa Bandung Bawa Keranda Hitam</span><span class="ref-d">news.detik.com</span></a></li><li><a class="ref" href="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" target="_blank" rel="noopener noreferrer" data-url="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" title="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/"><span class="ref-o">CNN Indonesia</span><span class="ref-t">Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita</span><span class="ref-d">cnnindonesia.com</span></a></li><li><a class="ref" href="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" title="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial"><span class="ref-o">ANTARA</span><span class="ref-t">Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial</span><span class="ref-d">antaranews.com</span></a></li><li><a class="ref" href="https://www.cnnindonesia.com/nasional/20190923125205-20-432965/demo-mahasiswa-tolak-revisi-uu-kpk-di-kepri-ricuh/" target="_blank" rel="noopener noreferrer" data-url="https://www.cnnindonesia.com/nasional/20190923125205-20-432965/demo-mahasiswa-tolak-revisi-uu-kpk-di-kepri-ricuh/" title="https://www.cnnindonesia.com/nasional/20190923125205-20-432965/demo-mahasiswa-tolak-revisi-uu-kpk-di-kepri-ricuh/"><span class="ref-o">CNN Indonesia</span><span class="ref-t">Demo Mahasiswa Tolak Revisi UU KPK di Kepri Ricuh</span><span class="ref-d">cnnindonesia.com</span></a></li></ul></div><div class="refgrp"><span class="eyebrow">Kelompok Kepentingan</span><ul><li><a class="ref" href="https://www.cnnindonesia.com/nasional/20190905200207-12-427957/icw-sebut-dpr-berupaya-lemahkan-kpk-lewat-revisi-uu/" target="_blank" rel="noopener noreferrer" data-url="https://www.cnnindonesia.com/nasional/20190905200207-12-427957/icw-sebut-dpr-berupaya-lemahkan-kpk-lewat-revisi-uu/" title="https://www.cnnindonesia.com/nasional/20190905200207-12-427957/icw-sebut-dpr-berupaya-lemahkan-kpk-lewat-revisi-uu/"><span class="ref-o">CNN Indonesia</span><span class="ref-t">ICW Sebut DPR Berupaya Lemahkan KPK Lewat Revisi UU</span><span class="ref-d">cnnindonesia.com</span></a></li><li><a class="ref" href="https://news.detik.com/berita/d-4698021/koalisi-masyarakat-sipil-minta-jokowi-tolak-revisi-uu-kpk" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita/d-4698021/koalisi-masyarakat-sipil-minta-jokowi-tolak-revisi-uu-kpk" title="https://news.detik.com/berita/d-4698021/koalisi-masyarakat-sipil-minta-jokowi-tolak-revisi-uu-kpk"><span class="ref-o">detikNews</span><span class="ref-t">Koalisi Masyarakat Sipil Minta Jokowi Tolak Revisi UU KPK</span><span class="ref-d">news.detik.com</span></a></li><li><a class="ref" href="https://www.antaranews.com/berita/1051220/koalisi-masyarakat-sipil-desak-presiden-tolak-upaya-pelemahan-kpk" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/berita/1051220/koalisi-masyarakat-sipil-desak-presiden-tolak-upaya-pelemahan-kpk" title="https://www.antaranews.com/berita/1051220/koalisi-masyarakat-sipil-desak-presiden-tolak-upaya-pelemahan-kpk"><span class="ref-o">ANTARA</span><span class="ref-t">Koalisi Masyarakat Sipil Desak Presiden Tolak Upaya Pelemahan KPK</span><span class="ref-d">antaranews.com</span></a></li><li><a class="ref" href="https://antikorupsi.org/sites/default/files/dokumen/laporan_akhir_tahun_icw_2019_web.pdf" target="_blank" rel="noopener noreferrer" data-url="https://antikorupsi.org/sites/default/files/dokumen/laporan_akhir_tahun_icw_2019_web.pdf" title="https://antikorupsi.org/sites/default/files/dokumen/laporan_akhir_tahun_icw_2019_web.pdf"><span class="ref-o">ICW</span><span class="ref-t">Laporan Akhir Tahun 2019</span><span class="ref-d">antikorupsi.org</span></a></li></ul></div><div class="refgrp"><span class="eyebrow">Media Massa</span><ul><li><a class="ref" href="https://bbcinsight.pages.dev/indonesia/indonesia-49806083" target="_blank" rel="noopener noreferrer" data-url="https://bbcinsight.pages.dev/indonesia/indonesia-49806083" title="https://bbcinsight.pages.dev/indonesia/indonesia-49806083"><span class="ref-o">BBC News Indonesia</span><span class="ref-t">Demonstrasi Mahasiswa dan Revisi UU KPK</span><span class="ref-d">bbcinsight.pages.dev</span></a></li><li><a class="ref" href="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial" title="https://www.antaranews.com/view/1079528/round-up-ketika-mahasiswa-indonesia-bergerak-tolak-ruu-kontroversial"><span class="ref-o">ANTARA</span><span class="ref-t">Mahasiswa Indonesia Bergerak Tolak RUU Kontroversial</span><span class="ref-d">antaranews.com</span></a></li><li><a class="ref" href="https://news.detik.com/berita/d-4714460/seputar-demo-mahasiswa-yang-tolak-ruu-kuhp-dan-revisi-uu-kpk" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita/d-4714460/seputar-demo-mahasiswa-yang-tolak-ruu-kuhp-dan-revisi-uu-kpk" title="https://news.detik.com/berita/d-4714460/seputar-demo-mahasiswa-yang-tolak-ruu-kuhp-dan-revisi-uu-kpk"><span class="ref-o">detikNews</span><span class="ref-t">Seputar Demo Mahasiswa yang Tolak RUU KUHP dan Revisi UU KPK</span><span class="ref-d">news.detik.com</span></a></li><li><a class="ref" href="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" target="_blank" rel="noopener noreferrer" data-url="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/" title="https://www.cnnindonesia.com/nasional/20190919164547-20-432032/demo-di-dpr-mahasiswa-bentangkan-spanduk-gedung-ini-disita/"><span class="ref-o">CNN Indonesia</span><span class="ref-t">Demo di DPR, Mahasiswa Bentangkan Spanduk Gedung Ini Disita</span><span class="ref-d">cnnindonesia.com</span></a></li></ul></div><div class="refgrp"><span class="eyebrow">Tokoh Masyarakat</span><ul><li><a class="ref" href="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" title="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang"><span class="ref-o">ANTARA</span><span class="ref-t">Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang</span><span class="ref-d">antaranews.com</span></a></li><li><a class="ref" href="https://www.cnnindonesia.com/nasional/20190920014927-20-432145/usai-demo-di-dpr-mahasiswa-dijanjikan-terlibat-kajian-ruu" target="_blank" rel="noopener noreferrer" data-url="https://www.cnnindonesia.com/nasional/20190920014927-20-432145/usai-demo-di-dpr-mahasiswa-dijanjikan-terlibat-kajian-ruu" title="https://www.cnnindonesia.com/nasional/20190920014927-20-432145/usai-demo-di-dpr-mahasiswa-dijanjikan-terlibat-kajian-ruu"><span class="ref-o">CNN Indonesia</span><span class="ref-t">Usai Demo di DPR, Mahasiswa Dijanjikan Terlibat Kajian RUU</span><span class="ref-d">cnnindonesia.com</span></a></li><li><a class="ref" href="https://news.detik.com/berita/d-4718205/gelombang-demo-se-indonesia-tolak-uu-kpk-dan-4-ruu-jokowi-lempar-ke-dpr" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita/d-4718205/gelombang-demo-se-indonesia-tolak-uu-kpk-dan-4-ruu-jokowi-lempar-ke-dpr" title="https://news.detik.com/berita/d-4718205/gelombang-demo-se-indonesia-tolak-uu-kpk-dan-4-ruu-jokowi-lempar-ke-dpr"><span class="ref-o">detikNews</span><span class="ref-t">Gelombang Demo Se-Indonesia Tolak UU KPK</span><span class="ref-d">news.detik.com</span></a></li></ul></div><div class="refgrp"><span class="eyebrow">Tokoh Publik</span><h4 class="pname">Busyro Muqoddas</h4><ul><li><a class="ref" href="https://news.detik.com/berita-jawa-tengah/d-4696212/busyro-sby-berani-setop-upaya-revisi-uu-kpk-jokowi-cuma-menunda" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita-jawa-tengah/d-4696212/busyro-sby-berani-setop-upaya-revisi-uu-kpk-jokowi-cuma-menunda" title="https://news.detik.com/berita-jawa-tengah/d-4696212/busyro-sby-berani-setop-upaya-revisi-uu-kpk-jokowi-cuma-menunda"><span class="ref-o">detikNews</span><span class="ref-t">Busyro Kritik Penundaan Revisi UU KPK</span><span class="ref-d">news.detik.com</span></a></li></ul><h4 class="pname">Abraham Samad</h4><ul><li><a class="ref" href="https://www.antaranews.com/berita/1048148/abraham-samad-soroti-enam-poin-terkait-revisi-uu-kpk" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/berita/1048148/abraham-samad-soroti-enam-poin-terkait-revisi-uu-kpk" title="https://www.antaranews.com/berita/1048148/abraham-samad-soroti-enam-poin-terkait-revisi-uu-kpk"><span class="ref-o">ANTARA</span><span class="ref-t">Abraham Samad Soroti Enam Poin Terkait Revisi UU KPK</span><span class="ref-d">antaranews.com</span></a></li><li><a class="ref" href="https://news.detik.com/berita-jawa-tengah/d-4700255/abraham-samad-jokowi-harus-minta-dpr-setop-pembahasan-revisi-uu-kpk" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita-jawa-tengah/d-4700255/abraham-samad-jokowi-harus-minta-dpr-setop-pembahasan-revisi-uu-kpk" title="https://news.detik.com/berita-jawa-tengah/d-4700255/abraham-samad-jokowi-harus-minta-dpr-setop-pembahasan-revisi-uu-kpk"><span class="ref-o">detikNews</span><span class="ref-t">Abraham Samad Minta Jokowi Hentikan Pembahasan Revisi UU KPK</span><span class="ref-d">news.detik.com</span></a></li></ul><h4 class="pname">Saut Situmorang</h4><ul><li><a class="ref" href="https://news.detik.com/berita/d-4694085/saut-situmorang-kpk-tolak-revisi-uu-kpk" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita/d-4694085/saut-situmorang-kpk-tolak-revisi-uu-kpk" title="https://news.detik.com/berita/d-4694085/saut-situmorang-kpk-tolak-revisi-uu-kpk"><span class="ref-o">detikNews</span><span class="ref-t">Saut Situmorang, KPK Tolak Revisi UU KPK</span><span class="ref-d">news.detik.com</span></a></li></ul><h4 class="pname">Bivitri Susanti</h4><ul><li><a class="ref" href="https://news.detik.com/berita/d-4694688/tiba-tiba-hendak-revisi-uu-kpk-dpr-dinilai-salahi-aturan" target="_blank" rel="noopener noreferrer" data-url="https://news.detik.com/berita/d-4694688/tiba-tiba-hendak-revisi-uu-kpk-dpr-dinilai-salahi-aturan" title="https://news.detik.com/berita/d-4694688/tiba-tiba-hendak-revisi-uu-kpk-dpr-dinilai-salahi-aturan"><span class="ref-o">detikNews</span><span class="ref-t">DPR Dinilai Salahi Aturan dalam Revisi UU KPK</span><span class="ref-d">news.detik.com</span></a></li><li><a class="ref" href="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" target="_blank" rel="noopener noreferrer" data-url="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang" title="https://www.antaranews.com/berita/1055208/pengamat-nilai-usulan-revisi-uu-kpk-tak-sesuai-undang-undang"><span class="ref-o">ANTARA</span><span class="ref-t">Pengamat Nilai Usulan Revisi UU KPK Tak Sesuai Undang-Undang</span><span class="ref-d">antaranews.com</span></a></li></ul></div></div>
+  </div>
+</section>
+
+<section class="dark" id="kesimpulan">
+  <div class="wrap">
+    <h2 class="display sec-title">Kesimpulan</h2>
+    <div class="cgrid"><div class="cc"><span class="ico"><img src="assets/icon2.png" alt="" width="30" height="30"></span><div><strong>Partai Politik</strong><span>Pengambil keputusan di parlemen</span></div></div><div class="cc"><span class="ico"><img src="assets/icon3.png" alt="" width="30" height="30"></span><div><strong>Kelompok Penekan</strong><span>Menekan lewat demonstrasi</span></div></div><div class="cc"><span class="ico"><img src="assets/icon4.png" alt="" width="30" height="30"></span><div><strong>Kelompok Kepentingan</strong><span>Menyampaikan aspirasi dan kajian</span></div></div><div class="cc"><span class="ico"><img src="assets/icon5.png" alt="" width="30" height="30"></span><div><strong>Media Massa</strong><span>Menyebarkan informasi dan mengawasi</span></div></div><div class="cc"><span class="ico"><img src="assets/icon6.png" alt="" width="30" height="30"></span><div><strong>Tokoh Masyarakat</strong><span>Pengaruh lewat pendapat dan kritik</span></div></div><div class="cc"><span class="ico"><img src="assets/icon7.png" alt="" width="30" height="30"></span><div><strong>Tokoh Publik</strong><span>Pengaruh lewat pendapat dan kritik</span></div></div></div>
+    <div class="msg"><span class="eyebrow">Pesan utama</span>
+      <p>Demokrasi membutuhkan keterlibatan masyarakat dalam mengawasi pemerintah. Penolakan revisi UU KPK membuktikan hak itu.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Analisis Kasus Penolakan Revisi UU KPK Tahun 2019 &nbsp;·&nbsp; Kelompok 4</div></footer>
+
+<script src="previews.js"></script>
+<script>
+(function(){
+  var P = window.LINK_PREVIEWS || {};
+  document.querySelectorAll('.lc').forEach(function(a){
+    var p = P[a.getAttribute('data-url')];
+    if(!p) return;
+    if(p.image){
+      var t = a.querySelector('.lc-thumb');
+      t.style.backgroundImage = 'url("' + p.image + '")';
+      t.classList.add('has-img');
+    }
+    if(p.description){ a.querySelector('.lc-desc').textContent = p.description; }
+  });
+  var bar = document.getElementById('prog');
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', upd, {passive:true}); upd();
+})();
+</script>
+
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Pembaca sumber" hidden>
+  <div class="rv-box">
+    <div class="rv-bar">
+      <div class="rv-ttl"><small id="rv-o"></small><strong id="rv-t"></strong></div>
+      <div class="rv-tabs" role="tablist">
+        <button role="tab" id="tab-web" aria-selected="true">Tampilan situs</button>
+        <button role="tab" id="tab-txt" aria-selected="false">Teks tersimpan</button>
+      </div>
+      <a class="rv-act" id="rv-ext" target="_blank" rel="noopener noreferrer">Buka di tab baru</a>
+      <button class="rv-x" id="rv-close" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="rv-hint" id="rv-hint">Jika bagian bawah kosong, situs tersebut tidak mengizinkan ditampilkan di dalam halaman lain. Pakai tab <b>Teks tersimpan</b> atau <b>Buka di tab baru</b>.</div>
+    <div class="rv-body">
+      <iframe id="rv-f" title="Isi sumber" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+      <div class="rv-txt" id="rv-txt" hidden></div>
+    </div>
+  </div>
+</div>
+<script src="snapshots.js"></script>
+<script>
+(function(){
+  var S = window.SNAPSHOTS || {};
+  var rv=document.getElementById('rv'), f=document.getElementById('rv-f'), tx=document.getElementById('rv-txt');
+  var tw=document.getElementById('tab-web'), tt=document.getElementById('tab-txt'), cur=null, last=null;
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function show(which){
+    var web = which==='web';
+    tw.setAttribute('aria-selected',web); tt.setAttribute('aria-selected',!web);
+    f.hidden=!web; tx.hidden=web;
+    document.getElementById('rv-hint').hidden=!web;
+    if(web){ if(f.getAttribute('src')!==cur.url) f.src=cur.url; }
+    else{
+      var s=S[cur.url];
+      if(s && s.paragraphs && s.paragraphs.length){
+        tx.innerHTML='<article><h3>'+esc(s.title||cur.title)+'</h3>'+s.paragraphs.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</article>';
+      } else {
+        tx.innerHTML='<article><div class="none"><b>Teks belum tersimpan.</b><p style="margin:.6em 0 0">Agar isi berita bisa dibaca di sini walau offline, jalankan <code>python3 fetch_previews.py</code> sekali saat online, lalu buka ulang halaman ini.</p></div></article>';
+      }
+      tx.scrollTop=0;
+    }
+  }
+  function open(a){
+    cur={url:a.getAttribute('data-url'),title:a.getAttribute('data-title')||(a.querySelector('.ref-t')||{}).textContent||'',outlet:a.getAttribute('data-outlet')||(a.querySelector('.ref-o')||{}).textContent||''};
+    last=a;
+    document.getElementById('rv-o').textContent=cur.outlet;
+    document.getElementById('rv-t').textContent=cur.title;
+    document.getElementById('rv-ext').href=cur.url;
+    rv.hidden=false; rv.classList.add('open'); document.body.style.overflow='hidden';
+    show(navigator.onLine===false && S[cur.url] ? 'txt' : 'web');
+    document.getElementById('rv-close').focus();
+  }
+  function close(){ rv.classList.remove('open'); rv.hidden=true; f.removeAttribute('src'); document.body.style.overflow=''; if(last) last.focus(); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a.ref, button.em-zoom');
+    if(!a || e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return;
+    e.preventDefault(); open(a);
+  });
+  tw.onclick=function(){show('web')}; tt.onclick=function(){show('txt')};
+  document.getElementById('rv-close').onclick=close;
+  rv.addEventListener('click',function(e){ if(e.target===rv) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && rv.classList.contains('open')) close(); });
+})();
+</script>
+
+<script>
+(function(){
+  var S=window.SNAPSHOTS||{};
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  document.querySelectorAll('.em').forEach(function(em){
+    var url=em.getAttribute('data-url'), f=em.querySelector('iframe'), tx=em.querySelector('.em-txt'), btns=em.querySelectorAll('.em-tabs button');
+    function mode(m){
+      btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-m')===m)});
+      f.hidden=(m==='txt'); tx.hidden=(m!=='txt');
+      if(m==='txt' && !tx.innerHTML){
+        var s=S[url];
+        tx.innerHTML = (s&&s.paragraphs&&s.paragraphs.length)
+          ? s.paragraphs.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')
+          : '<div class="none"><b>Teks belum tersimpan.</b><br>Jalankan <code>python3 fetch_previews.py</code> sekali saat online, lalu buka ulang halaman ini.</div>';
+      }
+    }
+    btns.forEach(function(b){b.onclick=function(){mode(b.getAttribute('data-m'))}});
+    if(navigator.onLine===false && S[url]) mode('txt');
+  });
+})();
+</script>
+</body>
+</html>
