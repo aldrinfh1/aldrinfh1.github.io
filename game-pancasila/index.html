@@ -53,12 +53,11 @@
   .choice:hover,.restart:hover{border-color:var(--teal)}
   .choice:focus-visible,.restart:focus-visible,.pad button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .hint{margin:0;color:var(--muted);font-size:12.5px;min-height:1.2em}
-  .pad{
-    display:none;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);
-    grid-template-areas:". u ." "l . r" ". d e";gap:6px;justify-content:center;
-  }
+  .pad{display:none;align-items:center;justify-content:space-between;gap:16px;max-width:340px;margin:0 auto;width:100%}
+  .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);
+    grid-template-areas:". u ." "l . r" ". d .";gap:6px}
   /* Di layar sentuh atau layar sempit: tombol arah tampil tepat di bawah peta, sebelum panel */
-  @media (pointer:coarse),(max-width:700px){.pad{display:grid;order:1}}
+  @media (pointer:coarse),(max-width:700px){.pad{display:flex;order:1}}
   .panel{order:2}
   .controls{order:3}
   .touch-only{display:none}
@@ -67,7 +66,8 @@
     font:inherit;font-size:18px;background:var(--panel);color:var(--fg);
     border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;cursor:pointer;
   }
-  .pad .u{grid-area:u}.pad .l{grid-area:l}.pad .r{grid-area:r}.pad .d{grid-area:d}.pad .e{grid-area:e;color:var(--accent)}
+  .pad .u{grid-area:u}.pad .l{grid-area:l}.pad .r{grid-area:r}.pad .d{grid-area:d}
+  .pad .pilih{width:120px;height:56px;font-size:16px;font-weight:600;color:var(--accent)}
   .controls{margin:0;color:var(--muted);font-size:12.5px}
   .cluebar{display:flex;justify-content:flex-end;margin-top:-4px}
   .cluebar .restart{width:auto;padding:8px 14px}
@@ -76,30 +76,21 @@
 <body>
 <div class="wrap">
   <header>
-    <p class="kicker" id="kicker">Demo Level 1 · Suara Demokrasi</p>
     <h1>Pancasila: The Living Values</h1>
   </header>
 
-  <canvas id="game" width="640" height="384" role="img" aria-label="Peta Kota Harmoni"></canvas>
-  <div class="cluebar"><button class="restart" id="clueBtn" type="button">Tampilkan clue</button></div>
-
-  <section class="panel" id="panel" aria-live="polite">
-    <p class="speaker" id="speaker"></p>
-    <p class="text" id="text"></p>
-    <div class="choices" id="choices"></div>
-    <p class="hint" id="hint"></p>
-  </section>
+  <canvas id="game" width="640" height="384" role="img" aria-label="Peta Kota Harmoni dan panel permainan"></canvas>
 
   <div class="pad" id="pad" aria-label="Kontrol sentuh">
-    <button class="u" data-k="w" aria-label="Atas">&#9650;</button>
-    <button class="l" data-k="a" aria-label="Kiri">&#9664;</button>
-    <button class="r" data-k="d" aria-label="Kanan">&#9654;</button>
-    <button class="d" data-k="s" aria-label="Bawah">&#9660;</button>
-    <button class="e" data-k="e" aria-label="Bicara">E</button>
+    <div class="dpad">
+      <button class="u" data-k="w" aria-label="Atas">&#9650;</button>
+      <button class="l" data-k="a" aria-label="Kiri">&#9664;</button>
+      <button class="r" data-k="d" aria-label="Kanan">&#9654;</button>
+      <button class="d" data-k="s" aria-label="Bawah">&#9660;</button>
+    </div>
+    <button class="pilih" data-k="e" aria-label="Pilih">Pilih</button>
   </div>
 
-  <p class="controls kbd-only">W A S D atau panah untuk bergerak. E atau Spasi untuk bicara. Angka 1 sampai 4 untuk memilih jawaban. C untuk clue.</p>
-  <p class="controls touch-only">Gunakan tombol panah di bawah peta untuk bergerak dan E untuk bicara. Ketuk peta atau teks untuk melanjutkan dialog. Pilih jawaban dengan mengetuknya.</p>
 </div>
 
 <script>
@@ -107,11 +98,15 @@
   const TILE = 32, COLS = 20, ROWS = 12;
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  const kickerEl = document.getElementById('kicker');
   canvas.width = COLS * TILE;
   const HUD_H = 70;                 // strip misi & clue di dalam canvas
   const MAP_H = ROWS * TILE;
-  canvas.height = MAP_H + HUD_H;
+  const BOT_H = 230;                // panel dialog, pilihan, dan keterangan di dalam canvas
+  canvas.height = MAP_H + HUD_H + BOT_H;
+  const TOUCH = !!(window.matchMedia && matchMedia('(pointer:coarse),(max-width:700px)').matches);
+  let P = { speaker: '', text: '', hint: '' };   // isi panel bawah
+  let levelLabel = '';
+  const UI = [];                    // tombol yang bisa diklik di dalam canvas
 
   // ---------- Aset (Cozy Town Free, 1x) ----------
   const ASSETS = {
@@ -280,7 +275,7 @@
     state = 'explore';
     showClue = false;
     syncClueBtn();
-    kickerEl.textContent = n === 1 ? 'Demo Level 1 · Suara Demokrasi' : 'Demo Level 2 · Solidaritas Sosial';
+    levelLabel = n === 1 ? 'Demo Level 1 · Suara Demokrasi' : 'Demo Level 2 · Solidaritas Sosial';
     renderPanel();
   }
 
@@ -361,58 +356,105 @@
     return 'Level 2 selesai.';
   }
 
+  // Menyiapkan isi panel bawah (digambar di dalam canvas oleh drawPanel)
   function renderPanel() {
-    const sp = document.getElementById('speaker');
-    const tx = document.getElementById('text');
-    const ch = document.getElementById('choices');
-    const hint = document.getElementById('hint');
-    ch.innerHTML = '';
-
     if (state === 'end') {
-      sp.textContent = 'Ringkasan Level ' + levelNo;
       const perfect = total() === 100;
-      tx.textContent = perfect ? 'Sempurna! Kamu sudah menjawab dengan tepat.' : 'Kamu kurang tepat pada akhir game.';
-      hint.textContent = levelNo === 1 && !perfect
-        ? 'Level 2 hanya terbuka jika Level 1 sempurna. Ulangi level ini.'
-        : 'Terima kasih sudah memainkan demo ini.';
-      const b = document.createElement('button');
-      b.className = 'restart';
-      b.textContent = levelNo === 1 ? (perfect ? 'Lanjut ke Level 2' : 'Ulangi Level 1') : 'Main ulang dari Level 1';
-      b.addEventListener('click', e => { e.stopPropagation(); setLevel(levelNo === 1 && perfect ? 2 : 1); });
-      ch.appendChild(b);
+      P = {
+        speaker: 'Ringkasan Level ' + levelNo,
+        text: perfect ? 'Sempurna! Kamu sudah menjawab dengan tepat.' : 'Kamu kurang tepat pada akhir game.',
+        hint: levelNo === 1 && !perfect
+          ? 'Level 2 hanya terbuka jika Level 1 sempurna. Ulangi level ini.'
+          : 'Terima kasih sudah memainkan demo ini.',
+        btn: levelNo === 1 ? (perfect ? 'Lanjut ke Level 2' : 'Ulangi Level 1') : 'Main ulang dari Level 1',
+        btnFn: () => setLevel(levelNo === 1 && perfect ? 2 : 1)
+      };
       return;
     }
     if (state === 'choice' && choice) {
-      sp.textContent = '';
-      tx.textContent = 'Pilih salah satu jawaban di bawah.';
-      choice.options.forEach((o, i) => {
-        const b = document.createElement('button');
-        b.className = 'choice';
-        b.textContent = (i + 1) + '. ' + o;
-        b.addEventListener('click', e => { e.stopPropagation(); pickChoice(i); });
-        ch.appendChild(b);
-      });
-      hint.textContent = 'Pilih dengan klik atau tombol angka.';
+      P = { speaker: '', text: 'Pilih salah satu jawaban di bawah.', hint: 'Pilih dengan klik atau tombol angka.' };
       return;
     }
     if (state === 'letter') {
-      sp.textContent = 'Surat dari Naya';
-      tx.textContent = 'Surat ini sedang terbuka di peta.';
-      hint.textContent = 'E, Spasi, atau klik untuk menutup surat.';
+      P = { speaker: 'Surat dari Naya', text: 'Surat ini sedang terbuka di peta.', hint: 'E, Spasi, atau klik untuk menutup surat.' };
       return;
     }
     if (state === 'dialog' && dlg) {
-      sp.textContent = '';
-      tx.textContent = '';
-      hint.textContent = 'E, Spasi, atau klik untuk lanjut.';
+      P = { speaker: '', text: '', hint: 'E, Spasi, atau klik untuk lanjut.' };
       return;
     }
     const n = nearest();
-    sp.textContent = '';
-    tx.textContent = levelNo === 1
-      ? 'Jelajahi halaman sekolah dan temui tokoh-tokohnya.'
-      : 'Jelajahi permukiman dan dengarkan alasan warga.';
-    hint.textContent = n ? `E atau Spasi: ${n.obj ? 'periksa' : 'bicara dengan'} ${n.name}` : '';
+    P = {
+      speaker: '',
+      text: levelNo === 1
+        ? 'Jelajahi halaman sekolah dan temui tokoh-tokohnya.'
+        : 'Jelajahi permukiman dan dengarkan alasan warga.',
+      hint: n ? `E atau Spasi: ${n.obj ? 'periksa' : 'bicara dengan'} ${n.name}` : ''
+    };
+  }
+
+  // Tombol di dalam canvas; posisinya dicatat di UI agar bisa diklik
+  function uiButton(x, y, w, h, label, fn, primary) {
+    rr(x, y, w, h, 8);
+    ctx.fillStyle = primary ? '#24454a' : 'rgba(22,38,41,0.96)';
+    ctx.fill();
+    ctx.strokeStyle = '#2c4549';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.font = '13px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e8efe9';
+    const ls = wrapText(label, w - 24).slice(0, 2);
+    const top = y + h / 2 - (ls.length - 1) * 8 + 4.5;
+    ls.forEach((l, i) => ctx.fillText(l, x + 12, top + i * 16));
+    UI.push({ x, y, w, h, fn });
+  }
+
+  function drawPanel() {
+    UI.length = 0;
+    const W = canvas.width, sy = HUD_H + MAP_H;
+    ctx.fillStyle = '#162629';
+    ctx.fillRect(0, sy, W, BOT_H);
+    ctx.fillStyle = '#2c4549';
+    ctx.fillRect(0, sy, W, 1);
+
+    if (P.speaker) {
+      ctx.textAlign = 'left';
+      ctx.font = '600 12px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#e3b04b';
+      ctx.fillText(P.speaker, 16, sy + 22);
+    }
+    ctx.textAlign = 'right';
+    ctx.font = '600 11px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#5fb3a0';
+    ctx.fillText(levelLabel, W - 16, sy + 22);
+
+    ctx.textAlign = 'left';
+    ctx.font = '13px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#e8efe9';
+    if (P.text) wrapText(P.text, W - 32).slice(0, 2).forEach((l, i) => ctx.fillText(l, 16, sy + 44 + i * 18));
+
+    if (state === 'choice' && choice) {
+      const bw = (W - 40) / 2;
+      choice.options.forEach((o, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        uiButton(16 + col * (bw + 8), sy + 78 + row * 48, bw, 42, (i + 1) + '. ' + o, () => pickChoice(i), false);
+      });
+    }
+    if (state === 'end' && P.btnFn) uiButton(16, sy + 78, W - 32, 40, P.btn, P.btnFn, true);
+
+    ctx.textAlign = 'left';
+    ctx.font = '12px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#9fb3ab';
+    if (P.hint) ctx.fillText(P.hint, 16, sy + 194, W - 180);
+    uiButton(W - 150, sy + 180, 134, 26, showClue ? 'Sembunyikan clue' : 'Tampilkan clue', toggleClue, false);
+
+    ctx.textAlign = 'left';
+    ctx.font = '11px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#9fb3ab';
+    ctx.fillText(TOUCH
+      ? 'Tombol arah di bawah peta untuk bergerak · Tombol Pilih untuk bicara · Ketuk peta untuk lanjut dialog'
+      : 'WASD atau panah: bergerak · E atau Spasi: bicara · 1 sampai 4: pilih jawaban · C: clue', 16, sy + 220, W - 32);
   }
 
   // ---------- Level 1: Suara Demokrasi ----------
@@ -580,14 +622,10 @@
   }
 
   // ---------- Clue on demand ----------
-  function syncClueBtn() {
-    document.getElementById('clueBtn').textContent = showClue ? 'Sembunyikan clue' : 'Tampilkan clue';
-  }
+  function syncClueBtn() {}   // tombol clue sekarang digambar di dalam canvas
   function toggleClue() {
     showClue = !showClue;
-    syncClueBtn();
   }
-  document.getElementById('clueBtn').addEventListener('click', toggleClue);
 
   // ---------- Input ----------
   window.addEventListener('keydown', e => {
@@ -601,11 +639,12 @@
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
   window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
-  document.getElementById('panel').addEventListener('click', () => {
-    if (state === 'letter') closeLetter();
-    else if (state === 'dialog') advance();
-  });
-  canvas.addEventListener('click', () => {
+  canvas.addEventListener('click', e => {
+    const r = canvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) * canvas.width / r.width;
+    const y = (e.clientY - r.top) * canvas.height / r.height;
+    const hit = UI.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+    if (hit) { hit.fn(); return; }
     if (state === 'letter') closeLetter();
     else if (state === 'dialog') advance();
   });
@@ -730,7 +769,7 @@
     } else {
       ctx.font = '12px Inter, system-ui, sans-serif';
       ctx.fillStyle = '#9fb3ab';
-      ctx.fillText('Clue disembunyikan. Tekan tombol di bawah peta atau tombol C untuk melihatnya.', 16, 42);
+      ctx.fillText('Clue disembunyikan. Tekan Tampilkan clue di bawah peta atau tombol C.', 16, 42);
     }
   }
 
@@ -766,6 +805,7 @@
     if (state === 'letter') drawLetter();
     if (state === 'end') drawResult();
     ctx.restore();
+    drawPanel();
   }
 
   // ---------- Balon dialog di dalam peta ----------
