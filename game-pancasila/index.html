@@ -5,7 +5,8 @@
 <title>Pancasila: The Living Values</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1a1c">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <meta name="claude:search" content="Demo playable game edukasi Pendidikan Pancasila berlatar Kota Harmoni, dua level. Level 1 tentang musyawarah di halaman sekolah, Level 2 tentang gotong royong di permukiman warga. Pemain berbicara dengan tokoh, mengumpulkan alasan warga, memilih keputusan, lalu menjawab pertanyaan refleksi. Tampilan gelap, bahasa Indonesia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +114,8 @@
   const ASSETS = {
     player1: 'assets/player-1.png', player2: 'assets/player-2.png',
     neighbor1: 'assets/neighbor-1.png', neighbor2: 'assets/neighbor-2.png',
-    tree: 'assets/tree-green.png', bench: 'assets/bench-wood-down.png', table: 'assets/terrace-table.png'
+    tree: 'assets/tree-green.png', bench: 'assets/bench-wood-down.png', table: 'assets/terrace-table.png',
+    bakery: 'assets/bakery.png', flower: 'assets/flower-shop.png', cafe: 'assets/cafe.png'
   };
   const SPR = {};
   for (const [k, src] of Object.entries(ASSETS)) { const im = new Image(); im.src = src; SPR[k] = im; }
@@ -662,6 +664,29 @@
   });
 
   // ---------- Gambar ----------
+  // Gedung dari asset Cozy Town (1x) digambar setelah lantai, agar tidak tertimpa tile di bawahnya
+  function drawBuildings() {
+    if (!ready('bakery') || !ready('cafe') || !ready('flower')) return;
+    for (let ty = 0; ty < ROWS; ty++) {
+      for (let tx = 0; tx < COLS; tx++) {
+        const c = grid[ty][tx];
+        const above = grid[ty - 1] ? grid[ty - 1][tx] : '';
+        const px = tx * TILE, py = ty * TILE;
+        if (c === '#' && above !== '#') {
+          let s = tx;
+          while (s > 0 && grid[ty][s - 1] === '#') s--;
+          if ((tx - s) % 2 === 0) {
+            const k = ((tx - s) / 2 + ty) % 2 ? 'flower' : 'bakery';
+            ctx.drawImage(SPR[k], px, py - 16);     // 64x80, alas sejajar dengan blok 2x2
+          }
+        }
+        if (c === 'B' && above !== 'B' && grid[ty][tx - 1] !== 'B') {
+          ctx.drawImage(SPR.cafe, px - 8, py - 16); // 80x80, Balai RT memakai gambar kafe sebagai pengganti
+        }
+      }
+    }
+  }
+
   function drawTile(tx, ty, c) {
     const px = tx * TILE, py = ty * TILE;
     ctx.fillStyle = (tx + ty) % 2 ? '#4f7d4a' : '#558754';
@@ -669,6 +694,8 @@
     if (c === 'p') {
       ctx.fillStyle = '#cfae72';
       ctx.fillRect(px, py, TILE, TILE);
+    } else if (c === '#' && ready('bakery')) {
+      // gambar gedung dipasang di drawBuildings
     } else if (c === '#') {
       ctx.fillStyle = ty === 1 ? '#5b3a2e' : '#8a5f4c';
       ctx.fillRect(px, py, TILE, TILE);
@@ -697,6 +724,8 @@
       ctx.fillRect(px + 2, py + 8, 28, 16);
       ctx.fillStyle = '#d19a63';
       ctx.fillRect(px + 2, py + 8, 28, 4);
+    } else if (c === 'B' && ready('cafe')) {
+      // gambar Balai RT dipasang di drawBuildings
     } else if (c === 'B') {
       ctx.fillStyle = '#3d6b8c';
       ctx.fillRect(px + 1, py + 4, 30, 28);
@@ -782,6 +811,7 @@
     ctx.imageSmoothingEnabled = false;
     for (let ty = 0; ty < ROWS; ty++)
       for (let tx = 0; tx < COLS; tx++) drawTile(tx, ty, grid[ty][tx]);
+    drawBuildings();
     const near = state === 'explore' ? nearest() : null;
     for (const n of npcs) {
       if (n.obj) {
