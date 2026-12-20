@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animasi Kartun Advokasi Kelompok 2</title>
+<style>
+  :root { --sky:#bfe6ff; --ground:#9be08f; --ink:#1d2433; --accent:#ff8a3d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif; background:#eef7ff; color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
+  header { background:var(--accent); color:#fff; padding:12px 18px; font-weight:700; font-size:18px; text-align:center; }
+  .stage { position:relative; flex:1; width:100%; max-width:820px; margin:0 auto; min-height:420px; overflow:hidden; background:linear-gradient(var(--sky) 0%, var(--sky) 62%, var(--ground) 62%, var(--ground) 100%); }
+  .scene { position:absolute; inset:0; opacity:0; transition:opacity .5s; pointer-events:none; }
+  .scene.active { opacity:1; }
+  .title { position:absolute; top:24px; width:100%; text-align:center; }
+  .title h1 { margin:0; font-size:30px; color:#fff; text-shadow:0 3px 0 #2b7bb9; }
+  .title p { margin:4px 0; font-size:17px; color:#1d2433; background:#fff8; display:inline-block; padding:4px 12px; border-radius:12px; }
+  .char { position:absolute; bottom:90px; width:120px; text-align:center; transition:transform .5s; }
+  .char svg { width:110px; height:150px; }
+  .char .name { display:inline-block; background:#fff; border-radius:10px; padding:2px 8px; font-size:14px; font-weight:700; border:2px solid var(--ink); margin-top:2px; }
+  .bob { animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0);} 50% { transform:translateY(-8px);} }
+  .talk { animation: talk .4s ease-in-out infinite alternate; }
+  @keyframes talk { from { transform:scale(1);} to { transform:scale(1.04);} }
+  .bubble { position:absolute; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:12px 14px; font-size:16px; line-height:1.4; max-width:320px; box-shadow:4px 4px 0 var(--ink); opacity:0; transform:scale(.6); transition:all .4s cubic-bezier(.3,1.6,.6,1); }
+  .bubble.show { opacity:1; transform:scale(1); }
+  .bubble.warn { border-color:#c0392b; }
+  .bubble b { color:#c0392b; }
+  .board { position:absolute; left:50%; top:90px; transform:translateX(-50%); background:#fff; border:3px solid var(--ink); border-radius:14px; padding:14px 18px; box-shadow:5px 5px 0 var(--ink); font-size:17px; line-height:1.6; min-width:280px; text-align:left; opacity:0; transition:opacity .5s; }
+  .board.show { opacity:1; }
+  .board h3 { margin:0 0 6px; text-align:center; }
+  .stars { position:absolute; font-size:26px; animation: twinkle 1.5s infinite alternate; }
+  @keyframes twinkle { from { opacity:.3;} to { opacity:1;} }
+  .sun { position:absolute; top:16px; right:30px; width:70px; height:70px; border-radius:50%; background:#ffd43b; border:3px solid #e6a800; animation: spin 12s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg);} }
+  .sub { position:relative; left:0; right:0; text-align:center; pointer-events:none; padding:10px 8px; background:#eef7ff; min-height:58px; }
+  .sub span { background:rgba(29,36,51,.85); color:#fff; padding:6px 14px; border-radius:8px; font-size:15px; display:inline-block; max-width:92%; line-height:1.4; }
+  .controls { display:flex; gap:8px; justify-content:center; align-items:center; padding:12px; background:#fff; border-top:2px solid var(--ink); flex-wrap:wrap; }
+  button { font-size:15px; padding:9px 16px; border-radius:12px; border:3px solid var(--ink); background:var(--accent); color:#fff; font-weight:700; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+  button.alt { background:#fff; color:var(--ink); }
+  select { font-size:14px; padding:7px; border-radius:10px; border:2px solid var(--ink); }
+  .prog { font-size:14px; min-width:60px; text-align:center; }
+  /* Tampilan ponsel */
+  @media (max-width: 600px) {
+    header { font-size:15px; padding:10px 12px; }
+    .stage { min-height:360px; }
+    .title h1 { font-size:21px; }
+    .title p { font-size:14px; }
+    .char { width:84px !important; bottom:70px; }
+    .char svg { width:76px; height:104px; }
+    .char .name { font-size:12px; }
+    .bubble { font-size:14px !important; max-width:62% !important; padding:8px 10px; left:3% !important; right:auto; }
+    .board { min-width:0; width:88%; font-size:14px; padding:10px 12px; top:60px !important; }
+    .board h3 { font-size:16px; }
+    .sub span { font-size:14px; max-width:96%; }
+    .controls { gap:6px; padding:8px; }
+    button { font-size:14px; padding:8px 11px; }
+    select { font-size:13px; }
+    .prog { min-width:auto; }
+  }
+</style>
+</head>
+<body>
+<header>Panduan Advokasi Kelompok 2: Biaya Tambahan dan Tip</header>
+<div class="stage" id="stage">
+  <div class="sun"></div>
+
+  <!-- Scene 0: Pembukaan -->
+  <section class="scene" data-text="Selamat datang. Ini panduan advokasi Kelompok 2 untuk rapat study tour Prodi PPKn UMPO 2027 bersama CV. Indo Semesta Raya, dengan 41 peserta.">
+    <div class="title"><h1>Rapat Advokasi Study Tour</h1><p>Kelompok 2: Biaya Tambahan dan Tip</p></div>
+    <div class="board show" style="top:150px;"><h3>Study Tour PPKn UMPO 2027</h3>41 peserta | Vendor: CV. Indo Semesta Raya</div>
+  </section>
+
+  <!-- Scene 1: Aturan -->
+  <section class="scene" data-text="Aturan dasar rapat. Bicara bergiliran, pakai kata kami, dan tidak ada kesepakatan harga, janji lisan, atau DP di ruangan.">
+    <div class="board show" style="top:50px;"><h3>Aturan Dasar</h3>1. Bicara bergiliran 1, 2, 3, 4<br>2. Pakai kata "kami"<br>3. Diam sejenak setelah bertanya<br><b style="color:#c0392b">4. Tidak ada janji lisan atau DP di ruangan</b></div>
+  </section>
+
+  <!-- Scene 2: Kenalan -->
+  <section class="scene" data-text="Ini anggota Kelompok 2. Tata, Aldrin, Rahma, dan Khendy.">
+    <div class="char bob" style="left:8%;" id="c-tata"></div>
+    <div class="char bob" style="left:30%; animation-delay:.2s" id="c-aldrin"></div>
+    <div class="char bob" style="left:52%; animation-delay:.4s" id="c-rahma"></div>
+    <div class="char bob" style="left:74%; animation-delay:.6s" id="c-khendy"></div>
+  </section>
+
+  <!-- Scene 3: Tata -->
+  <section class="scene" data-text="Tata bertanya soal transit pagi. Nama rumah makan dan fasilitasnya, karena biaya Rp100.000 per orang atau Rp4.100.000 per bus.">
+    <div class="char bob" style="left:8%;" id="s3-tata"></div>
+    <div class="bubble show" style="left:20%; top:40px;"><b>Tata:</b> Transit pagi jam 05.00 sampai 07.00 itu rumah makan apa? Biayanya Rp100.000 per orang, kan?</div>
+  </section>
+
+  <!-- Scene 4: Aldrin -->
+  <section class="scene" data-text="Aldrin bertanya perbedaan honor Tour Leader dan tip Driver dan Crew, masing-masing Rp1.800.000 per bus. Mana yang wajib, mana yang sukarela, dan apakah satu Tour Leader cukup untuk 41 peserta?">
+    <div class="char bob" style="left:30%;" id="s4-aldrin"></div>
+    <div class="bubble show" style="left:4%; top:30px; max-width:360px;"><b>Aldrin:</b> Kami mohon dijelaskan honor Tour Leader dan tip Driver dan Crew. Mana yang wajib, mana sukarela? Dan apakah satu Tour Leader cukup untuk 41 peserta?</div>
+  </section>
+
+  <!-- Scene 5: Rahma -->
+  <section class="scene" data-text="Rahma menanyakan nama perusahaan asuransi, cakupan manfaatnya, dan pecahan pos Rp100.000 per orang.">
+    <div class="char bob" style="left:52%;" id="s5-rahma"></div>
+    <div class="bubble show" style="left:10%; top:40px;"><b>Rahma:</b> Asuransi Rp25.000 per orang itu perusahaannya apa? Dan pos Rp100.000 isinya apa saja?</div>
+  </section>
+
+  <!-- Scene 6: Khendy -->
+  <section class="scene" data-text="Khendy bertanya mengapa tip Rp1.800.000 masih ditagih, padahal biaya kru seharusnya sudah masuk sewa bus. Apakah wajib atau bisa dihapus?">
+    <div class="char bob" style="left:74%;" id="s6-khendy"></div>
+    <div class="bubble show" style="left:12%; top:40px;"><b>Khendy:</b> Kalau kru sudah masuk sewa bus, kenapa tip Rp1.800.000 masih ditagih? Wajib atau bisa dihapus?</div>
+  </section>
+
+  <!-- Scene 7: Vendor jawab 1 -->
+  <section class="scene" data-text="Vendor menjawab bahwa transit pagi itu standar dan sudah termasuk makan pagi. Cara membalas: minta nama lokasi dan tarif resmi. Jadwal Hari 2 tertulis optional, tetapi konsumsi tetap ditagih penuh.">
+    <div class="char bob" style="left:72%;" id="s7-vendor"></div>
+    <div class="bubble show" style="left:6%; top:30px;"><b>Vendor:</b> Transit pagi itu standar, sudah termasuk makan pagi.</div>
+    <div class="bubble show warn" style="left:6%; top:150px; border-color:#2b7bb9;"><b style="color:#2b7bb9">Tata:</b> Mohon nama lokasi dan tarif resmi. Jadwal Hari 2 tertulis optional, tetapi konsumsi tetap ditagih penuh.</div>
+  </section>
+
+  <!-- Scene 8: Vendor jawab 2 -->
+  <section class="scene" data-text="Vendor menjawab bahwa tip driver wajib karena perjalanan jauh, dan kampus lain juga memakai skema ini. Kami jawab bahwa laporan ke orang tua tidak bisa memakai patokan kampus lain. Mohon diperjelas: honor resmi atau tip sukarela?">
+    <div class="char bob" style="left:72%;" id="s8-vendor"></div>
+    <div class="bubble show" style="left:4%; top:30px;"><b>Vendor:</b> Tip driver wajib, perjalanan kita jauh. Kampus lain juga begitu.</div>
+    <div class="bubble show" style="left:4%; top:150px; border-color:#2b7bb9;"><b style="color:#2b7bb9">Aldrin:</b> Kami tidak bisa memakai patokan kampus lain untuk laporan orang tua. Mohon diperjelas: honor resmi atau tip sukarela?</div>
+  </section>
+
+  <!-- Scene 9: Vendor jawab 3 -->
+  <section class="scene" data-text="Vendor menjawab bahwa asuransi itu standar dan pos Rp100.000 untuk biaya tak terduga. Kami minta nama perusahaan, lembar polis, dan rincian pos Rp100.000.">
+    <div class="char bob" style="left:72%;" id="s9-vendor"></div>
+    <div class="bubble show" style="left:4%; top:30px;"><b>Vendor:</b> Asuransi itu standar. Pos Rp100.000 untuk jaga-jaga biaya tak terduga.</div>
+    <div class="bubble show" style="left:4%; top:150px; border-color:#2b7bb9;"><b style="color:#2b7bb9">Rahma:</b> Dicatat. Mohon nama perusahaan, lembar polis, dan rincian banner, parkir, PPPK ringan.</div>
+  </section>
+
+  <!-- Scene 10: Bukti -->
+  <section class="scene" data-text="Bukti tertulis yang kami minta: rincian transit pagi Rp4.100.000 per bus, nama dan lembar polis asuransi, pecahan pos Rp100.000 per orang, dan status tip driver serta Tour Leader secara tertulis.">
+    <div class="board show" style="top:40px;"><h3>Bukti Tertulis yang Diminta</h3>1. Rincian transit pagi Rp4.100.000 per bus<br>2. Nama dan lembar polis asuransi<br>3. Pecahan pos Rp100.000 per orang<br>4. Status tip driver dan Tour Leader tertulis</div>
+  </section>
+
+  <!-- Scene 11: Penutup -->
+  <section class="scene" data-text="Terima kasih atas waktunya. Kami tunggu revisi RAB tertulis beserta bukti resminya dalam dua sampai tiga hari kerja sebelum mengambil keputusan.">
+    <div class="board show" style="top:60px;"><h3>Penutup Rapat</h3>"Terima kasih atas waktunya, Pak/Bu. Kami tunggu revisi RAB tertulis beserta bukti resminya dalam 2-3 hari kerja sebelum mengambil keputusan."</div>
+    <div class="char bob" style="left:40%;" id="s11-end"></div>
+  </section>
+</div>
+
+<div class="sub"><span id="sub"></span></div>
+
+<div class="controls">
+  <button class="alt" id="prev">Sebelumnya</button>
+  <button id="play">Putar</button>
+  <button class="alt" id="next">Berikutnya</button>
+  <span class="prog" id="prog"></span>
+  <select id="speed"><option value="0.9">Lambat</option><option value="1" selected>Normal</option><option value="1.15">Cepat</option></select>
+</div>
+
+<script>
+  // Karakter kartun 2D dibuat dari SVG sederhana
+  const colors = { tata:'#ff8a3d', aldrin:'#4dabf7', rahma:'#f783ac', khendy:'#63e6be', vendor:'#9775fa', end:'#ffd43b' };
+  const names = { tata:'Tata', aldrin:'Aldrin', rahma:'Rahma', khendy:'Khendy', vendor:'Vendor', end:'Tim' };
+  function face(c, label, vendor) {
+    const body = vendor
+      ? `<rect x="30" y="92" width="50" height="54" rx="8" fill="#2b2b2b"/><rect x="40" y="86" width="30" height="10" rx="3" fill="#555"/>`
+      : `<rect x="32" y="92" width="46" height="50" rx="16" fill="${c}"/>`;
+    return `<svg viewBox="0 0 110 150" class="talk">
+      <circle cx="55" cy="55" r="34" fill="#ffe0bd" stroke="#1d2433" stroke-width="3"/>
+      <path d="M22 50 Q55 10 88 50 Q80 30 55 28 Q30 28 22 50Z" fill="#3b2a1e" stroke="#1d2433" stroke-width="2"/>
+      <circle cx="44" cy="58" r="4" fill="#1d2433"/><circle cx="66" cy="58" r="4" fill="#1d2433"/>
+      <path d="M45 74 Q55 82 65 74" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+      ${body}
+      <line x1="32" y1="104" x2="14" y2="132" stroke="#1d2433" stroke-width="7" stroke-linecap="round"/>
+      <line x1="78" y1="104" x2="96" y2="132" stroke="#1d2433" stroke-width="7" stroke-linecap="round"/>
+      <line x1="44" y1="142" x2="44" y2="150" stroke="#1d2433" stroke-width="7"/>
+      <line x1="66" y1="142" x2="66" y2="150" stroke="#1d2433" stroke-width="7"/>
+    </svg><div class="name">${label}</div>`;
+  }
+  const put = (id, key, vendor) => { const el = document.getElementById(id); if (el) el.innerHTML = face(colors[key], names[key], vendor); };
+  ['tata','aldrin','rahma','khendy'].forEach(k => put('c-'+k, k));
+  put('s3-tata','tata'); put('s4-aldrin','aldrin'); put('s5-rahma','rahma'); put('s6-khendy','khendy');
+  ['s7-vendor','s8-vendor','s9-vendor'].forEach(id => put(id,'vendor',true));
+  put('s11-end','end');
+
+  // Kontrol narasi dan subtitle
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const sub = document.getElementById('sub');
+  const prog = document.getElementById('prog');
+  const playBtn = document.getElementById('play');
+  const speedSel = document.getElementById('speed');
+  const synth = window.speechSynthesis;
+  let idx = 0, playing = false;
+
+  function pickVoice() {
+    const v = synth.getVoices();
+    return v.find(x => x.lang === 'id-ID') || v.find(x => x.lang.startsWith('id')) || null;
+  }
+  // Pembicara per adegan: narrator, tata, aldrin, rahma, khendy, vendor
+  const roles = ['narrator','narrator','narrator','tata','aldrin','rahma','khendy','vendor','vendor','vendor','narrator','narrator'];
+  const voiceProfiles = {
+    narrator: { voiceIndex: 0, pitch: 1.0, rate: 1.0 },
+    tata:     { voiceIndex: 1, pitch: 1.35, rate: 1.05 },
+    aldrin:   { voiceIndex: 2, pitch: 0.8, rate: 0.95 },
+    rahma:    { voiceIndex: 3, pitch: 1.2, rate: 1.0 },
+    khendy:   { voiceIndex: 4, pitch: 1.05, rate: 1.1 },
+    vendor:   { voiceIndex: 5, pitch: 0.65, rate: 0.9 }
+  };
+  function show(i) {
+    idx = (i + scenes.length) % scenes.length;
+    scenes.forEach((s, k) => s.classList.toggle('active', k === idx));
+    sub.innerHTML = '<span></span>';
+    sub.querySelector('span').textContent = scenes[idx].dataset.text || '';
+    prog.textContent = (idx + 1) + ' / ' + scenes.length;
+  }
+  function speak(i, after) {
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(scenes[i].dataset.text || '');
+    u.lang = 'id-ID';
+    // Setiap pembicara dibedakan dengan suara (jika tersedia) dan nada yang berbeda
+    const role = roles[i] || 'narrator';
+    const idVoices = synth.getVoices().filter(x => x.lang.startsWith('id'));
+    const profile = voiceProfiles[role];
+    const v = idVoices.length ? idVoices[profile.voiceIndex % idVoices.length] : pickVoice();
+    if (v) u.voice = v;
+    u.pitch = profile.pitch;
+    u.rate = parseFloat(speedSel.value) * profile.rate;
+    u.onend = () => { if (playing && after) after(); };
+    u.onerror = () => { if (playing && after) setTimeout(after, 2500); };
+    synth.speak(u);
+  }
+  function playFrom(i) {
+    playing = true; playBtn.textContent = 'Jeda';
+    show(i);
+    speak(idx, () => { if (idx < scenes.length - 1) playFrom(idx + 1); else stopAll(); });
+  }
+  function stopAll() { playing = false; synth.cancel(); playBtn.textContent = 'Putar'; }
+
+  playBtn.onclick = () => { if (playing) stopAll(); else playFrom(idx); };
+  document.getElementById('next').onclick = () => { const w = playing; stopAll(); show(idx + 1); if (w) playFrom(idx); };
+  document.getElementById('prev').onclick = () => { const w = playing; stopAll(); show(idx - 1); if (w) playFrom(idx); };
+  show(0);
+</script>
+</body>
+</html>
