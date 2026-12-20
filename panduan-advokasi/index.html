@@ -2,238 +2,518 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Animasi Kartun Advokasi Kelompok 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animasi Advokasi Study Tour PPKn UMPO 2027</title>
 <style>
-  :root { --sky:#bfe6ff; --ground:#9be08f; --ink:#1d2433; --accent:#ff8a3d; }
+  :root { --ink:#1d2433; --accent:#f76707; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif; background:#eef7ff; color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
-  header { background:var(--accent); color:#fff; padding:12px 18px; font-weight:700; font-size:18px; text-align:center; }
-  .stage { position:relative; flex:1; width:100%; max-width:820px; margin:0 auto; min-height:420px; overflow:hidden; background:linear-gradient(var(--sky) 0%, var(--sky) 62%, var(--ground) 62%, var(--ground) 100%); }
-  .scene { position:absolute; inset:0; opacity:0; transition:opacity .5s; pointer-events:none; }
-  .scene.active { opacity:1; }
-  .title { position:absolute; top:24px; width:100%; text-align:center; }
-  .title h1 { margin:0; font-size:30px; color:#fff; text-shadow:0 3px 0 #2b7bb9; }
-  .title p { margin:4px 0; font-size:17px; color:#1d2433; background:#fff8; display:inline-block; padding:4px 12px; border-radius:12px; }
-  .char { position:absolute; bottom:90px; width:120px; text-align:center; transition:transform .5s; }
-  .char svg { width:110px; height:150px; }
-  .char .name { display:inline-block; background:#fff; border-radius:10px; padding:2px 8px; font-size:14px; font-weight:700; border:2px solid var(--ink); margin-top:2px; }
-  .bob { animation: bob 1.4s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform:translateY(0);} 50% { transform:translateY(-8px);} }
-  .talk { animation: talk .4s ease-in-out infinite alternate; }
-  @keyframes talk { from { transform:scale(1);} to { transform:scale(1.04);} }
-  .bubble { position:absolute; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:12px 14px; font-size:16px; line-height:1.4; max-width:320px; box-shadow:4px 4px 0 var(--ink); opacity:0; transform:scale(.6); transition:all .4s cubic-bezier(.3,1.6,.6,1); }
-  .bubble.show { opacity:1; transform:scale(1); }
-  .bubble.warn { border-color:#c0392b; }
-  .bubble b { color:#c0392b; }
-  .board { position:absolute; left:50%; top:90px; transform:translateX(-50%); background:#fff; border:3px solid var(--ink); border-radius:14px; padding:14px 18px; box-shadow:5px 5px 0 var(--ink); font-size:17px; line-height:1.6; min-width:280px; text-align:left; opacity:0; transition:opacity .5s; }
-  .board.show { opacity:1; }
-  .board h3 { margin:0 0 6px; text-align:center; }
-  .stars { position:absolute; font-size:26px; animation: twinkle 1.5s infinite alternate; }
-  @keyframes twinkle { from { opacity:.3;} to { opacity:1;} }
-  .sun { position:absolute; top:16px; right:30px; width:70px; height:70px; border-radius:50%; background:#ffd43b; border:3px solid #e6a800; animation: spin 12s linear infinite; }
-  @keyframes spin { to { transform:rotate(360deg);} }
-  .sub { position:relative; left:0; right:0; text-align:center; pointer-events:none; padding:10px 8px; background:#eef7ff; min-height:58px; }
-  .sub span { background:rgba(29,36,51,.85); color:#fff; padding:6px 14px; border-radius:8px; font-size:15px; display:inline-block; max-width:92%; line-height:1.4; }
-  .controls { display:flex; gap:8px; justify-content:center; align-items:center; padding:12px; background:#fff; border-top:2px solid var(--ink); flex-wrap:wrap; }
-  button { font-size:15px; padding:9px 16px; border-radius:12px; border:3px solid var(--ink); background:var(--accent); color:#fff; font-weight:700; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+  html, body { height:100%; }
+  body { margin:0; display:flex; flex-direction:column; height:100vh; height:100dvh; background:#eaf4ff; color:var(--ink);
+         font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif; }
+  header { flex:none; background:var(--accent); color:#fff; padding:9px 12px; font-weight:700; font-size:16px; text-align:center; }
+  #stage { flex:1; min-height:0; width:100%; max-width:900px; margin:0 auto; position:relative; display:flex; flex-direction:column; overflow:hidden;
+           background:linear-gradient(#bfe6ff 0 66%, #9be08f 66% 100%); }
+  .sun { position:absolute; top:10px; right:14px; width:46px; height:46px; border-radius:50%; background:#ffd43b; border:3px solid #e6a800; pointer-events:none; animation:spin 14s linear infinite; }
+  .sun::after { content:""; position:absolute; inset:-9px; border-radius:50%; border:3px dotted #ffd43b; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #chip { position:absolute; top:8px; left:8px; right:70px; z-index:2; }
+  #chip span { display:inline-block; background:#fff; border:2px solid var(--ink); border-radius:999px; padding:3px 11px; font-size:13px; font-weight:700; }
+  #talk { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:40px 12px 8px; overflow-y:auto; }
+  #bubble { position:relative; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:12px 16px 14px; max-width:640px; width:100%;
+            box-shadow:4px 4px 0 var(--ink); margin-bottom:14px; font-size:clamp(15px,2.3vw,20px); line-height:1.45; }
+  #bubble .who { display:inline-block; color:#fff; font-weight:700; font-size:13px; padding:2px 10px; border-radius:999px; margin-bottom:6px; }
+  #bubble::after { content:""; position:absolute; bottom:-11px; left:calc(var(--tail,50%) - 9px); width:16px; height:16px; background:#fff;
+                   border-right:3px solid var(--ink); border-bottom:3px solid var(--ink); transform:rotate(45deg); }
+  #bubble.narr { background:#fff3bf; }
+  #bubble.narr::after { background:#fff3bf; left:calc(50% - 9px); }
+  #bubble.pop { animation:pop .35s cubic-bezier(.3,1.6,.6,1); }
+  @keyframes pop { from { transform:scale(.88); opacity:.2; } to { transform:scale(1); opacity:1; } }
+  #cast { flex:none; display:flex; align-items:flex-end; gap:4px; padding:0 8px 8px; min-height:132px; }
+  .char { flex:1 1 0; min-width:0; max-width:112px; text-align:center; }
+  .char svg { display:block; width:100%; height:auto; max-height:112px; overflow:visible; }
+  .char .name { display:inline-block; max-width:100%; background:#fff; border:2px solid var(--ink); border-radius:9px; padding:0 6px; font-size:11px; font-weight:700; overflow-wrap:anywhere; line-height:1.3; }
+  .spacer { flex:.6 1 0; }
+  .mouth { transform-box:fill-box; transform-origin:center; transform:scaleY(.35); }
+  .speaking .mouth { animation:mouth .22s infinite alternate; }
+  @keyframes mouth { from { transform:scaleY(.35); } to { transform:scaleY(1.25); } }
+  .speaking svg { animation:hop .45s ease-in-out infinite alternate; }
+  @keyframes hop { from { transform:translateY(0); } to { transform:translateY(-7px); } }
+  #subbar { flex:none; width:100%; max-width:900px; margin:0 auto; background:#1d2433; color:#fff; text-align:center; padding:7px 10px; font-size:14px; line-height:1.4; min-height:48px;
+            display:flex; align-items:center; justify-content:center; }
+  #subbar.off { visibility:hidden; }
+  #note { flex:none; background:#fff3bf; color:#5c4400; font-size:12.5px; padding:5px 10px; text-align:center; display:none; }
+  #bar { height:5px; background:#d0d7e2; }
+  #bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .controls { flex:none; display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center; padding:8px 8px calc(8px + env(safe-area-inset-bottom)); background:#fff; border-top:2px solid var(--ink); }
+  button { font:inherit; font-size:14px; font-weight:700; padding:8px 13px; border-radius:11px; border:3px solid var(--ink); background:var(--accent); color:#fff; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
   button.alt { background:#fff; color:var(--ink); }
-  select { font-size:14px; padding:7px; border-radius:10px; border:2px solid var(--ink); }
-  .prog { font-size:14px; min-width:60px; text-align:center; }
-  /* Tampilan ponsel */
-  @media (max-width: 600px) {
-    header { font-size:15px; padding:10px 12px; }
-    .stage { min-height:360px; }
-    .title h1 { font-size:21px; }
-    .title p { font-size:14px; }
-    .char { width:84px !important; bottom:70px; }
-    .char svg { width:76px; height:104px; }
-    .char .name { font-size:12px; }
-    .bubble { font-size:14px !important; max-width:62% !important; padding:8px 10px; left:3% !important; right:auto; }
-    .board { min-width:0; width:88%; font-size:14px; padding:10px 12px; top:60px !important; }
-    .board h3 { font-size:16px; }
-    .sub span { font-size:14px; max-width:96%; }
-    .controls { gap:6px; padding:8px; }
-    button { font-size:14px; padding:8px 11px; }
-    select { font-size:13px; }
-    .prog { min-width:auto; }
+  select { font:inherit; font-size:13px; padding:7px; border-radius:10px; border:2px solid var(--ink); max-width:100%; background:#fff; }
+  #sceneSel { flex:1 1 100%; }
+  @media (min-width:700px) {
+    header { font-size:19px; padding:11px; }
+    .char .name { font-size:13px; }
+    .controls { gap:8px; }
+    #sceneSel { flex:0 1 260px; }
+    #subbar { font-size:17px; }
   }
 </style>
 </head>
 <body>
-<header>Panduan Advokasi Kelompok 2: Biaya Tambahan dan Tip</header>
-<div class="stage" id="stage">
+<header>Panduan Advokasi Study Tour PPKn UMPO 2027</header>
+<div id="stage">
   <div class="sun"></div>
-
-  <!-- Scene 0: Pembukaan -->
-  <section class="scene" data-text="Selamat datang. Ini panduan advokasi Kelompok 2 untuk rapat study tour Prodi PPKn UMPO 2027 bersama CV. Indo Semesta Raya, dengan 41 peserta.">
-    <div class="title"><h1>Rapat Advokasi Study Tour</h1><p>Kelompok 2: Biaya Tambahan dan Tip</p></div>
-    <div class="board show" style="top:150px;"><h3>Study Tour PPKn UMPO 2027</h3>41 peserta | Vendor: CV. Indo Semesta Raya</div>
-  </section>
-
-  <!-- Scene 1: Aturan -->
-  <section class="scene" data-text="Aturan dasar rapat. Bicara bergiliran, pakai kata kami, dan tidak ada kesepakatan harga, janji lisan, atau DP di ruangan.">
-    <div class="board show" style="top:50px;"><h3>Aturan Dasar</h3>1. Bicara bergiliran 1, 2, 3, 4<br>2. Pakai kata "kami"<br>3. Diam sejenak setelah bertanya<br><b style="color:#c0392b">4. Tidak ada janji lisan atau DP di ruangan</b></div>
-  </section>
-
-  <!-- Scene 2: Kenalan -->
-  <section class="scene" data-text="Ini anggota Kelompok 2. Tata, Aldrin, Rahma, dan Khendy.">
-    <div class="char bob" style="left:8%;" id="c-tata"></div>
-    <div class="char bob" style="left:30%; animation-delay:.2s" id="c-aldrin"></div>
-    <div class="char bob" style="left:52%; animation-delay:.4s" id="c-rahma"></div>
-    <div class="char bob" style="left:74%; animation-delay:.6s" id="c-khendy"></div>
-  </section>
-
-  <!-- Scene 3: Tata -->
-  <section class="scene" data-text="Tata bertanya soal transit pagi. Nama rumah makan dan fasilitasnya, karena biaya Rp100.000 per orang atau Rp4.100.000 per bus.">
-    <div class="char bob" style="left:8%;" id="s3-tata"></div>
-    <div class="bubble show" style="left:20%; top:40px;"><b>Tata:</b> Transit pagi jam 05.00 sampai 07.00 itu rumah makan apa? Biayanya Rp100.000 per orang, kan?</div>
-  </section>
-
-  <!-- Scene 4: Aldrin -->
-  <section class="scene" data-text="Aldrin bertanya perbedaan honor Tour Leader dan tip Driver dan Crew, masing-masing Rp1.800.000 per bus. Mana yang wajib, mana yang sukarela, dan apakah satu Tour Leader cukup untuk 41 peserta?">
-    <div class="char bob" style="left:30%;" id="s4-aldrin"></div>
-    <div class="bubble show" style="left:4%; top:30px; max-width:360px;"><b>Aldrin:</b> Kami mohon dijelaskan honor Tour Leader dan tip Driver dan Crew. Mana yang wajib, mana sukarela? Dan apakah satu Tour Leader cukup untuk 41 peserta?</div>
-  </section>
-
-  <!-- Scene 5: Rahma -->
-  <section class="scene" data-text="Rahma menanyakan nama perusahaan asuransi, cakupan manfaatnya, dan pecahan pos Rp100.000 per orang.">
-    <div class="char bob" style="left:52%;" id="s5-rahma"></div>
-    <div class="bubble show" style="left:10%; top:40px;"><b>Rahma:</b> Asuransi Rp25.000 per orang itu perusahaannya apa? Dan pos Rp100.000 isinya apa saja?</div>
-  </section>
-
-  <!-- Scene 6: Khendy -->
-  <section class="scene" data-text="Khendy bertanya mengapa tip Rp1.800.000 masih ditagih, padahal biaya kru seharusnya sudah masuk sewa bus. Apakah wajib atau bisa dihapus?">
-    <div class="char bob" style="left:74%;" id="s6-khendy"></div>
-    <div class="bubble show" style="left:12%; top:40px;"><b>Khendy:</b> Kalau kru sudah masuk sewa bus, kenapa tip Rp1.800.000 masih ditagih? Wajib atau bisa dihapus?</div>
-  </section>
-
-  <!-- Scene 7: Vendor jawab 1 -->
-  <section class="scene" data-text="Vendor menjawab bahwa transit pagi itu standar dan sudah termasuk makan pagi. Cara membalas: minta nama lokasi dan tarif resmi. Jadwal Hari 2 tertulis optional, tetapi konsumsi tetap ditagih penuh.">
-    <div class="char bob" style="left:72%;" id="s7-vendor"></div>
-    <div class="bubble show" style="left:6%; top:30px;"><b>Vendor:</b> Transit pagi itu standar, sudah termasuk makan pagi.</div>
-    <div class="bubble show warn" style="left:6%; top:150px; border-color:#2b7bb9;"><b style="color:#2b7bb9">Tata:</b> Mohon nama lokasi dan tarif resmi. Jadwal Hari 2 tertulis optional, tetapi konsumsi tetap ditagih penuh.</div>
-  </section>
-
-  <!-- Scene 8: Vendor jawab 2 -->
-  <section class="scene" data-text="Vendor menjawab bahwa tip driver wajib karena perjalanan jauh, dan kampus lain juga memakai skema ini. Kami jawab bahwa laporan ke orang tua tidak bisa memakai patokan kampus lain. Mohon diperjelas: honor resmi atau tip sukarela?">
-    <div class="char bob" style="left:72%;" id="s8-vendor"></div>
-    <div class="bubble show" style="left:4%; top:30px;"><b>Vendor:</b> Tip driver wajib, perjalanan kita jauh. Kampus lain juga begitu.</div>
-    <div class="bubble show" style="left:4%; top:150px; border-color:#2b7bb9;"><b style="color:#2b7bb9">Aldrin:</b> Kami tidak bisa memakai patokan kampus lain untuk laporan orang tua. Mohon diperjelas: honor resmi atau tip sukarela?</div>
-  </section>
-
-  <!-- Scene 9: Vendor jawab 3 -->
-  <section class="scene" data-text="Vendor menjawab bahwa asuransi itu standar dan pos Rp100.000 untuk biaya tak terduga. Kami minta nama perusahaan, lembar polis, dan rincian pos Rp100.000.">
-    <div class="char bob" style="left:72%;" id="s9-vendor"></div>
-    <div class="bubble show" style="left:4%; top:30px;"><b>Vendor:</b> Asuransi itu standar. Pos Rp100.000 untuk jaga-jaga biaya tak terduga.</div>
-    <div class="bubble show" style="left:4%; top:150px; border-color:#2b7bb9;"><b style="color:#2b7bb9">Rahma:</b> Dicatat. Mohon nama perusahaan, lembar polis, dan rincian banner, parkir, PPPK ringan.</div>
-  </section>
-
-  <!-- Scene 10: Bukti -->
-  <section class="scene" data-text="Bukti tertulis yang kami minta: rincian transit pagi Rp4.100.000 per bus, nama dan lembar polis asuransi, pecahan pos Rp100.000 per orang, dan status tip driver serta Tour Leader secara tertulis.">
-    <div class="board show" style="top:40px;"><h3>Bukti Tertulis yang Diminta</h3>1. Rincian transit pagi Rp4.100.000 per bus<br>2. Nama dan lembar polis asuransi<br>3. Pecahan pos Rp100.000 per orang<br>4. Status tip driver dan Tour Leader tertulis</div>
-  </section>
-
-  <!-- Scene 11: Penutup -->
-  <section class="scene" data-text="Terima kasih atas waktunya. Kami tunggu revisi RAB tertulis beserta bukti resminya dalam dua sampai tiga hari kerja sebelum mengambil keputusan.">
-    <div class="board show" style="top:60px;"><h3>Penutup Rapat</h3>"Terima kasih atas waktunya, Pak/Bu. Kami tunggu revisi RAB tertulis beserta bukti resminya dalam 2-3 hari kerja sebelum mengambil keputusan."</div>
-    <div class="char bob" style="left:40%;" id="s11-end"></div>
-  </section>
+  <div id="chip"><span id="chipTxt"></span></div>
+  <div id="talk"><div id="bubble"><div class="who" id="who"></div><div id="txt"></div></div></div>
+  <div id="cast"></div>
 </div>
-
-<div class="sub"><span id="sub"></span></div>
-
+<div id="subbar"><span id="sub"></span></div>
+<div id="note"></div>
+<div id="bar"><i id="barFill"></i></div>
 <div class="controls">
-  <button class="alt" id="prev">Sebelumnya</button>
+  <button id="prev" class="alt">Sebelumnya</button>
   <button id="play">Putar</button>
-  <button class="alt" id="next">Berikutnya</button>
-  <span class="prog" id="prog"></span>
-  <select id="speed"><option value="0.9">Lambat</option><option value="1" selected>Normal</option><option value="1.15">Cepat</option></select>
+  <button id="next" class="alt">Berikutnya</button>
+  <select id="speed" aria-label="Kecepatan suara">
+    <option value="0.9">Lambat</option>
+    <option value="1" selected>Normal</option>
+    <option value="1.15">Cepat</option>
+  </select>
+  <button id="cc" class="alt">Subtitle: Hidup</button>
+  <select id="sceneSel" aria-label="Pilih adegan"></select>
 </div>
 
 <script>
-  // Karakter kartun 2D dibuat dari SVG sederhana
-  const colors = { tata:'#ff8a3d', aldrin:'#4dabf7', rahma:'#f783ac', khendy:'#63e6be', vendor:'#9775fa', end:'#ffd43b' };
-  const names = { tata:'Tata', aldrin:'Aldrin', rahma:'Rahma', khendy:'Khendy', vendor:'Vendor', end:'Tim' };
-  function face(c, label, vendor) {
-    const body = vendor
-      ? `<rect x="30" y="92" width="50" height="54" rx="8" fill="#2b2b2b"/><rect x="40" y="86" width="30" height="10" rx="3" fill="#555"/>`
-      : `<rect x="32" y="92" width="46" height="50" rx="16" fill="${c}"/>`;
-    return `<svg viewBox="0 0 110 150" class="talk">
-      <circle cx="55" cy="55" r="34" fill="#ffe0bd" stroke="#1d2433" stroke-width="3"/>
-      <path d="M22 50 Q55 10 88 50 Q80 30 55 28 Q30 28 22 50Z" fill="#3b2a1e" stroke="#1d2433" stroke-width="2"/>
-      <circle cx="44" cy="58" r="4" fill="#1d2433"/><circle cx="66" cy="58" r="4" fill="#1d2433"/>
-      <path d="M45 74 Q55 82 65 74" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>
-      ${body}
-      <line x1="32" y1="104" x2="14" y2="132" stroke="#1d2433" stroke-width="7" stroke-linecap="round"/>
-      <line x1="78" y1="104" x2="96" y2="132" stroke="#1d2433" stroke-width="7" stroke-linecap="round"/>
-      <line x1="44" y1="142" x2="44" y2="150" stroke="#1d2433" stroke-width="7"/>
-      <line x1="66" y1="142" x2="66" y2="150" stroke="#1d2433" stroke-width="7"/>
-    </svg><div class="name">${label}</div>`;
-  }
-  const put = (id, key, vendor) => { const el = document.getElementById(id); if (el) el.innerHTML = face(colors[key], names[key], vendor); };
-  ['tata','aldrin','rahma','khendy'].forEach(k => put('c-'+k, k));
-  put('s3-tata','tata'); put('s4-aldrin','aldrin'); put('s5-rahma','rahma'); put('s6-khendy','khendy');
-  ['s7-vendor','s8-vendor','s9-vendor'].forEach(id => put(id,'vendor',true));
-  put('s11-end','end');
+(function () {
+  var INK = '#1d2433';
 
-  // Kontrol narasi dan subtitle
-  const scenes = Array.from(document.querySelectorAll('.scene'));
-  const sub = document.getElementById('sub');
-  const prog = document.getElementById('prog');
-  const playBtn = document.getElementById('play');
-  const speedSel = document.getElementById('speed');
-  const synth = window.speechSynthesis;
-  let idx = 0, playing = false;
-
-  function pickVoice() {
-    const v = synth.getVoices();
-    return v.find(x => x.lang === 'id-ID') || v.find(x => x.lang.startsWith('id')) || null;
+  /* ---------- Karakter ---------- */
+  function mk(name, skin, hair, style, shirt, pitch, rate, vi, color) {
+    return { name: name, skin: skin, hair: hair, style: style, shirt: shirt, pitch: pitch, rate: rate, vi: vi, color: color || shirt };
   }
-  // Pembicara per adegan: narrator, tata, aldrin, rahma, khendy, vendor
-  const roles = ['narrator','narrator','narrator','tata','aldrin','rahma','khendy','vendor','vendor','vendor','narrator','narrator'];
-  const voiceProfiles = {
-    narrator: { voiceIndex: 0, pitch: 1.0, rate: 1.0 },
-    tata:     { voiceIndex: 1, pitch: 1.35, rate: 1.05 },
-    aldrin:   { voiceIndex: 2, pitch: 0.8, rate: 0.95 },
-    rahma:    { voiceIndex: 3, pitch: 1.2, rate: 1.0 },
-    khendy:   { voiceIndex: 4, pitch: 1.05, rate: 1.1 },
-    vendor:   { voiceIndex: 5, pitch: 0.65, rate: 0.9 }
+  var CH = {
+    narrator: { name: 'Narator', pitch: 1, rate: 1, vi: 0, color: '#e67700', narr: true },
+    mod:    Object.assign(mk('Moderator', '#f1c27d', '#222222', 'short', '#0b7285', 0.85, 0.98, 1), { kind: 'mod' }),
+    vendor: Object.assign(mk('Vendor', '#d9a066', '#1a1a1a', 'short', '#2b2b2b', 0.6, 0.92, 2, '#7048e8'), { kind: 'vendor' }),
+    nia:    mk('Nia Tokek', '#f6d0a8', '#4a2c17', 'long', '#f76707', 1.3, 1.03, 3, '#d9480f'),
+    yudha:  mk('Yudha', '#e8b98a', '#1d1d1d', 'short', '#1971c2', 0.82, 0.97, 4),
+    faida:  mk('Faida', '#f1c27d', '#2b1b0e', 'bob', '#ae3ec9', 1.2, 1.0, 5),
+    anisac: mk('Anisa Cahya', '#e8b98a', '#1d1d1d', 'curly', '#e03131', 1.42, 1.05, 6),
+    tata:   mk('Tata', '#f6d0a8', '#6b3e1f', 'long', '#f08c00', 1.35, 1.06, 7, '#c76e00'),
+    aldrin: mk('Aldrin', '#d9a066', '#1d1d1d', 'short', '#1c7ed6', 0.78, 0.95, 8),
+    rahma:  mk('Rahma', '#f1c27d', '#2b1b0e', 'bob', '#e64980', 1.2, 1.0, 9),
+    khendy: mk('Khendy', '#c68642', '#1d1d1d', 'cap', '#2f9e44', 1.0, 1.08, 10),
+    aulia:  mk('Aulia Tokek', '#f6d0a8', '#4a2c17', 'bob', '#0ca678', 1.28, 1.02, 11),
+    salsa:  mk('Salsa', '#e8b98a', '#1d1d1d', 'long', '#fa5252', 1.45, 1.07, 12),
+    arsenta: mk('Arsenta', '#f1c27d', '#6b3e1f', 'curly', '#5f3dc4', 1.08, 0.98, 13),
+    vivia:  mk('Vivia', '#f6d0a8', '#2b1b0e', 'long', '#15aabf', 1.36, 1.04, 14),
+    putri:  mk('Putri', '#e8b98a', '#1d1d1d', 'bob', '#fd7e14', 1.25, 1.0, 15, '#d9480f'),
+    melani: mk('Melani', '#f1c27d', '#4a2c17', 'long', '#a61e4d', 1.4, 1.06, 16),
+    anisad: mk('Anisa Dwi', '#d9a066', '#2b1b0e', 'curly', '#2b8a3e', 1.3, 0.98, 17),
+    anggun: mk('Anggun', '#f6d0a8', '#1d1d1d', 'short', '#364fc7', 1.1, 1.03, 18)
   };
-  function show(i) {
-    idx = (i + scenes.length) % scenes.length;
-    scenes.forEach((s, k) => s.classList.toggle('active', k === idx));
-    sub.innerHTML = '<span></span>';
-    sub.querySelector('span').textContent = scenes[idx].dataset.text || '';
-    prog.textContent = (idx + 1) + ' / ' + scenes.length;
-  }
-  function speak(i, after) {
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(scenes[i].dataset.text || '');
-    u.lang = 'id-ID';
-    // Setiap pembicara dibedakan dengan suara (jika tersedia) dan nada yang berbeda
-    const role = roles[i] || 'narrator';
-    const idVoices = synth.getVoices().filter(x => x.lang.startsWith('id'));
-    const profile = voiceProfiles[role];
-    const v = idVoices.length ? idVoices[profile.voiceIndex % idVoices.length] : pickVoice();
-    if (v) u.voice = v;
-    u.pitch = profile.pitch;
-    u.rate = parseFloat(speedSel.value) * profile.rate;
-    u.onend = () => { if (playing && after) after(); };
-    u.onerror = () => { if (playing && after) setTimeout(after, 2500); };
-    synth.speak(u);
-  }
-  function playFrom(i) {
-    playing = true; playBtn.textContent = 'Jeda';
-    show(i);
-    speak(idx, () => { if (idx < scenes.length - 1) playFrom(idx + 1); else stopAll(); });
-  }
-  function stopAll() { playing = false; synth.cancel(); playBtn.textContent = 'Putar'; }
 
-  playBtn.onclick = () => { if (playing) stopAll(); else playFrom(idx); };
-  document.getElementById('next').onclick = () => { const w = playing; stopAll(); show(idx + 1); if (w) playFrom(idx); };
-  document.getElementById('prev').onclick = () => { const w = playing; stopAll(); show(idx - 1); if (w) playFrom(idx); };
-  show(0);
+  function avatar(key) {
+    var c = CH[key], sk = c.skin, hr = c.hair, sh = c.shirt;
+    var back = '', front = '';
+    var longFront = '<path d="M25 42Q30 16 50 17Q70 16 75 42Q62 29 50 31Q38 29 25 42Z" fill="' + hr + '"/>';
+    if (c.style === 'long') {
+      back = '<path d="M22 46Q20 12 50 12Q80 12 78 46L80 92L66 92L66 52L34 52L34 92L20 92Z" fill="' + hr + '"/>';
+      front = longFront;
+    } else if (c.style === 'bob') {
+      back = '<path d="M21 48Q19 11 50 12Q81 11 79 48L79 64Q70 62 68 54L32 54Q30 62 21 64Z" fill="' + hr + '"/>';
+      front = longFront;
+    } else if (c.style === 'curly') {
+      back = '<circle cx="26" cy="34" r="12" fill="' + hr + '"/><circle cx="74" cy="34" r="12" fill="' + hr + '"/>' +
+             '<circle cx="36" cy="20" r="13" fill="' + hr + '"/><circle cx="64" cy="20" r="13" fill="' + hr + '"/><circle cx="50" cy="16" r="14" fill="' + hr + '"/>';
+      front = '<path d="M26 40Q32 24 50 26Q68 24 74 40Q62 32 50 33Q38 32 26 40Z" fill="' + hr + '"/>';
+    } else if (c.style === 'cap') {
+      front = '<path d="M23 40Q24 12 50 12Q76 12 77 40Z" fill="#e8590c"/><path d="M68 37L93 41L68 45Z" fill="#c2410c"/>';
+    } else {
+      front = '<path d="M24 42Q24 13 50 13Q76 13 76 42Q64 27 50 29Q36 27 24 42Z" fill="' + hr + '"/>';
+    }
+    var sleeve = sh, pants = '#495057', torso, extra = '';
+    if (c.kind === 'vendor') {
+      sleeve = '#2b2b2b'; pants = '#1f1f1f';
+      torso = '<rect x="26" y="74" width="48" height="40" rx="12" fill="#2b2b2b"/><path d="M42 74L50 92L58 74Z" fill="#fff"/><path d="M48 80L52 80L53 98L50 102L47 98Z" fill="#d6336c"/>';
+      extra = '<g fill="none" stroke="#111" stroke-width="2"><rect x="31" y="39" width="15" height="12" rx="4"/><rect x="54" y="39" width="15" height="12" rx="4"/><path d="M46 44H54"/></g>' +
+              '<path d="M42 55Q50 51 58 55Q50 58 42 55Z" fill="#111"/>';
+    } else if (c.kind === 'mod') {
+      torso = '<rect x="26" y="74" width="48" height="40" rx="12" fill="' + sh + '"/><path d="M40 74L50 96L60 74" stroke="#f59f00" stroke-width="3" fill="none"/>' +
+              '<rect x="45" y="94" width="10" height="12" rx="2" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>';
+    } else {
+      torso = '<rect x="27" y="74" width="46" height="40" rx="14" fill="' + sh + '"/>';
+    }
+    return '<svg viewBox="0 0 100 130" aria-hidden="true">' + back +
+      '<rect x="35" y="110" width="11" height="15" rx="4" fill="' + pants + '"/><rect x="54" y="110" width="11" height="15" rx="4" fill="' + pants + '"/>' +
+      '<ellipse cx="40" cy="126" rx="9" ry="4" fill="#212529"/><ellipse cx="60" cy="126" rx="9" ry="4" fill="#212529"/>' +
+      torso +
+      '<path d="M28 82Q15 92 18 106" stroke="' + sleeve + '" stroke-width="9" stroke-linecap="round" fill="none"/>' +
+      '<path d="M72 82Q85 92 82 106" stroke="' + sleeve + '" stroke-width="9" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="18" cy="108" r="5" fill="' + sk + '"/><circle cx="82" cy="108" r="5" fill="' + sk + '"/>' +
+      '<circle cx="50" cy="44" r="26" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.5"/>' + front +
+      '<circle cx="41" cy="46" r="3.2" fill="' + INK + '"/><circle cx="59" cy="46" r="3.2" fill="' + INK + '"/>' +
+      '<circle cx="35" cy="54" r="4" fill="#ff8787" opacity=".45"/><circle cx="65" cy="54" r="4" fill="#ff8787" opacity=".45"/>' +
+      extra +
+      '<ellipse class="mouth" cx="50" cy="60" rx="6" ry="3.5" fill="#7a2b2b"/></svg>';
+  }
+
+  /* ---------- Naskah adegan ---------- */
+  function L(who, text) { return { who: who, text: text }; }
+  var G1 = ['nia', 'yudha', 'faida', 'anisac'];
+  var G2 = ['tata', 'aldrin', 'rahma', 'khendy'];
+  var G3 = ['aulia', 'salsa', 'arsenta', 'vivia'];
+  var G4 = ['putri', 'melani', 'anisad', 'anggun'];
+
+  var scenes = [
+    { title: 'Pembukaan', cast: ['mod', 'vendor'], lines: [
+      L('narrator', 'Panduan advokasi study tour Prodi PPKn UMPO 2027 bersama CV. Indo Semesta Raya, untuk 41 peserta. Animasi ini mencakup empat kelompok.'),
+      L('narrator', 'Pilihan yang dikunci: Hotel 88 Mangga Dua di Jakarta, Hotel Amaris Cihampelas di Bandung, dan Kawah Putih di Ciwidey.')
+    ]},
+    { title: 'Aturan Main', cast: ['mod', 'vendor'], lines: [
+      L('mod', 'Aturan pertama: bingkai sopan dan administratif, demi kerapian laporan ke 41 peserta, orang tua, dan jurusan.'),
+      L('mod', 'Kedua: lawan kelitan tanpa debat. Jangan berdebat memakai harga internet. Kunci kontradiksi dokumen vendor sendiri, lalu minta rate card atau surat penawaran resmi.'),
+      L('mod', 'Ketiga: semua anggota bicara bergiliran satu sampai empat, pakai kata kami, lalu diam sejenak setelah bertanya.'),
+      L('mod', 'Keempat: tidak ada kesepakatan harga, janji lisan, atau pembayaran DP di ruangan.')
+    ]},
+    { title: 'Taktik Awal Vendor', cast: ['mod', 'vendor'], lines: [
+      L('vendor', 'Bus JB 5 kami terbaru, aman dan nyaman, dan kami sudah sering melayani kampus lain. Harga Rp2.800.000 sudah paket aman, tinggal berangkat.'),
+      L('mod', 'Terima kasih, Pak. Kami apresiasi penjelasannya. Agar waktu tidak habis oleh presentasi, mari kita kembali ke daftar pertanyaan dari empat kelompok.')
+    ]},
+
+    { title: 'Kelompok 1: Pertanyaan Hotel dan Transportasi', cast: G1.concat('vendor'), lines: [
+      L('narrator', 'Kelompok 1, hotel dan transportasi. Anggotanya Nia Tokek, Yudha, Faida, dan Anisa Cahya.'),
+      L('nia', 'Kami ingin bertanya, tarif Rp650.000 per malam itu per kamar atau per orang, dan satu kamar diisi berapa mahasiswa?'),
+      L('yudha', 'Untuk Hotel 88 Mangga Dua, jika satu kamar berdua, 21 kamar untuk 41 peserta, anggarannya Rp26.650.000 per malam, sekitar Rp1,27 juta per kamar. Apa tipe kamar dan fasilitasnya?'),
+      L('faida', 'Kami mohon rate card atau surat penawaran resmi group booking dari Hotel 88 Mangga Dua dan Hotel Amaris Cihampelas, kepastian sarapan sudah termasuk atau belum, serta pemisahan management fee biro.'),
+      L('anisac', 'Kami minta kejelasan sewa bus Rp18.000.000: apa saja yang termasuk, tol dipisah dari pos Rp100.000, nama PO bus JB 5 tahun 2024 sampai 2025, dua sopir cadangan, kursi dua-dua, dan jaminan parkir inap bus tidak ditagih terpisah.')
+    ]},
+    { title: 'Kelompok 1: Jika Vendor Berkelit', cast: G1.concat('vendor'), lines: [
+      L('vendor', 'Harga di aplikasi itu promo ritel, beda dengan tarif grup dan proyeksi 2027. Tarif Rp650.000 sudah termasuk jaga-jaga kenaikan harga dan margin biro.'),
+      L('faida', 'Kami tidak perlu berdebat soal harga aplikasi. Cukup lampirkan rate card atau penawaran resmi group booking, lalu pisahkan baris management fee biro.'),
+      L('vendor', 'Lokasi Hotel 88 Mangga Dua strategis di pusat Jakarta, jadi harga dan parkir bus besarnya mahal.'),
+      L('yudha', 'Dicatat. Mohon bukti tarif resmi grup dan kepastian apakah parkir inap bus sudah masuk hitungan atau masih di luar paket.'),
+      L('vendor', 'Sewa bus Rp18.000.000 itu unit dan sopir saja. Tol dihitung terpisah.'),
+      L('anisac', 'Dicatat. Mohon rincian nominal tol riil pulang pergi dipisahkan jelas dari pos gabungan Rp100.000, agar tidak tumpang tindih dengan komponen lain.')
+    ]},
+
+    { title: 'Kelompok 2: Pertanyaan Biaya Tambahan dan Tip', cast: G2.concat('vendor'), lines: [
+      L('narrator', 'Kelompok 2, biaya tambahan dan tip. Anggotanya Tata, Aldrin, Rahma, dan Khendy.'),
+      L('tata', 'Kami ingin bertanya, di mana nama rumah makan atau lokasi Transit Pagi jam 05.00 sampai 07.00? Dan fasilitas apa yang membuat biayanya Rp100.000 per orang, atau Rp4.100.000 per bus?'),
+      L('aldrin', 'Kami mohon dibedakan honor Tour Leader dan tip Driver dan Crew, masing-masing Rp1.800.000 per bus. Mana yang wajib, mana yang sukarela, dan cukupkah satu Tour Leader untuk 41 peserta?'),
+      L('rahma', 'Kami minta nama perusahaan, cakupan manfaat, dan polis kolektif asuransi Rp25.000 per orang. Kami juga minta pecahan pos gabungan Rp100.000: banner, parkir, operasional lapangan, serta PPPK ringan beserta masker dan obat dasar untuk belerang di Kawah Putih.'),
+      L('khendy', 'Mengapa masih muncul tagihan tip Driver dan Crew Rp1.800.000, padahal biaya kru seharusnya sudah masuk sewa bus atau jasa biro? Apakah wajib, atau bisa dinegosiasikan atau dihapus?')
+    ]},
+    { title: 'Kelompok 2: Jika Vendor Berkelit', cast: G2.concat('vendor'), lines: [
+      L('vendor', 'Transit pagi Rp100.000 itu standar rombongan bus besar. Tempatnya nyaman, dan sudah termasuk makan pagi.'),
+      L('tata', 'Mohon nama lokasi dan rincian tarif resminya. Jika disebut termasuk makan pagi, itu kejanggalan, karena di jadwal Hari 2 makan pagi tertulis optional, tetapi konsumsi tetap ditagih penuh 10 kali.'),
+      L('vendor', 'Tip driver dan crew itu wajib, nyetirnya jauh lintas provinsi. Kampus lain juga aman memakai skema ini.'),
+      L('aldrin', 'Kami menghargai kerja kru, tapi untuk laporan ke orang tua kami tidak bisa memakai patokan kampus lain aman.'),
+      L('khendy', 'Mohon diperjelas statusnya: honor atau uang saku resmi, atau tip sukarela.'),
+      L('vendor', 'Asuransi Rp25.000 memang standar paket perjalanan. Pos lain-lain Rp100.000 untuk jaga-jaga biaya tak terduga.'),
+      L('rahma', 'Dicatat. Mohon nama perusahaan dan lembar cakupan polis asuransi, serta pecahan jelas pos Rp100.000: banner, parkir, PPPK ringan, dan operasional lapangan.')
+    ]},
+
+    { title: 'Kelompok 3: Pertanyaan Konsumsi', cast: G3.concat('vendor'), lines: [
+      L('narrator', 'Kelompok 3, konsumsi. Anggotanya Aulia Tokek, Salsa, Arsenta, dan Vivia.'),
+      L('aulia', 'Kami minta rincian menu, lauk, porsi, dan katering untuk nasi box yang dipatok Rp40.000 per porsi, minimal 4 kali makan di Hari 2 dan Hari 3.'),
+      L('salsa', 'Kami minta contoh menu tertulis, beda nasi box dan restoran lokal, penanganan peserta sakit atau alergi, serta kepastian coffee in the bus dan dispenser air minum aktif gratis selama 5 hari.'),
+      L('arsenta', 'Mengapa makan Hari 1 malam dan Hari 2 pagi bertanda optional, tetapi tetap ditagih penuh 10 kali makan? Kami juga ingin memastikan sarapan hotel Hari 3 dan 4 tidak ditagih dobel, dan Hotel 88 Mangga Dua sanggup menyiapkan sarapan lebih awal untuk check-out pukul 07.00 di Hari 3.'),
+      L('vivia', 'Jenis, isi, dan berapa kali pembagian snack dan air mineral Rp40.000 per orang? Karena di brosur hanya tertulis, 1 kali snack, air mineral.')
+    ]},
+    { title: 'Kelompok 3: Jika Vendor Berkelit', cast: G3.concat('vendor'), lines: [
+      L('vendor', 'Rp40.000 itu angka rata-rata subsidi silang. Makan di restoran lokal lebih mahal, nasi box lebih murah.'),
+      L('aulia', 'Bisa dipahami jika disubsidi silang. Maka mohon dibuat rincian harga satuan terpisah antara nasi box, restoran lokal, dan sarapan hotel.'),
+      L('salsa', 'Beserta contoh menu tertulisnya.'),
+      L('vendor', 'Keterangan optional di jadwal itu cuma salah ketik template lama. Urusan menu gampang diatur mendekati hari H.'),
+      L('arsenta', 'Kami butuh tertulis, bukan lisan. Mohon kata optional dihapus pada revisi jadwal, dan lampirkan contoh menu tertulis.'),
+      L('vendor', 'Snack Rp40.000 itu untuk snack dan air mineral selama 5 hari perjalanan, bukan cuma 1 kali.'),
+      L('vivia', 'Dicatat. Mohon diperbaiki tulisan 1 kali snack, air mineral di brosur, dan cantumkan rincian isi serta berapa kali pembagiannya.')
+    ]},
+
+    { title: 'Kelompok 4: Pertanyaan Tiket dan Dokumentasi', cast: G4.concat('vendor'), lines: [
+      L('narrator', 'Kelompok 4, tiket Kawah Putih dan dokumentasi. Anggotanya Putri, Melani, Anisa Dwi, dan Anggun.'),
+      L('putri', 'Kami ingin tahu dasar perhitungan tiket masuk Kawah Putih Rp80.000 per orang di hari kerja. Acuan untuk WNI mulai Rp31.000, dan paket dengan ontang-anting sekitar Rp61.000.'),
+      L('melani', 'Apakah shuttle pulang pergi Rp27.000 per orang terpisah, atau tumpang tindih dengan paket terusan Rp61.000? Total di dokumen Rp107.000 per orang, selisih Rp46.000 per orang atau Rp1.886.000 per bus. Mohon disatukan sesuai tarif resmi pengelola.'),
+      L('anisad', 'Saung Angklung Udjo dipecah dua kali Rp100.000, total Rp200.000, padahal acuannya sekitar Rp85.000. Mohon nama dua paket terpisah itu beserta rate card resmi dari pengelola.'),
+      L('anggun', 'Berapa porsi biaya dokumentasi drone dari pos Rp100.000 per orang? Bisakah dihapus atau dibuat opsional jika panitia membawa tim sendiri? Jika tetap masuk, apakah izin terbang drone sudah ditanggung, siapa operatornya, apa output filenya, dan kapan batas pengiriman hasilnya?')
+    ]},
+    { title: 'Kelompok 4: Jika Vendor Berkelit', cast: G4.concat('vendor'), lines: [
+      L('vendor', 'Tiket Rp80.000 itu estimasi aman untuk antisipasi kenaikan harga 2027. Shuttle Rp27.000 memang wajib terpisah, karena bus besar tidak boleh naik.'),
+      L('putri', 'Untuk kenaikan 2027, cukup pakai klausul batas penyesuaian tertulis nanti.'),
+      L('melani', 'Untuk sekarang, mohon lampirkan tarif resmi rombongan Kawah Putih, tiket dan ontang-anting, agar jelas tidak ada tagihan ganda.'),
+      L('vendor', 'Saung Angklung Udjo dipisah dua kali Rp100.000, karena program edukasi atau workshop berbeda dengan tiket menonton pentas.'),
+      L('anisad', 'Jika memang dua program resmi terpisah, mohon kirim nama kedua paket dan rate card resminya. Jika salah tulis, mohon digabung dan disesuaikan tarif rombongan mahasiswa.'),
+      L('vendor', 'Dokumentasi drone itu fasilitas tambahan atau bonus. Walau dihapus, harga paket tidak banyak berubah.'),
+      L('anggun', 'Jika itu bonus atau kebutuhan portofolio vendor, mohon dikeluarkan dari komponen yang dibebankan di pos Rp100.000. Jika tetap dibebankan, mohon sebut nominal pastinya beserta izin terbang drone dan output file.')
+    ]},
+
+    { title: 'Penutup: Revisi Dokumen dan Jadwal', cast: ['mod', 'vendor'], lines: [
+      L('mod', 'Poin penutup bersama. Revisi dokumen: coret Hotel Arcadia dari brosur agar sesuai Hotel 88 Mangga Dua. Perbaiki tulisan Amaris Champelassa menjadi Hotel Amaris Cihampelas Bandung, dan kunci tipe kamar serta alamat pasti di MoU.'),
+      L('mod', 'Ubah jadwal Hari 4 dari Gunung Tangkuban Perahu menjadi Kawah Putih Ciwidey, dan coret Orchid Forest dari brosur agar tidak masuk hitungan.'),
+      L('mod', 'Kunci daftar lembaga negara. Brosur menyebut KPK, MA, KY, DPR, dan DPD, sedangkan jadwal hanya MPR dan MK. Perpanjang durasi Universitas Pasundan yang tertulis 1 jam, benahi jam mepet Hari 2 dan Hari 4, serta estimasi pulang Bandung ke Ponorogo 8 jam, pukul 22.00 sampai 06.00.')
+    ]},
+    { title: 'Penutup: Anggaran dan Legalitas', cast: ['mod', 'vendor'], lines: [
+      L('mod', 'Kunci anggaran dan legalitas. Tulis terbuka management fee biro, free seat dosen jika ada, pajak, skema kuota kurang atau lebih dari 41 orang, dan batas kenaikan BBM.'),
+      L('mod', 'Minta NIB dan izin terbaru, karena di kop masih SIUP 2014 dan TDUP 2016. Minta juga skema termin dan refund, serta rekening resmi atas nama CV. Indo Semesta Raya.')
+    ]},
+    { title: 'Taktik Vendor di Akhir Rapat', cast: ['mod', 'vendor'], lines: [
+      L('vendor', 'Ya sudah, kami turunkan jadi Rp2,5 juta atau Rp2,65 juta saja.'),
+      L('mod', 'Kami tidak langsung menerima. Potongan kecil tetap menyisakan selisih besar. Kami tetap minta revisi rincian per pos dan bukti resmi.'),
+      L('vendor', 'Rp2.800.000 itu sebenarnya sudah menanggung free seat dosen dan pajak.'),
+      L('mod', 'Mohon ditulis jujur di baris tersendiri, berapa kursi gratis dan berapa pajaknya, bukan disembunyikan di harga hotel atau tiket.'),
+      L('vendor', 'Kalau mau murah banget, hotel atau makan harus turun kelas.'),
+      L('mod', 'Kami tidak meminta fasilitas diturunkan. Spesifikasi tetap Hotel 88 Mangga Dua, Amaris Cihampelas, JB 5, dan Kawah Putih. Yang diluruskan hanya salah hitung dan pos ganda.'),
+      L('vendor', 'Harus segera DP biar dapat bus JB 5 dan kamar hotel.'),
+      L('mod', 'Dengan hormat kami tolak. Tanpa revisi RAB tertulis dan bukti penawaran resmi, belum ada persetujuan atau pembayaran DP.'),
+      L('vendor', 'Nanti untuk panitia saya kasih potongan atau kompensasi khusus. Kita bicara empat mata di luar ya.'),
+      L('mod', 'Terima kasih, tetapi kami menolak dengan sopan. Seluruh komunikasi lanjutan wajib lewat grup resmi dan tertulis, agar terbuka bagi 41 peserta.')
+    ]},
+    { title: 'Bukti Tertulis yang Wajib Diminta', cast: ['mod', 'vendor'], lines: [
+      L('mod', 'Bukti tertulis yang wajib diminta. Pertama, surat penawaran resmi group booking Hotel 88 Mangga Dua dan Hotel Amaris Cihampelas, lengkap dengan status sarapan dan kapasitas kamar. Kedua, rincian include dan exclude sewa bus, nama PO, dan estimasi tol riil pulang pergi.'),
+      L('mod', 'Ketiga, nama lokasi Transit Pagi beserta rincian Rp4.100.000 per bus, dan polis atau cakupan asuransi. Keempat, contoh menu tertulis, rincian snack, dan penghapusan keterangan optional.'),
+      L('mod', 'Kelima, rate card resmi rombongan mahasiswa Kawah Putih, tiket dan ontang-anting, serta Saung Angklung Udjo. Keenam, pecahan rinci pos Rp100.000 per orang, yaitu tol, dokumentasi drone, banner, parkir, PPPK, dan operasional lapangan, serta baris terpisah management fee biro.')
+    ]},
+    { title: 'Rumus Respons dan Penutup Rapat', cast: ['mod', 'vendor'], lines: [
+      L('mod', 'Satu rumus respons untuk semua anggota saat vendor berkelit: Baik Pak atau Bu, kami catat penjelasannya. Berarti kami tunggu lampiran bukti penawaran resminya di revisi 2 sampai 3 hari kerja, untuk kami verifikasi bersama 41 peserta dan jurusan.'),
+      L('mod', 'Kalimat penutup rapat: Terima kasih atas waktunya, Pak atau Bu. Kami tunggu revisi RAB tertulis beserta bukti resminya dalam 2 sampai 3 hari kerja, untuk kami rapatkan bersama 41 peserta dan jurusan sebelum mengambil keputusan.'),
+      L('narrator', 'Demikian panduan advokasi untuk semua kelompok. Semoga rapat berjalan lancar.')
+    ]}
+  ];
+
+  var beats = [], sceneStart = [];
+  scenes.forEach(function (s, si) {
+    sceneStart.push(beats.length);
+    s.lines.forEach(function (l) { beats.push({ si: si, who: l.who, text: l.text }); });
+  });
+
+  /* ---------- Teks ke ucapan (angka, singkatan) ---------- */
+  var SAT = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+  function tb(n) {
+    if (n === 0) return 'nol';
+    if (n < 12) return SAT[n];
+    if (n < 20) return tb(n - 10) + ' belas';
+    if (n < 100) return tb(Math.floor(n / 10)) + ' puluh' + (n % 10 ? ' ' + tb(n % 10) : '');
+    if (n < 200) return 'seratus' + (n > 100 ? ' ' + tb(n - 100) : '');
+    if (n < 1000) return tb(Math.floor(n / 100)) + ' ratus' + (n % 100 ? ' ' + tb(n % 100) : '');
+    if (n < 2000) return 'seribu' + (n > 1000 ? ' ' + tb(n - 1000) : '');
+    if (n < 1e6) return tb(Math.floor(n / 1000)) + ' ribu' + (n % 1000 ? ' ' + tb(n % 1000) : '');
+    if (n < 1e9) return tb(Math.floor(n / 1e6)) + ' juta' + (n % 1e6 ? ' ' + tb(n % 1e6) : '');
+    return String(n);
+  }
+  function spell(w) { return w.split('').join(' '); }
+  var ABBR = ['PPPK', 'SIUP', 'TDUP', 'RAB', 'NIB', 'BBM', 'KPK', 'DPR', 'DPD', 'MPR', 'WNI', 'PPKn', 'DP', 'PO', 'MA', 'KY', 'MK', 'JB', 'CV'];
+  var ABBR_RE = new RegExp('\\b(' + ABBR.join('|') + ')\\b', 'g');
+  function toSpeech(t) {
+    return t
+      .replace(/Rp\s?(\d[\d.]*)(?:,(\d+))?(\s(?:juta|ribu|miliar))?/g, function (m, a, d, unit) {
+        var n = parseInt(a.replace(/\./g, ''), 10);
+        var out = tb(n);
+        if (d) out += ' koma ' + d.split('').map(function (x) { return tb(parseInt(x, 10)); }).join(' ');
+        return out + (unit || '') + ' rupiah';
+      })
+      .replace(/\b(\d{1,2})\.00\b/g, function (m, h) { return tb(parseInt(h, 10)); })
+      .replace(/MoU/g, 'M o U')
+      .replace(/CV\./g, 'C V')
+      .replace(ABBR_RE, spell)
+      .replace(/\d+/g, function (m) { return tb(parseInt(m, 10)); });
+  }
+
+  /* ---------- Elemen ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var castEl = $('cast'), bubble = $('bubble'), whoEl = $('who'), txtEl = $('txt');
+  var subBar = $('subbar'), subEl = $('sub'), chipTxt = $('chipTxt'), barFill = $('barFill');
+  var playBtn = $('play'), speedSel = $('speed'), sceneSel = $('sceneSel'), ccBtn = $('cc'), noteEl = $('note');
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+
+  var cur = 0, playing = false, token = 0, wd = null, gap = null, shown = -1, charEls = {};
+
+  scenes.forEach(function (s, i) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = (i + 1) + '. ' + s.title;
+    sceneSel.appendChild(o);
+  });
+
+  /* ---------- Suara ---------- */
+  var idVoices = [];
+  function loadVoices() {
+    if (!synth) return;
+    var all = synth.getVoices() || [];
+    idVoices = all.filter(function (v) { return String(v.lang).replace('_', '-').toLowerCase().indexOf('id') === 0; });
+    if (all.length) {
+      noteEl.style.display = idVoices.length ? 'none' : 'block';
+      noteEl.textContent = 'Perangkat ini belum punya suara Bahasa Indonesia. Pasang di pengaturan Text-to-Speech agar narasi terdengar jelas. Subtitle tetap tampil.';
+    }
+  }
+  if (synth) {
+    loadVoices();
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+    else synth.onvoiceschanged = loadVoices;
+    setTimeout(loadVoices, 1200);
+  } else {
+    noteEl.style.display = 'block';
+    noteEl.textContent = 'Browser ini tidak mendukung suara otomatis. Animasi tetap berjalan dengan subtitle. Gunakan Chrome atau Edge untuk suara.';
+  }
+
+  /* ---------- Tampilan ---------- */
+  function buildCast(si) {
+    castEl.innerHTML = '';
+    charEls = {};
+    var list = scenes[si].cast;
+    list.forEach(function (k, idx) {
+      if (k === 'vendor' && list.length > 1) {
+        var sp = document.createElement('div'); sp.className = 'spacer'; castEl.appendChild(sp);
+      }
+      var d = document.createElement('div');
+      d.className = 'char';
+      d.innerHTML = avatar(k) + '<div class="name">' + CH[k].name + '</div>';
+      castEl.appendChild(d);
+      charEls[k] = d;
+    });
+  }
+
+  function setTail(who) {
+    var el = charEls[who];
+    if (!el || CH[who].narr) { bubble.style.removeProperty('--tail'); return; }
+    requestAnimationFrame(function () {
+      var r = el.getBoundingClientRect(), b = bubble.getBoundingClientRect();
+      var x = r.left + r.width / 2 - b.left;
+      x = Math.max(26, Math.min(b.width - 26, x));
+      bubble.style.setProperty('--tail', x + 'px');
+    });
+  }
+
+  function setSpeaking(who) {
+    Object.keys(charEls).forEach(function (k) { charEls[k].classList.remove('speaking'); });
+    if (who && charEls[who]) charEls[who].classList.add('speaking');
+  }
+
+  function render(i) {
+    cur = i;
+    var b = beats[i];
+    if (b.si !== shown) {
+      shown = b.si;
+      buildCast(b.si);
+      chipTxt.textContent = (b.si + 1) + ' / ' + scenes.length + '  ' + scenes[b.si].title;
+      sceneSel.value = String(b.si);
+    }
+    var c = CH[b.who];
+    whoEl.textContent = c.name;
+    whoEl.style.background = c.color;
+    txtEl.textContent = b.text;
+    bubble.classList.toggle('narr', !!c.narr);
+    bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+    subEl.textContent = b.text;
+    barFill.style.width = (((i + 1) / beats.length) * 100) + '%';
+    setSpeaking(null);
+    setTail(b.who);
+  }
+
+  /* ---------- Pemutaran ---------- */
+  function clearTimers() { clearTimeout(wd); clearTimeout(gap); }
+
+  function stopSpeech() {
+    token++;
+    clearTimers();
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    setSpeaking(null);
+  }
+
+  function finish() {
+    playing = false;
+    playBtn.textContent = 'Putar';
+    setSpeaking(null);
+  }
+
+  function goNext(my, i) {
+    if (my !== token || !playing) return;
+    clearTimeout(wd);
+    setSpeaking(null);
+    if (i >= beats.length - 1) { finish(); return; }
+    gap = setTimeout(function () {
+      if (my !== token || !playing) return;
+      render(i + 1);
+      speakBeat(i + 1);
+    }, 380);
+  }
+
+  function speakBeat(i) {
+    var my = ++token;
+    clearTimers();
+    var b = beats[i], c = CH[b.who], rate = parseFloat(speedSel.value) * (c.rate || 1);
+    setSpeaking(b.who);
+    var estimate = (b.text.length * 85) / Math.max(rate, 0.5) + 3500;
+    var done = function () { goNext(my, i); };
+
+    if (!synth) { wd = setTimeout(done, Math.min(estimate, 9000)); return; }
+
+    var fire = function () {
+      if (my !== token) return;
+      var u = new SpeechSynthesisUtterance(toSpeech(b.text));
+      u.lang = 'id-ID';
+      if (idVoices.length) u.voice = idVoices[(c.vi || 0) % idVoices.length];
+      u.pitch = Math.max(0.1, Math.min(2, c.pitch || 1));
+      u.rate = Math.max(0.5, Math.min(2, rate));
+      u.onend = done;
+      u.onerror = function (e) {
+        if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+        done();
+      };
+      synth.speak(u);
+      wd = setTimeout(done, estimate * 2);
+    };
+
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+      setTimeout(fire, 90);
+    } else {
+      fire();
+    }
+  }
+
+  function play() {
+    if (playing) return;
+    if (cur >= beats.length - 1 && !synth) cur = 0;
+    playing = true;
+    playBtn.textContent = 'Jeda';
+    speakBeat(cur);
+  }
+  function pause() {
+    playing = false;
+    playBtn.textContent = 'Putar';
+    stopSpeech();
+  }
+  function jumpScene(si) {
+    si = Math.max(0, Math.min(scenes.length - 1, si));
+    var was = playing;
+    stopSpeech();
+    render(sceneStart[si]);
+    if (was) { playing = true; speakBeat(cur); }
+  }
+
+  playBtn.onclick = function () {
+    if (playing) { pause(); return; }
+    if (cur >= beats.length - 1 && !playing && barFill.style.width === '100%') { render(0); }
+    play();
+  };
+  function jumpBeat(i) {
+    i = Math.max(0, Math.min(beats.length - 1, i));
+    var was = playing;
+    stopSpeech();
+    render(i);
+    if (was) { playing = true; speakBeat(cur); }
+  }
+  $('next').onclick = function () { jumpBeat(cur + 1); };
+  $('prev').onclick = function () { jumpBeat(cur - 1); };
+  sceneSel.onchange = function () { jumpScene(parseInt(sceneSel.value, 10)); };
+  ccBtn.onclick = function () {
+    var off = subBar.classList.toggle('off');
+    ccBtn.textContent = 'Subtitle: ' + (off ? 'Mati' : 'Hidup');
+  };
+  window.addEventListener('pagehide', stopSpeech);
+  window.addEventListener('resize', function () { setTail(beats[cur].who); });
+
+  render(0);
+})();
 </script>
 </body>
 </html>
