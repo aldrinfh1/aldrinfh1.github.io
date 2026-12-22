@@ -1,12 +1,10 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <title>Pancasila: The Living Values</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f1a1c">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Demo playable game edukasi Pendidikan Pancasila berlatar Kota Harmoni, dua level. Level 1 tentang musyawarah di halaman sekolah, Level 2 tentang gotong royong di permukiman warga. Pemain berbicara dengan tokoh, mengumpulkan alasan warga, memilih keputusan, lalu menjawab pertanyaan refleksi. Tampilan gelap, bahasa Indonesia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,6 +68,8 @@
   }
   .pad .u{grid-area:u}.pad .l{grid-area:l}.pad .r{grid-area:r}.pad .d{grid-area:d}
   .pad .pilih{width:120px;height:56px;font-size:16px;font-weight:600;color:var(--accent)}
+  .joy{position:relative;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid #2c4549;touch-action:none;user-select:none;-webkit-user-select:none}
+  .knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#e3b04b;opacity:0.88;pointer-events:none;transition:transform 0.05s linear}
   .controls{margin:0;color:var(--muted);font-size:12.5px}
   .cluebar{display:flex;justify-content:flex-end;margin-top:-4px}
   .cluebar .restart{width:auto;padding:8px 14px}
@@ -84,11 +84,8 @@
   <canvas id="game" width="640" height="384" role="img" aria-label="Peta Kota Harmoni dan panel permainan"></canvas>
 
   <div class="pad" id="pad" aria-label="Kontrol sentuh">
-    <div class="dpad">
-      <button class="u" data-k="w" aria-label="Atas">&#9650;</button>
-      <button class="l" data-k="a" aria-label="Kiri">&#9664;</button>
-      <button class="r" data-k="d" aria-label="Kanan">&#9654;</button>
-      <button class="d" data-k="s" aria-label="Bawah">&#9660;</button>
+    <div class="joy" id="joy" role="application" aria-label="Joystick gerak">
+      <div class="knob" id="knob"></div>
     </div>
     <button class="pilih" data-k="e" aria-label="Pilih">Pilih</button>
   </div>
@@ -139,7 +136,6 @@
     const g = emptyGrid('.');
     borderTrees(g);
     for (let y = 1; y <= 3; y++) for (let x = 4; x <= 15; x++) g[y][x] = '#';
-    g[3][9] = 'p'; g[3][10] = 'p';
     for (let y = 4; y < ROWS; y++) { g[y][9] = 'p'; g[y][10] = 'p'; }
     [[3, 6], [4, 6], [16, 6], [17, 6], [16, 9], [3, 10]].forEach(([x, y]) => g[y][x] = 'T');
     [[3, 8], [4, 8]].forEach(([x, y]) => g[y][x] = 'b');
@@ -161,6 +157,147 @@
     g[6][13] = 'k';
     [[4, 10], [17, 10], [18, 3]].forEach(([x, y]) => g[y][x] = 'T');
     return g;
+  }
+
+  // ---------- Level 3: Keadilan Bersama (pasar) ----------
+  function buildMap3() {
+    const g = emptyGrid('.');
+    borderTrees(g);
+    for (let y = 1; y <= 2; y++) for (let x = 3; x <= 8; x++) g[y][x] = '#';     // deretan kios
+    for (let y = 1; y <= 2; y++) for (let x = 15; x <= 16; x++) g[y][x] = 'B';    // Kantor Pengurus
+    [[4, 4], [7, 4]].forEach(([x, y]) => g[y][x] = 'm');                          // meja dagang
+    for (let x = 1; x < COLS - 1; x++) { g[5][x] = 'p'; g[6][x] = 'p'; }          // jalan utama pasar
+    for (let y = 3; y < ROWS - 1; y++) { g[y][9] = 'p'; g[y][10] = 'p'; }         // lorong pasar
+    [[2, 9], [17, 9], [18, 4]].forEach(([x, y]) => g[y][x] = 'T');
+    [[12, 8], [13, 8]].forEach(([x, y]) => g[y][x] = 'b');
+    return g;
+  }
+  function npcs3() {
+    return [
+      { id: 'joko',   name: 'Pak Joko',        x: 11.5, y: 5.5, color: '#7a9cc6' },
+      { id: 'sri',    name: 'Bu Sri',          x: 5.5,  y: 8.5, color: '#d19a63' },
+      { id: 'darto',  name: 'Pak Darto',       x: 14.5, y: 8.5, color: '#8fa37a' },
+      { id: 'lia',    name: 'Mbak Lia',        x: 6.5,  y: 5.5, color: '#c97a9a' },
+      { id: 'daftar', name: 'Daftar Bantuan',  x: 12.5, y: 3.5, color: '#f4ecd8', obj: true },
+      { id: 'kantor', name: 'Kantor Pengurus', x: 15.5, y: 2.0, color: '#3d6b8c', obj: true },
+    ];
+  }
+
+  const DECISIONS3 = [
+    'Bantuan tetap dibagikan seperti biasa, karena pedagang yang dekat dengan pengurus sudah lebih dulu dikenal.',
+    'Bantuan dibagi rata tanpa mendata kebutuhan tiap pedagang, supaya semua kebagian sama.',
+    'Mendata ulang seluruh pedagang secara terbuka, lalu membagikan bantuan sesuai kebutuhan dan aturan yang disepakati bersama.',
+    'Menyerahkan semua pembagian kepada pengurus yang sama tanpa pengawasan.'
+  ];
+  const PTS3 = [10, 25, 40, 0];
+  const FB3 = [
+    'Cara ini membuat kedekatan dengan pengurus menentukan siapa yang dapat bantuan. Sila kelima menuntut keadilan sosial bagi seluruh rakyat, jadi cara ini belum tepat.',
+    'Membagi rata memang terlihat adil, tetapi kebutuhan tiap pedagang berbeda. Tanpa pendataan, pedagang yang paling membutuhkan tetap terlewat.',
+    'Keputusan ini adil karena didasarkan pada kebutuhan dan kesepakatan bersama, serta terbuka untuk diawasi. Ini sejalan dengan sila kedua dan kelima.',
+    'Menyerahkan pembagian tanpa pengawasan membuka peluang ketidakadilan terulang. Keadilan membutuhkan keterbukaan dan pengawasan bersama.'
+  ];
+  const QUIZ3_PROMPT = 'Dari keterangan pedagang, apa yang paling tepat menggambarkan ketidakadilan di pasar ini?';
+  const QUIZ3 = [
+    'Pedagang yang rajin memang layak mendapat bantuan lebih banyak.',
+    'Bantuan sebaiknya dibagi berdasarkan lamanya seseorang berdagang.',
+    'Bantuan diberikan lebih dulu kepada yang dekat dengan pengurus, sementara pedagang yang membutuhkan tidak didata.'
+  ];
+  const REFLECT3_PROMPT = 'Menurutmu, mengapa keputusanmu sejalan dengan sila kedua dan kelima?';
+  const REFLECT3 = [
+    'Karena setiap pedagang berhak diperlakukan adil, dan bantuan harus berpihak pada kebutuhan bersama, bukan kedekatan.',
+    'Karena bantuan sebaiknya diberikan kepada yang paling dekat dengan pengurus agar kerja sama lebih lancar.',
+    'Karena pembagian bantuan tidak perlu diawasi selama hasilnya sudah dinikmati banyak orang.'
+  ];
+
+  function missionText3() {
+    if (!flags.intro) return 'Temui Pak Joko di jalan utama pasar.';
+    if (!(flags.sri && flags.darto && flags.lia && flags.daftar)) return 'Tanyakan Bu Sri, Pak Darto, dan Mbak Lia, lalu periksa Daftar Bantuan.';
+    if (!flags.quiz) return 'Kembali ke Pak Joko untuk membahas penyebabnya.';
+    if (!flags.decided) return 'Pilih langkah perbaikan di Kantor Pengurus.';
+    if (!flags.reflected) return 'Temui Pak Joko untuk refleksi.';
+    return 'Level 3 selesai.';
+  }
+  function clueText3() {
+    if (!flags.intro) return 'Pak Joko tahu jalannya pembagian bantuan. Mulai dari dia.';
+    if (!(flags.sri && flags.darto && flags.lia && flags.daftar)) return 'Bantuan yang adil didasarkan pada kebutuhan, bukan kedekatan. Periksa daftarnya.';
+    if (!flags.quiz) return 'Lihat siapa yang didahulukan, dan siapa yang tidak pernah didata.';
+    if (!flags.decided) return 'Keadilan berarti pendataan terbuka dan pembagian sesuai kebutuhan bersama.';
+    if (!flags.reflected) return 'Ingat sila kedua dan kelima: kemanusiaan dan keadilan sosial.';
+    return 'Level 3 selesai.';
+  }
+
+  function interact3(n) {
+    if (n.id === 'joko') {
+      if (!flags.intro) {
+        flags.intro = true;
+        talk('Pak Joko', [
+          'Selamat datang di pasar kami, Nak. Belakangan banyak pedagang mengeluh soal pembagian bantuan.',
+          'Katanya yang dekat dengan pengurus dapat lebih dulu. Coba cari tahu duduk perkaranya.',
+          'Tanyakan keterangan Bu Sri, Pak Darto, dan Mbak Lia, lalu periksa Daftar Bantuan. Setelah itu, kembali ke sini.'
+        ]);
+      } else if (!(flags.sri && flags.darto && flags.lia && flags.daftar)) {
+        talk('Pak Joko', ['Sudah tanya pedagangnya dan memeriksa Daftar Bantuan? Kita bahas setelah itu.']);
+      } else if (!flags.quiz) {
+        askChoice('Pak Joko', QUIZ3_PROMPT, QUIZ3, i => {
+          flags.quiz = true;
+          score.pemahaman += i === 2 ? 10 : 0;
+          talk('Pak Joko', i === 2
+            ? ['Betul. Pendataan yang tidak adil membuat bantuan jatuh ke yang dekat saja.',
+               'Sekarang kita tentukan langkah perbaikannya di Kantor Pengurus.']
+            : ['Hmm, belum tepat. Coba ingat lagi keterangan para pedagang.',
+               'Meski begitu, langkah perbaikannya tetap kita bahas di Kantor Pengurus.']);
+        });
+      } else if (!flags.decided) {
+        talk('Pak Joko', ['Pilih langkah perbaikannya di Kantor Pengurus, ya.']);
+      } else if (!flags.reflected) {
+        askChoice('Pak Joko', REFLECT3_PROMPT, REFLECT3, i => {
+          flags.reflected = true;
+          score.refleksi = i === 0 ? 20 : 5;
+          talk('Pak Joko', i === 0
+            ? ['Pas sekali. Setiap pedagang diperlakukan adil, dan bantuan diberikan sesuai kebutuhan bersama.',
+               'Keadilan sosial hanya terwujud kalau tidak ada yang didahulukan karena kedekatan.']
+            : ['Belum pas. Bantuan tidak boleh diberikan karena kedekatan dengan pengurus.',
+               'Ingat lagi bahwa keadilan harus dirasakan seluruh pedagang.'],
+            endLevel);
+        });
+      } else {
+        talk('Pak Joko', ['Terima kasih, Nak. Pasar kita jadi lebih adil berkat kamu.']);
+      }
+    } else if (n.id === 'sri') {
+      householdTalk('sri', 'Bu Sri', [
+        'Dagangan saya sudah dua bulan sepi, Nak. Bantuan itu sebenarnya untuk pedagang kecil seperti saya.',
+        'Tapi saya tidak pernah didata. Katanya sudah habis, padahal yang dekat pengurus malah dapat dua kali.'
+      ], ['Saya masih menunggu didata, Nak. Semoga kali ini ada gilirannya.']);
+    } else if (n.id === 'darto') {
+      householdTalk('darto', 'Pak Darto', [
+        'Saya memang dekat dengan pengurus. Bantuan biasanya datang lebih dulu buat saya.',
+        'Saya juga merasa tidak enak. Tapi kalau tidak diberi, ya, sayang juga.'
+      ], ['Kalau semua didata dulu, saya rasa itu lebih adil untuk semua.']);
+    } else if (n.id === 'lia') {
+      householdTalk('lia', 'Mbak Lia', [
+        'Anak saya tiga, dan kami butuh bantuan untuk modal jualan lagi.',
+        'Pendataan kami tidak pernah dilakukan. Yang diumumkan hanya nama-nama yang sudah dikenal pengurus.'
+      ], ['Saya berharap pendataannya dibuka untuk semua pedagang.']);
+    } else if (n.id === 'daftar') {
+      if (!flags.intro) talk('Daftar Bantuan', ['Papan ini penuh tempelan. Temui Pak Joko dulu, beliau yang mengurus.']);
+      else if (!flags.daftar) {
+        flags.daftar = true;
+        talk('Daftar Bantuan', [
+          'Daftar penerima bantuan tahap pertama. Hampir semua namanya pedagang yang dekat dengan pengurus.',
+          'Tidak ada catatan kebutuhan atau pendataan untuk pedagang lain di papan ini.'
+        ]);
+      } else talk('Daftar Bantuan', ['Daftarnya sama seperti tadi. Pendataan pedagang lain memang belum ada.']);
+    } else if (n.id === 'kantor') {
+      if (!flags.intro) talk('Kantor Pengurus', ['Kantornya masih tutup. Temui Pak Joko dulu.']);
+      else if (!flags.quiz) talk('Kantor Pengurus', ['Kita belum tahu penyebabnya. Dengarkan pedagang dan Pak Joko dulu.']);
+      else if (flags.reflected) talk('Kantor Pengurus', ['Keputusanmu sudah final dan tidak bisa diubah lagi.']);
+      else {
+        askChoice('Kantor Pengurus', decisionIdx === null
+          ? 'Penyebabnya sudah jelas. Bagaimana cara membagi bantuan di pasar ini?'
+          : 'Keputusanmu sekarang: ' + DECISIONS3[decisionIdx] + ' Mau diganti?',
+          DECISIONS3, i => decide(i, PTS3, FB3));
+      }
+    }
   }
 
   // ---------- Tokoh ----------
@@ -186,7 +323,9 @@
   const SPEAKER_NPC = {
     'Pak Bima': 'bima', 'Naya': 'naya', 'Dimas': 'dimas', 'Meja Musyawarah': 'meja',
     'Bu Ratna': 'ratna', 'Pak Hadi': 'hadi', 'Mbak Ayu': 'ayu', 'Kakek Sudiro': 'sudiro',
-    'Tumpukan Sampah': 'trash', 'Balai RT': 'balai', 'Surat': 'surat'
+    'Tumpukan Sampah': 'trash', 'Balai RT': 'balai', 'Surat': 'surat',
+    'Pak Joko': 'joko', 'Bu Sri': 'sri', 'Pak Darto': 'darto', 'Mbak Lia': 'lia',
+    'Daftar Bantuan': 'daftar', 'Kantor Pengurus': 'kantor'
   };
 
   // ---------- Data keputusan & kuis ----------
@@ -266,11 +405,12 @@
   // ---------- Level ----------
   function setLevel(n) {
     levelNo = n;
-    grid = n === 1 ? buildMap1() : buildMap2();
-    npcs = n === 1 ? npcs1() : npcs2();
-    decisionTargetId = n === 1 ? 'meja' : 'balai';
+    grid = n === 1 ? buildMap1() : n === 2 ? buildMap2() : buildMap3();
+    npcs = n === 1 ? npcs1() : n === 2 ? npcs2() : npcs3();
+    decisionTargetId = n === 1 ? 'meja' : n === 2 ? 'balai' : 'kantor';
     flags = { intro: false, naya: false, dimas: false, hadi: false, ayu: false, sudiro: false,
-              quiz: false, decided: false, reflected: false };
+              quiz: false, decided: false, reflected: false,
+              sri: false, darto: false, lia: false, daftar: false };
     score.pemahaman = 0; score.keputusan = 0; score.refleksi = 0;
     decisionIdx = null;
     player.x = 9.5; player.y = 10.5;
@@ -278,7 +418,8 @@
     state = 'explore';
     showClue = false;
     syncClueBtn();
-    levelLabel = n === 1 ? 'Demo Level 1 · Suara Demokrasi' : 'Demo Level 2 · Solidaritas Sosial';
+    levelLabel = n === 1 ? 'Demo Level 1 · Suara Demokrasi'
+      : n === 2 ? 'Demo Level 2 · Solidaritas Sosial' : 'Demo Level 3 · Keadilan Bersama';
     renderPanel();
   }
 
@@ -294,6 +435,7 @@
     // Klik pertama saat teks masih diketik langsung menampilkan seluruh kalimat
     if (!typingDone(line)) { finishTyping(line); return; }
     dlg.i++;
+    playSfx('cursor');
     if (dlg.i < dlg.lines.length) { renderPanel(); return; }
     const cb = dlg.onDone;
     dlg = null;
@@ -310,21 +452,25 @@
     if (state !== 'choice' || !choice) return;
     const c = choice;
     choice = null;
+    playSfx('select');
     c.onPick(i);
   }
   function endLevel() {
     state = 'end';
+    playSfx(total() === 100 ? 'complete' : 'fail');
     renderPanel();
   }
   // Keputusan boleh diganti sampai refleksi. Skor keputusan menggantikan, tidak menjumlahkan.
   function decide(i, pts, fb) {
     score.keputusan = pts[i];
     decisionIdx = i;
+    playSfx(pts[i] >= 40 ? 'correct' : 'error');
     flags.decided = true;
     talk('Umpan balik', [fb[i], 'Kamu masih bisa mengubah keputusan ini sebelum refleksi. Kalau sudah yakin, temui yang bersangkutan.']);
   }
 
   function missionText() {
+    if (levelNo === 3) return missionText3();
     if (levelNo === 1) {
       if (!flags.intro) return 'Temui Pak Bima di halaman sekolah.';
       if (!flags.naya || !flags.dimas) return 'Kumpulkan pendapat Naya dan Dimas.';
@@ -343,6 +489,7 @@
   // Clue singkat sesuai tahap permainan, menggantikan tampilan skor
   function clueText() {
     if (state === 'end') return 'Lihat ringkasan di peta.';
+    if (levelNo === 3) return clueText3();
     if (levelNo === 1) {
       if (!flags.intro) return 'Pak Bima tahu duduk perkaranya. Mulai dari dia.';
       if (!flags.naya) return 'Naya sedang menangis di dekat gedung sekolah. Dengarkan apa yang dia rasakan.';
@@ -363,14 +510,18 @@
   function renderPanel() {
     if (state === 'end') {
       const perfect = total() === 100;
+      if (perfect && levelNo < 3 && progress.maxLevel < levelNo + 1) {
+        progress.maxLevel = levelNo + 1;   // buka level berikutnya dan simpan
+        saveProgress();
+      }
       P = {
         speaker: 'Ringkasan Level ' + levelNo,
         text: perfect ? 'Sempurna! Kamu sudah menjawab dengan tepat.' : 'Kamu kurang tepat pada akhir game.',
-        hint: levelNo === 1 && !perfect
-          ? 'Level 2 hanya terbuka jika Level 1 sempurna. Ulangi level ini.'
+        hint: levelNo < 3 && !perfect
+          ? 'Level ' + (levelNo + 1) + ' hanya terbuka jika Level ' + levelNo + ' sempurna. Ulangi level ini.'
           : 'Terima kasih sudah memainkan demo ini.',
-        btn: levelNo === 1 ? (perfect ? 'Lanjut ke Level 2' : 'Ulangi Level 1') : 'Main ulang dari Level 1',
-        btnFn: () => setLevel(levelNo === 1 && perfect ? 2 : 1)
+        btn: levelNo < 3 ? (perfect ? 'Lanjut ke Level ' + (levelNo + 1) : 'Ulangi Level ' + levelNo) : 'Main ulang dari Level 1',
+        btnFn: () => setLevel(levelNo < 3 && perfect ? levelNo + 1 : 1)
       };
       return;
     }
@@ -391,7 +542,7 @@
       speaker: '',
       text: levelNo === 1
         ? 'Jelajahi halaman sekolah dan temui tokoh-tokohnya.'
-        : 'Jelajahi permukiman dan dengarkan alasan warga.',
+        : levelNo === 2 ? 'Jelajahi permukiman dan dengarkan alasan warga.' : 'Jelajahi pasar dan dengarkan keterangan pedagang.',
       hint: n ? `E atau Spasi: ${n.obj ? 'periksa' : 'bicara dengan'} ${n.name}` : ''
     };
   }
@@ -451,12 +602,13 @@
     ctx.fillStyle = '#9fb3ab';
     if (P.hint) ctx.fillText(P.hint, 16, sy + 194, W - 180);
     uiButton(W - 150, sy + 180, 134, 26, showClue ? 'Sembunyikan clue' : 'Tampilkan clue', toggleClue, false);
+    if (state === 'explore' || state === 'dialog' || state === 'choice') uiButton(W - 92, HUD_H + 10, 80, 26, 'Jeda', togglePause, false);
 
     ctx.textAlign = 'left';
     ctx.font = '11px Inter, system-ui, sans-serif';
     ctx.fillStyle = '#9fb3ab';
     ctx.fillText(TOUCH
-      ? 'Tombol arah di bawah peta untuk bergerak · Tombol Pilih untuk bicara · Ketuk peta untuk lanjut dialog'
+      ? 'Joystick di bawah peta untuk bergerak · Tombol Pilih untuk bicara · Ketuk peta untuk lanjut dialog'
       : 'WASD atau panah: bergerak · E atau Spasi: bicara · 1 sampai 4: pilih jawaban · C: clue', 16, sy + 220, W - 32);
   }
 
@@ -613,9 +765,21 @@
 
   function interact(n) {
     if (levelNo === 1) interact1(n);
-    else interact2(n);
+    else if (levelNo === 2) interact2(n);
+    else interact3(n);
   }
+  // Jeda: permainan tertahan, lalu lanjut dari keadaan yang sama
+  let pausedFrom = 'explore';
+  function togglePause() {
+    if (state === 'paused') { state = pausedFrom; renderPanel(); }
+    else if (state === 'explore' || state === 'dialog' || state === 'choice') { pausedFrom = state; state = 'paused'; }
+  }
+
   function onAction() {
+    audioStart();
+    if (state === 'paused') { togglePause(); return; }
+    if (state === 'menu') { startGame(); return; }
+    if (state === 'help') { state = 'menu'; return; }
     if (state === 'letter') closeLetter();
     else if (state === 'dialog') advance();
     else if (state === 'explore') {
@@ -636,6 +800,7 @@
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) keys[k] = true;
     if (k === 'c' && !e.repeat) toggleClue();
+    if ((k === 'p' || k === 'escape') && !e.repeat) togglePause();
     if (k === 'e' || k === ' ') { if (!e.repeat) onAction(); }
     if (state === 'choice' && choice && ['1', '2', '3', '4'].includes(k) && +k <= choice.options.length) pickChoice(+k - 1);
   });
@@ -643,6 +808,7 @@
   window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
   canvas.addEventListener('click', e => {
+    audioStart();
     const r = canvas.getBoundingClientRect();
     const x = (e.clientX - r.left) * canvas.width / r.width;
     const y = (e.clientY - r.top) * canvas.height / r.height;
@@ -665,7 +831,14 @@
 
   // ---------- Gambar ----------
   // Gedung dari asset Cozy Town (1x) digambar setelah lantai, agar tidak tertimpa tile di bawahnya
-  function drawBuildings() {
+  // Baris paling bawah dari blok gedung, agar gambar gedung sejajar dengan dinding yang tidak bisa ditembus
+  function blockBottom(xa, xb, ty) {
+    const kind = grid[ty][xa];
+    const last = x => { let e = ty; while (grid[e + 1] && grid[e + 1][x] === kind) e++; return e; };
+    return (Math.max(last(xa), last(xb)) + 1) * TILE;
+  }
+
+  function drawBuildings(queue) {
     if (!ready('bakery') || !ready('cafe') || !ready('flower')) return;
     for (let ty = 0; ty < ROWS; ty++) {
       for (let tx = 0; tx < COLS; tx++) {
@@ -677,11 +850,13 @@
           while (s > 0 && grid[ty][s - 1] === '#') s--;
           if ((tx - s) % 2 === 0) {
             const k = ((tx - s) / 2 + ty) % 2 ? 'flower' : 'bakery';
-            ctx.drawImage(SPR[k], px, py - 16);     // 64x80, alas sejajar dengan blok 2x2
+            const bot = blockBottom(tx, tx + 1, ty);
+            queue.push({ y: bot, fn: () => ctx.drawImage(SPR[k], px, bot - 80) }); // 64x80, alas sejajar dengan dasar blok
           }
         }
         if (c === 'B' && above !== 'B' && grid[ty][tx - 1] !== 'B') {
-          ctx.drawImage(SPR.cafe, px - 8, py - 16); // 80x80, Balai RT memakai gambar kafe sebagai pengganti
+          const bot = blockBottom(tx, tx + 1, ty);
+          queue.push({ y: bot, fn: () => ctx.drawImage(SPR.cafe, px - 8, bot - 80) }); // 80x80, Balai RT memakai gambar kafe sebagai pengganti
         }
       }
     }
@@ -811,7 +986,9 @@
     ctx.imageSmoothingEnabled = false;
     for (let ty = 0; ty < ROWS; ty++)
       for (let tx = 0; tx < COLS; tx++) drawTile(tx, ty, grid[ty][tx]);
-    drawBuildings();
+    // Gedung dan karakter digambar berurutan menurut posisi kaki/alas, agar yang di belakang tertutup gedung
+    const queue = [];
+    drawBuildings(queue);
     const near = state === 'explore' ? nearest() : null;
     for (const n of npcs) {
       if (n.obj) {
@@ -824,19 +1001,24 @@
         if (n.id === 'surat') drawPaper(px, py);
         label(n.name, px, py - 20);
       } else {
-        drawChar(n.x, n.y, n.color, n.name, near === n, { k: SHEET[n.id] || 'neighbor1', row: 0, frames: 4, fps: 4 });
-        if (n.id === 'naya') drawTears(n);
+        queue.push({ y: n.y * TILE + 6, fn: () => {
+          drawChar(n.x, n.y, n.color, n.name, near === n, { k: SHEET[n.id] || 'neighbor1', row: 0, frames: 4, fps: 4 });
+          if (n.id === 'naya') drawTears(n);
+        } });
       }
     }
     const walking = state === 'explore' && player.moving;
     const pd = DIRS[player.dir];
-    drawChar(player.x, player.y, '#e3b04b', 'Arka', false,
-      walking ? { k: 'player1', row: 4 + pd, frames: 6, fps: 10 } : { k: 'player1', row: pd, frames: 4, fps: 4 });
+    queue.push({ y: player.y * TILE + 6, fn: () => drawChar(player.x, player.y, '#e3b04b', 'Arka', false,
+      walking ? { k: 'player1', row: 4 + pd, frames: 6, fps: 10 } : { k: 'player1', row: pd, frames: 4, fps: 4 }) });
+    queue.sort((a, b) => a.y - b.y);
+    queue.forEach(q => q.fn());
     drawBubble();
     if (state === 'letter') drawLetter();
     if (state === 'end') drawResult();
     ctx.restore();
     drawPanel();
+    if (state === 'menu' || state === 'help' || state === 'paused') drawMenu();
   }
 
   // ---------- Balon dialog di dalam peta ----------
@@ -1007,17 +1189,191 @@
     ctx.fillText(perfect ? 'Sempurna!' : 'Kamu kurang tepat pada akhir game.', cx, y + 84);
     ctx.fillStyle = '#9fb3ab';
     ctx.font = '13px Inter, system-ui, sans-serif';
-    const sub = levelNo === 1
-      ? (perfect ? 'Level 2 sudah terbuka.' : 'Ulangi level ini untuk membuka Level 2.')
+    const sub = levelNo < 3
+      ? (perfect ? 'Level ' + (levelNo + 1) + ' sudah terbuka.' : 'Ulangi level ini untuk membuka Level ' + (levelNo + 1) + '.')
       : 'Terima kasih sudah memainkan demo ini.';
     ctx.fillText(sub, cx, y + 124);
   }
 
+  // ---------- Suara (musik latar dan efek) ----------
+  // Browser hanya memutar suara setelah pengguna menekan sesuatu, jadi musik dimulai saat interaksi pertama.
+  const AUDIO_DIR = 'audio/';
+  let musicVol = 0.25, sfxVol = 0.5;          // 0 sampai 1
+  const VOL_STEPS = [0, 0.25, 0.5, 0.75, 1];  // langkah volume yang bisa dipilih di menu
+  function nextStep(v) {
+    const i = VOL_STEPS.findIndex(s => Math.abs(s - v) < 0.01);
+    return VOL_STEPS[(i + 1) % VOL_STEPS.length];
+  }
+  const bgm = (() => {
+    try { const a = new Audio(AUDIO_DIR + 'bgm.mp3'); a.loop = true; a.volume = 0.25; a.preload = 'auto'; return a; }
+    catch (_) { return null; }
+  })();
+  const SFX = {};
+  let stepT = 18;   // hitung mundur langkah kaki (sekitar 0,3 detik per langkah)
+  ['complete', 'fail', 'correct', 'cursor', 'error', 'select', 'step'].forEach(k => {
+    try { const a = new Audio(AUDIO_DIR + 'sfx-' + k + '.mp3'); a.preload = 'auto'; SFX[k] = a; } catch (_) {}
+  });
+  function playSfx(k) {
+    if (sfxVol <= 0 || !SFX[k]) return;
+    try { const a = SFX[k].cloneNode(); a.volume = sfxVol; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+  }
+  function audioStart() {
+    if (musicVol <= 0 || !bgm || !bgm.paused) return;
+    try { bgm.volume = musicVol; const p = bgm.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+  }
+  function audioApply() {
+    if (!bgm) return;
+    bgm.volume = musicVol;
+    if (musicVol > 0) audioStart(); else bgm.pause();
+  }
+
+  // ---------- Joystick sentuh ----------
+  const joy = { x: 0, y: 0 };   // arah -1..1 dari joystick
+  (function setupJoy() {
+    const base = document.getElementById('joy');
+    const knob = document.getElementById('knob');
+    if (!base || !knob) return;
+    const R = 44;               // jarak maksimum knob dari pusat (px)
+    let activeId = null;
+    const move = e => {
+      const r = base.getBoundingClientRect();
+      let dx = e.clientX - (r.left + r.width / 2);
+      let dy = e.clientY - (r.top + r.height / 2);
+      const d = Math.hypot(dx, dy);
+      if (d > R) { dx = dx / d * R; dy = dy / d * R; }
+      knob.style.transform = `translate(${dx}px, ${dy}px)`;
+      const dead = d < 8;
+      joy.x = dead ? 0 : dx / R;
+      joy.y = dead ? 0 : dy / R;
+    };
+    const release = () => {
+      activeId = null;
+      joy.x = 0; joy.y = 0;
+      knob.style.transform = '';
+    };
+    base.addEventListener('pointerdown', e => {
+      activeId = e.pointerId;
+      try { base.setPointerCapture(e.pointerId); } catch (_) {}
+      move(e);
+    });
+    base.addEventListener('pointermove', e => { if (e.pointerId === activeId) move(e); });
+    base.addEventListener('pointerup', e => { if (e.pointerId === activeId) release(); });
+    base.addEventListener('pointercancel', release);
+    base.addEventListener('lostpointercapture', release);
+  })();
+
+  // ---------- Menu awal ----------
+  // Progres disimpan di browser ini saja (localStorage). Jika tidak tersedia, game tetap berjalan tanpa simpan.
+  const SAVE_KEY = 'pancasila-progres-v1';
+  function loadProgress() {
+    try {
+      const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      if (d && d.maxLevel >= 1 && d.maxLevel <= 3) return { maxLevel: d.maxLevel };
+    } catch (_) {}
+    return { maxLevel: 1 };
+  }
+  let progress = loadProgress();   // level tertinggi yang sudah terbuka
+  function saveProgress() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); } catch (_) {}
+  }
+  function resetProgress() {
+    progress = { maxLevel: 1 };
+    try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+  }
+
+  function startGame() { setLevel(progress.maxLevel); }
+
+  function menuButton(x, y, w, h, label, fn, primary) {
+    rr(x, y, w, h, 10);
+    ctx.fillStyle = primary ? '#e3b04b' : 'rgba(22,38,41,0.96)';
+    ctx.fill();
+    ctx.strokeStyle = '#2c4549';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = primary ? '#162629' : '#e8efe9';
+    ctx.font = '600 15px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x + w / 2, y + h / 2 + 5);
+    UI.push({ x, y, w, h, fn });
+  }
+
+  function drawMenu() {
+    UI.length = 0;
+    const W = canvas.width, H = canvas.height, cx = W / 2;
+    ctx.fillStyle = state === 'paused' ? 'rgba(15,26,28,0.82)' : 'rgba(15,26,28,0.94)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center';
+    if (state === 'paused') {
+      ctx.fillStyle = '#e3b04b';
+      ctx.font = '600 30px "Space Grotesk", system-ui, sans-serif';
+      ctx.fillText('Jeda', cx, 250);
+      ctx.fillStyle = '#9fb3ab';
+      ctx.font = '14px Inter, system-ui, sans-serif';
+      ctx.fillText('Permainan tertahan. Tekan P atau Esc untuk melanjutkan.', cx, 282);
+      let py = 320;
+      const pbtn = (label, fn, primary) => { menuButton(cx - 130, py, 260, 40, label, fn, primary); py += 52; };
+      pbtn('Lanjutkan', togglePause, true);
+      pbtn('Volume Musik: ' + Math.round(musicVol * 100) + '%', () => { musicVol = nextStep(musicVol); audioApply(); }, false);
+      pbtn('Volume Efek: ' + Math.round(sfxVol * 100) + '%', () => { sfxVol = nextStep(sfxVol); }, false);
+      pbtn('Kembali ke Menu', () => { state = 'menu'; }, false);
+    } else if (state === 'menu') {
+      ctx.fillStyle = '#5fb3a0';
+      ctx.font = '600 13px Inter, system-ui, sans-serif';
+      ctx.fillText('DEMO GAME PEMBELAJARAN', cx, 150);
+      ctx.fillStyle = '#e3b04b';
+      ctx.font = '600 40px "Space Grotesk", system-ui, sans-serif';
+      ctx.fillText('Pancasila', cx, 200);
+      ctx.fillStyle = '#e8efe9';
+      ctx.font = '600 22px "Space Grotesk", system-ui, sans-serif';
+      ctx.fillText('The Living Values', cx, 236);
+      ctx.fillStyle = '#9fb3ab';
+      ctx.font = '14px Inter, system-ui, sans-serif';
+      ctx.fillText('Bantu warga Kota Harmoni mengambil keputusan yang adil dan bijak.', cx, 272);
+      ctx.fillText('Tiga level: Suara Demokrasi, Solidaritas Sosial, Keadilan Bersama.', cx, 294);
+      let by = 340;
+      const btn = (label, fn, primary) => { menuButton(cx - 130, by, 260, 40, label, fn, primary); by += 52; };
+      if (progress.maxLevel > 1) {
+        btn('Lanjutkan Level ' + progress.maxLevel, () => setLevel(progress.maxLevel), true);
+        btn('Mulai dari Level 1', () => setLevel(1), false);
+      } else {
+        btn('Mulai Permainan', () => setLevel(1), true);
+      }
+      btn('Cara Bermain', () => { state = 'help'; }, false);
+      btn('Volume Musik: ' + Math.round(musicVol * 100) + '%', () => { musicVol = nextStep(musicVol); audioApply(); }, false);
+      btn('Volume Efek: ' + Math.round(sfxVol * 100) + '%', () => { sfxVol = nextStep(sfxVol); }, false);
+      if (progress.maxLevel > 1) btn('Hapus Progres', resetProgress, false);
+    } else {
+      ctx.fillStyle = '#e3b04b';
+      ctx.font = '600 26px "Space Grotesk", system-ui, sans-serif';
+      ctx.fillText('Cara Bermain', cx, 110);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#e8efe9';
+      ctx.font = '14px Inter, system-ui, sans-serif';
+      const lines = [
+        'Jelajahi kota dan bicara dengan tokoh yang ada di peta.',
+        'Dengarkan pendapat warga, lalu pilih keputusan yang paling adil.',
+        'Jawab kuis dan refleksi di akhir. Level berikutnya terbuka jika kamu menjawab dengan sempurna.',
+        '',
+        'Di komputer: WASD atau panah untuk bergerak, E atau Spasi untuk bicara, angka 1 sampai 4 untuk memilih, C untuk clue.',
+        'Di ponsel: joystick untuk bergerak dan tombol Pilih di bawah peta. Ketuk peta atau teks untuk melanjutkan dialog.'
+      ];
+      let y = 150;
+      lines.forEach(l => {
+        if (!l) { y += 10; return; }
+        wrapText(l, W - 80).forEach(t => { ctx.fillText(t, 40, y); y += 21; });
+      });
+      ctx.textAlign = 'center';
+      menuButton(cx - 130, y + 24, 260, 46, 'Kembali', () => { state = 'menu'; }, false);
+    }
+  }
+
   function frame() {
     if (state === 'explore') {
-      const dx = ((keys.d || keys.arrowright) ? 1 : 0) - ((keys.a || keys.arrowleft) ? 1 : 0);
-      const dy = ((keys.s || keys.arrowdown) ? 1 : 0) - ((keys.w || keys.arrowup) ? 1 : 0);
+      const dx = ((keys.d || keys.arrowright) ? 1 : 0) - ((keys.a || keys.arrowleft) ? 1 : 0) + joy.x;
+      const dy = ((keys.s || keys.arrowdown) ? 1 : 0) - ((keys.w || keys.arrowup) ? 1 : 0) + joy.y;
       player.moving = !!(dx || dy);
+      if (player.moving) { if (++stepT >= 18) { playSfx('step'); stepT = 0; } }
+      else stepT = 18;
       if (dx || dy) {
         player.dir = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
         const len = Math.hypot(dx, dy);
@@ -1034,8 +1390,11 @@
   }
 
   setLevel(1);
+  state = 'menu';
   requestAnimationFrame(frame);
 })();
 </script>
 </body>
 </html>
+
+</body></html>
