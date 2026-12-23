@@ -1,0 +1,64 @@
+/* Layout: satu kolom, peta di atas, panel pilihan di bawah. */
+  /* Token warna: gelap, hijau-teal dengan aksen kuning gotong royong. */
+  :root{
+    --bg:#0f1a1c;
+    --panel:#162629;
+    --fg:#e8efe9;
+    --muted:#9fb3ab;
+    --accent:#e3b04b;
+    --teal:#5fb3a0;
+    --line:#2c4549;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding-block:20px 32px;display:grid;gap:14px}
+  .kicker{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  h1{margin:0;font:600 26px/1.2 "Space Grotesk",system-ui,sans-serif;text-wrap:balance}
+  .hud{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;font-size:14px}
+  .label{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
+  #mission{min-width:0}
+  #score{font:600 20px "Space Grotesk",system-ui,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+  canvas{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);image-rendering:optimizeSpeed;image-rendering:-moz-crisp-edges;image-rendering:-webkit-optimize-contrast;image-rendering:optimize-contrast;image-rendering:pixelated}
+  .panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;min-height:120px;display:grid;gap:8px;align-content:start;
+  }
+  .speaker{margin:0;color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.04em;min-height:1em}
+  .text{margin:0;max-width:65ch;text-wrap:pretty}
+  .choices{display:grid;gap:8px;margin-top:4px;min-width:0}
+  .choice,.restart{
+    font:inherit;text-align:left;background:transparent;color:var(--fg);
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;
+  }
+  .choice:hover,.restart:hover{border-color:var(--teal)}
+  .choice:focus-visible,.restart:focus-visible,.pad button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .hint{margin:0;color:var(--muted);font-size:12.5px;min-height:1.2em}
+  .pad{display:none;align-items:center;justify-content:space-between;gap:16px;max-width:340px;margin:0 auto;width:100%}
+  .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);
+    grid-template-areas:". u ." "l . r" ". d .";gap:6px}
+  /* Di layar sentuh atau layar sempit: tombol arah tampil tepat di bawah peta, sebelum panel */
+  @media (pointer:coarse),(max-width:700px){.pad{display:flex;order:1}}
+  .panel{order:2}
+  .controls{order:3}
+  .touch-only{display:none}
+  @media (pointer:coarse),(max-width:700px){.touch-only{display:block}.kbd-only{display:none}}
+  .pad button{
+    font:inherit;font-size:18px;background:var(--panel);color:var(--fg);
+    border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;cursor:pointer;
+  }
+  .pad .u{grid-area:u}.pad .l{grid-area:l}.pad .r{grid-area:r}.pad .d{grid-area:d}
+  .pad .pilih{width:120px;height:56px;font-size:16px;font-weight:600;color:var(--accent)}
+  .joy{position:relative;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid #2c4549;touch-action:none;user-select:none;-webkit-user-select:none}
+  #game{touch-action:none}
+  .knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#e3b04b;opacity:0.88;pointer-events:none;transition:transform 0.05s linear}
+  .controls{margin:0;color:var(--muted);font-size:12.5px}
+  .cluebar{display:flex;justify-content:flex-end;margin-top:-4px}
+  .cluebar .restart{width:auto;padding:8px 14px}
