@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FPS Sederhana</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:monospace;
+            touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  canvas{display:block;width:100vw;height:100vh;cursor:crosshair;touch-action:none}
+  #ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+      color:#fff;background:rgba(0,0,0,.65);text-align:center;font-size:20px;
+      line-height:1.6;pointer-events:none;padding:20px;box-sizing:border-box}
+  #ui.hidden{display:none}
+  #ui h1{margin:0 0 10px;font-size:40px;letter-spacing:4px}
+  #hud{position:fixed;left:16px;bottom:12px;color:#fff;font-size:18px;
+       text-shadow:1px 1px 2px #000;pointer-events:none}
+  #hurt{position:fixed;inset:0;background:rgba(255,0,0,0);pointer-events:none}
+  @media (max-width:700px){
+    #ui{font-size:16px} #ui h1{font-size:28px}
+    #hud{font-size:14px;bottom:auto;top:8px;left:8px}
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hurt"></div>
+<div id="hud"></div>
+<div id="ui"></div>
+
+<script>
+// ---------- Peta: 0 = lantai, 1 = dinding ----------
+const MAP = [
+"1111111111111111",
+"1000000100000001",
+"1000000100000001",
+"1000000100000001",
+"1000000000000001",
+"1000001111000001",
+"1000001001000001",
+"1000000001000001",
+"1100000001100011",
+"1000000000000001",
+"1000110000011101",
+"1000100000010001",
+"1000100000010001",
+"1000100000000001",
+"1000000000000001",
+"1111111111111111"
+];
+const MW = 16, MH = 16;
+const SPAWNS = [[3.5,3.5],[12.5,2.5],[4.5,8.5],[2.5,13.5],[13.5,13.5],[10.5,11.5],[7.5,7.5]];
+const MAG = 12, STEP = 2;
+const WALLCOL = [null, [180,60,40], [60,120,180], [120,160,70]];
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const uiEl = document.getElementById('ui');
+const hudEl = document.getElementById('hud');
+const hurtEl = document.getElementById('hurt');
+let W, H;
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+addEventListener('resize', resize); resize();
+
+const zbuf = new Float64Array(8192);
+
+function cell(x, y){
+  if (x < 0 || y < 0 || x >= MW || y >= MH) return 1;
+  return MAP[y].charCodeAt(x) - 48;
+}
+function freeAt(x, y, r){
+  return cell(Math.floor(x-r),Math.floor(y-r))===0 && cell(Math.floor(x+r),Math.floor(y-r))===0 &&
+         cell(Math.floor(x-r),Math.floor(y+r))===0 && cell(Math.floor(x+r),Math.floor(y+r))===0;
+}
+function move(o, dx, dy, r){
+  if (freeAt(o.x+dx, o.y, r)) o.x += dx;
+  if (freeAt(o.x, o.y+dy, r)) o.y += dy;
+}
+
+// ---------- State game ----------
+// state: 'menu' | 'play' | 'dead' | 'win'
+// paused: true saat pause (Esc, kursor lepas, pindah tab)
+let P, enemies, state = 'menu', paused = false;
+let cool = 0, flash = 0, hurt = 0, reloadT = 0, ammo = MAG, kills = 0;
+
+// ---------- Kontrol sentuh ----------
+let touchMode = false;          // true setelah ada sentuhan pertama
+const joy = { id: null, ox: 0, oy: 0, x: 0, y: 0 };   // joystick kiri (gerak)
+const look = { id: null, lx: 0 };                      // geser kanan (lihat)
+const fireBtn = { id: null, x: 0, y: 0, r: 58 };       // tombol tembak
+const reloadBtn = { x: 0, y: 0, r: 40 };               // tombol isi ulang
+let fireHeld = false;
+function layoutButtons(){
+  fireBtn.x = W - 100; fireBtn.y = H - 110;
+  reloadBtn.x = W - 100; reloadBtn.y = H - 230;
+}
+layoutButtons();
+addEventListener('resize', layoutButtons);
+
+function resetGame(){
+  P = { x: 1.5, y: 1.5, a: 0, hp: 100 };
+  enemies = SPAWNS.map(([x,y]) => ({ x, y, hp: 3, alive: true, flash: 0, cool: 0 }));
+  cool = 0; flash = 0; hurt = 0; reloadT = 0; ammo = MAG; kills = 0;
+}
+resetGame();
+
+// Pointer lock hanya tambahan. Kalau gagal, game tetap jalan dengan mouse biasa.
+function tryLock(){
+  try {
+    const p = canvas.requestPointerLock();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+function startGame(){
+  resetGame();
+  state = 'play';
+  paused = false;
+  tryLock();
+}
+function resume(){
+  paused = false;
+  tryLock();
+}
+
+// ---------- Raycasting (DDA) ----------
+function cast(rx, ry){
+  rx = rx || 1e-9; ry = ry || 1e-9;
+  let mx = Math.floor(P.x), my = Math.floor(P.y);
+  const ddx = Math.abs(1/rx), ddy = Math.abs(1/ry);
+  let sx, sy, sdx, sdy, side = 0;
+  if (rx < 0){ sx = -1; sdx = (P.x - mx) * ddx; } else { sx = 1; sdx = (mx + 1 - P.x) * ddx; }
+  if (ry < 0){ sy = -1; sdy = (P.y - my) * ddy; } else { sy = 1; sdy = (my + 1 - P.y) * ddy; }
+  let wall = 0, guard = 0;
+  while (!wall && guard++ < 200){
+    if (sdx < sdy){ sdx += ddx; mx += sx; side = 0; }
+    else          { sdy += ddy; my += sy; side = 1; }
+    wall = cell(mx, my);
+  }
+  const dist = side === 0 ? (mx - P.x + (1 - sx)/2) / rx : (my - P.y + (1 - sy)/2) / ry;
+  return { dist: Math.abs(dist), side, wall };
+}
+
+// ---------- Render ----------
+function render(){
+  const dx = Math.cos(P.a), dy = Math.sin(P.a);
+  const plx = -dy * 0.66, ply = dx * 0.66;
+
+  // langit & lantai
+  const g1 = ctx.createLinearGradient(0,0,0,H/2);
+  g1.addColorStop(0,'#0b0b1e'); g1.addColorStop(1,'#2a2a48');
+  ctx.fillStyle = g1; ctx.fillRect(0,0,W,H/2);
+  const g2 = ctx.createLinearGradient(0,H/2,0,H);
+  g2.addColorStop(0,'#3a3a3a'); g2.addColorStop(1,'#111');
+  ctx.fillStyle = g2; ctx.fillRect(0,H/2,W,H/2);
+
+  // dinding
+  for (let x = 0; x < W; x += STEP){
+    const cx = 2*x/W - 1;
+    const r = cast(dx + plx*cx, dy + ply*cx);
+    const d = Math.max(r.dist, 0.0001);
+    for (let k = 0; k < STEP; k++) zbuf[x+k] = d;
+    const lh = H / d;
+    const top = H/2 - lh/2;
+    const base = WALLCOL[r.wall] || [150,150,150];
+    const shade = (r.side ? 0.7 : 1) * Math.max(0.12, 1 - d/14);
+    ctx.fillStyle = `rgb(${base[0]*shade|0},${base[1]*shade|0},${base[2]*shade|0})`;
+    ctx.fillRect(x, top, STEP, lh);
+  }
+
+  // musuh (sprite)
+  const inv = 1 / (plx*dy - dx*ply);
+  const list = enemies.filter(e => e.alive)
+    .map(e => ({ e, d2: (e.x-P.x)**2 + (e.y-P.y)**2 }))
+    .sort((a,b) => b.d2 - a.d2);
+  for (const {e} of list){
+    const sx = e.x - P.x, sy = e.y - P.y;
+    const tx = inv * (dy*sx - dx*sy);
+    const ty = inv * (-ply*sx + plx*sy);
+    if (ty <= 0.1) continue;
+    const scx = W/2 * (1 + tx/ty);
+    const sh = H / ty * 0.9;
+    const sw = sh * 0.5;
+    const top = H/2 - sh/2 + sh*0.1;
+    const br = Math.max(0.25, 1 - ty/12);
+    const bodyCol = e.flash > 0 ? '#ffffff' : `rgb(${150*br|0},${20*br|0},${20*br|0})`;
+    const headCol = e.flash > 0 ? '#ffffff' : `rgb(${220*br|0},${170*br|0},${130*br|0})`;
+    const left = Math.floor(scx - sw/2), right = Math.floor(scx + sw/2);
+    for (let s = left; s < right; s += STEP){
+      if (s < 0 || s >= W) continue;
+      if (zbuf[s] <= ty) continue;
+      ctx.fillStyle = bodyCol;
+      ctx.fillRect(s, top + sh*0.35, STEP, sh*0.65);
+      ctx.fillStyle = headCol;
+      ctx.fillRect(s, top, STEP, sh*0.35);
+    }
+    if (e.flash <= 0 && scx > 0 && scx < W && zbuf[Math.floor(scx)] > ty){
+      ctx.fillStyle = '#ff2';
+      ctx.fillRect(scx - sw*0.18, top + sh*0.14, sw*0.12, sh*0.06);
+      ctx.fillRect(scx + sw*0.06, top + sh*0.14, sw*0.12, sh*0.06);
+    }
+  }
+
+  drawGun();
+
+  // crosshair
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(W/2 - 1, H/2 - 8, 2, 16);
+  ctx.fillRect(W/2 - 8, H/2 - 1, 16, 2);
+
+  if (touchMode && state === 'play' && !paused) drawTouchControls();
+
+  hurtEl.style.background = `rgba(255,0,0,${Math.min(0.5, hurt*1.5)})`;
+}
+
+function drawGun(){
+  const cx = W/2 + Math.min(W*0.15, 160), by = H;
+  const recoil = cool > 0 ? cool * 60 : 0;
+  ctx.fillStyle = '#2b2b2b';
+  ctx.fillRect(cx - 50, by - 150 + recoil, 100, 150 - recoil);
+  ctx.fillStyle = '#1a1a1a';
+  ctx.fillRect(cx - 18, by - 230 + recoil, 36, 110);
+  ctx.fillStyle = '#555';
+  ctx.fillRect(cx - 14, by - 240 + recoil, 28, 14);
+  if (flash > 0){
+    ctx.fillStyle = `rgba(255,220,80,${flash*12})`;
+    ctx.beginPath();
+    ctx.arc(cx, by - 250 + recoil, 40 + Math.random()*10, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function drawCircle(x, y, r, fill, stroke, label){
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = stroke; ctx.stroke();
+  if (label){
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${Math.round(r*0.4)}px monospace`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, x, y);
+  }
+}
+
+function drawTouchControls(){
+  // joystick: base + knob
+  if (joy.id !== null){
+    drawCircle(joy.ox, joy.oy, 60, 'rgba(255,255,255,0.12)', 'rgba(255,255,255,0.5)');
+    drawCircle(joy.ox + joy.x*60, joy.oy + joy.y*60, 24, 'rgba(255,255,255,0.45)', 'rgba(255,255,255,0.8)');
+  } else {
+    drawCircle(110, H - 110, 60, 'rgba(255,255,255,0.08)', 'rgba(255,255,255,0.25)');
+    drawCircle(110, H - 110, 22, 'rgba(255,255,255,0.2)', 'rgba(255,255,255,0.35)');
+  }
+  // tombol tembak & isi ulang
+  drawCircle(fireBtn.x, fireBtn.y, fireBtn.r,
+    fireHeld ? 'rgba(255,80,60,0.75)' : 'rgba(200,40,30,0.5)', 'rgba(255,255,255,0.7)', 'TEMBAK');
+  drawCircle(reloadBtn.x, reloadBtn.y, reloadBtn.r,
+    'rgba(60,60,60,0.55)', 'rgba(255,255,255,0.6)', 'R');
+}
+
+// ---------- Update ----------
+function shoot(){
+  if (state !== 'play' || paused) return;
+  if (reloadT > 0 || cool > 0) return;
+  if (ammo <= 0){ reload(); return; }
+  ammo--; cool = 0.3; flash = 0.08;
+  const dx = Math.cos(P.a), dy = Math.sin(P.a);
+  const wall = cast(dx, dy).dist;
+  let best = null, bd = Infinity;
+  for (const e of enemies){
+    if (!e.alive) continue;
+    const ex = e.x - P.x, ey = e.y - P.y;
+    const t = ex*dx + ey*dy;
+    if (t <= 0 || t > wall) continue;
+    const perp = Math.abs(-dy*ex + dx*ey);
+    if (perp < 0.3 && t < bd){ bd = t; best = e; }
+  }
+  if (best){
+    best.hp--; best.flash = 0.1;
+    if (best.hp <= 0){ best.alive = false; kills++; }
+  }
+}
+function reload(){
+  if (reloadT > 0 || ammo === MAG || state !== 'play' || paused) return;
+  reloadT = 1.2;
+}
+
+function update(dt){
+  cool = Math.max(0, cool - dt);
+  flash = Math.max(0, flash - dt);
+  hurt = Math.max(0, hurt - dt);
+  if (reloadT > 0){
+    reloadT -= dt;
+    if (reloadT <= 0){ reloadT = 0; ammo = MAG; }
+  }
+  if (fireHeld) shoot();   // tombol tembak sentuh ditahan = tembak terus
+
+  if (keys.ArrowLeft)  P.a -= 2*dt;
+  if (keys.ArrowRight) P.a += 2*dt;
+
+  const dx = Math.cos(P.a), dy = Math.sin(P.a);
+  const rx = -dy, ry = dx;
+  let mx = 0, my = 0;
+  if (keys.KeyW){ mx += dx; my += dy; }
+  if (keys.KeyS){ mx -= dx; my -= dy; }
+  if (keys.KeyD){ mx += rx; my += ry; }
+  if (keys.KeyA){ mx -= rx; my -= ry; }
+  // joystick: atas = maju, kanan = kanan
+  if (joy.id !== null){
+    const f = -joy.y, s = joy.x;
+    mx += dx*f + rx*s;
+    my += dy*f + ry*s;
+  }
+  const len = Math.hypot(mx, my);
+  if (len > 0){
+    const k = len > 1 ? 1/len : 1;     // batasi kecepatan diagonal / joystick penuh
+    const sp = 3.2 * dt;
+    move(P, mx*k*sp, my*k*sp, 0.2);
+  }
+
+  for (const e of enemies){
+    if (!e.alive) continue;
+    e.flash = Math.max(0, e.flash - dt);
+    e.cool = Math.max(0, e.cool - dt);
+    const ex = P.x - e.x, ey = P.y - e.y;
+    const d = Math.hypot(ex, ey);
+    if (d > 0.8){
+      const sp = 1.1 * dt / d;
+      move(e, ex*sp, ey*sp, 0.25);
+    }
+    if (d < 1.0 && e.cool <= 0){
+      P.hp -= 10; hurt = 0.3; e.cool = 1.0;
+      if (P.hp <= 0){ P.hp = 0; state = 'dead'; paused = false; fireHeld = false; }
+    }
+  }
+
+  if (state === 'play' && enemies.every(e => !e.alive)){ state = 'win'; paused = false; fireHeld = false; }
+}
+
+// ---------- Input keyboard & mouse ----------
+const keys = {};
+addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+
+  if (e.code === 'Escape'){
+    if (state === 'play' && !paused) paused = true;
+    return;
+  }
+  if (e.code === 'Enter'){
+    if (state !== 'play') startGame();
+    else if (paused) resume();
+    return;
+  }
+  if (e.code === 'Space' && !e.repeat){
+    if (state !== 'play') startGame();
+    else if (paused) resume();
+    else shoot();
+    return;
+  }
+  if (e.code === 'KeyR') reload();
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => {
+  for (const k in keys) keys[k] = false;
+  fireHeld = false;
+  if (state === 'play') paused = true;
+});
+
+// Klik mouse (di mana saja) untuk mulai / lanjut / tembak
+document.addEventListener('mousedown', e => {
+  if (e.button !== 0) return;
+  if (state !== 'play'){ startGame(); return; }
+  if (paused){ resume(); return; }
+  shoot();
+});
+
+document.addEventListener('pointerlockchange', () => {
+  if (document.pointerLockElement !== canvas && state === 'play') paused = true;
+});
+
+document.addEventListener('mousemove', e => {
+  if (state === 'play' && !paused) P.a += e.movementX * 0.0025;
+});
+
+// ---------- Input sentuh (HP / tablet) ----------
+function touchPos(t){ return { x: t.clientX, y: t.clientY }; }
+function dist2(ax, ay, bx, by){ return Math.hypot(ax-bx, ay-by); }
+
+document.addEventListener('touchstart', e => {
+  e.preventDefault();
+  touchMode = true;
+  for (const t of e.changedTouches){
+    const p = touchPos(t);
+
+    // saat menu / pause / selesai: sentuh untuk mulai / lanjut
+    if (state !== 'play'){ startGame(); continue; }
+    if (paused){ resume(); continue; }
+
+    if (fireBtn.id === null && dist2(p.x, p.y, fireBtn.x, fireBtn.y) <= fireBtn.r + 10){
+      fireBtn.id = t.identifier; fireHeld = true; shoot(); continue;
+    }
+    if (dist2(p.x, p.y, reloadBtn.x, reloadBtn.y) <= reloadBtn.r + 10){
+      reload(); continue;
+    }
+    if (p.x < W * 0.45 && joy.id === null){
+      joy.id = t.identifier; joy.ox = p.x; joy.oy = p.y; joy.x = 0; joy.y = 0; continue;
+    }
+    if (p.x >= W * 0.45 && look.id === null){
+      look.id = t.identifier; look.lx = p.x; continue;
+    }
+  }
+}, { passive: false });
+
+document.addEventListener('touchmove', e => {
+  e.preventDefault();
+  for (const t of e.changedTouches){
+    const p = touchPos(t);
+    if (t.identifier === joy.id){
+      const dx = p.x - joy.ox, dy = p.y - joy.oy;
+      const R = 60, d = Math.hypot(dx, dy);
+      const k = d > R ? R/d : 1;
+      joy.x = (dx*k)/R; joy.y = (dy*k)/R;
+    } else if (t.identifier === look.id){
+      P.a += (p.x - look.lx) * 0.006;
+      look.lx = p.x;
+    }
+  }
+}, { passive: false });
+
+function endTouch(e){
+  e.preventDefault();
+  for (const t of e.changedTouches){
+    if (t.identifier === joy.id){ joy.id = null; joy.x = 0; joy.y = 0; }
+    if (t.identifier === look.id){ look.id = null; }
+    if (t.identifier === fireBtn.id){ fireBtn.id = null; fireHeld = false; }
+  }
+}
+document.addEventListener('touchend', endTouch, { passive: false });
+document.addEventListener('touchcancel', endTouch, { passive: false });
+
+// ---------- UI ----------
+let lastUI = '';
+function updateUI(){
+  let html = '', show = true;
+  if (state === 'menu'){
+    html = `<div><h1>FPS SEDERHANA</h1>
+            PC: klik atau Spasi untuk mulai<br>
+            HP: sentuh layar untuk mulai<br><br>
+            WASD / joystick kiri: gerak &nbsp;|&nbsp; Mouse / geser kanan: lihat<br>
+            Klik kiri / tombol TEMBAK: tembak &nbsp;|&nbsp; R / tombol R: isi ulang<br>
+            Bunuh semua musuh (merah)</div>`;
+  } else if (state === 'dead'){
+    html = `<div><h1>KAMU MATI</h1>Musuh dibunuh: ${kills}<br>Sentuh atau klik untuk main lagi</div>`;
+  } else if (state === 'win'){
+    html = `<div><h1>KAMU MENANG</h1>Semua musuh dikalahkan<br>Sentuh atau klik untuk main lagi</div>`;
+  } else if (paused){
+    html = `<div><h1>PAUSE</h1>Sentuh, klik, atau tekan Enter untuk lanjut</div>`;
+  } else {
+    show = false;
+  }
+  const key = show + html;
+  if (key !== lastUI){
+    lastUI = key;
+    uiEl.innerHTML = html;
+    uiEl.classList.toggle('hidden', !show);
+  }
+  const alive = enemies.filter(e => e.alive).length;
+  hudEl.textContent =
+    `HP ${P.hp}  |  Peluru ${reloadT > 0 ? 'mengisi ulang...' : ammo + '/' + MAG}  |  Musuh ${alive}`;
+}
+
+// ---------- Loop ----------
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (state === 'play' && !paused) update(dt);
+  render();
+  updateUI();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
