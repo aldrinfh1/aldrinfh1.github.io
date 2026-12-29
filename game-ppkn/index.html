@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pancasila: The Consequence — Level 1: Suara yang Terpecah</title>
   <meta name="description" content="Simulasi musyawarah & dilema publik bergaya komik untuk Pendidikan Pancasila Kelas XII." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23F59E0B' stroke='%231E293B' stroke-width='5'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='30' fill='%231E293B'>P1</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230284C7' stroke='%231E293B' stroke-width='5'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='30' fill='%23FFFFFF'>P1</text></svg>" />
   <style>
     :root {
       --bg-paper: #FFFBF2;
@@ -17,6 +17,8 @@
       --ink: #1E293B;
       --ink-muted: #64748B;
       --amber: #F59E0B;
+      --logo-bg: #0284C7;
+      --logo-fg: #FFFFFF;
       --sky: #0284C7;
       --green: #16A34A;
       --red: #DC2626;
@@ -69,6 +71,8 @@
       --ink: #F1F5F9;
       --ink-muted: #94A3B8;
       --amber: #F59E0B;
+      --logo-bg: #38BDF8;
+      --logo-fg: #082F49;
       --sky: #38BDF8;
       --green: #4ADE80;
       --red: #F87171;
@@ -128,7 +132,6 @@
       padding: 14px 14px 36px;
     }
 
-    /* Minimal Topbar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -145,17 +148,14 @@
       flex: 1;
     }
 
-    .brand-title {
-      min-width: 0;
-      overflow: hidden;
-    }
+    .brand-title { min-width: 0; overflow: hidden; }
 
     .brand-badge {
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: var(--amber);
-      color: #0F172A;
+      background: var(--logo-bg);
+      color: var(--logo-fg);
       border: var(--border);
       box-shadow: var(--shadow-sm);
       display: grid;
@@ -175,11 +175,7 @@
       text-overflow: ellipsis;
     }
 
-    .topbar-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     .icon-btn {
       appearance: none;
@@ -198,12 +194,8 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .icon-btn:hover {
-      border-color: var(--amber);
-      background: var(--bg-surface);
-    }
+    .icon-btn:hover { border-color: var(--sky); background: var(--bg-surface); }
 
-    /* Unified Game Frame */
     .game-frame {
       background: var(--bg-card);
       border: var(--border-frame);
@@ -212,17 +204,26 @@
       overflow: hidden;
     }
 
-    /* Scene */
+    /* Scene — bisa digeser dengan mouse & jari */
     .scene-svg-wrap {
       position: relative;
       width: 100%;
       height: 195px;
       background: var(--scene-bg);
       border-bottom: var(--border);
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      cursor: grab;
+      user-select: none;
     }
+
+    .scene-svg-wrap.dragging { cursor: grabbing; }
 
     .scene-svg-wrap svg {
       width: 100%;
+      min-width: 960px;
       height: 100%;
       display: block;
     }
@@ -244,15 +245,19 @@
     .alert-bob { animation: floatBob 1.3s ease-in-out infinite; }
 
     .scene-hud-top {
-      position: absolute;
+      position: sticky;
       top: 10px;
-      left: 10px;
-      right: 10px;
+      left: 0;
+      right: 0;
+      padding: 0 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
       gap: 8px;
+      z-index: 5;
+      height: 0;
+      overflow: visible;
     }
 
     .hud-pill {
@@ -263,6 +268,7 @@
       padding: 3px 10px;
       font-size: 0.74rem;
       font-weight: 800;
+      transform: translateY(10px);
     }
 
     .hud-pill.amber {
@@ -271,7 +277,6 @@
       border-color: var(--amber);
     }
 
-    /* Slim Progress Line */
     .progress-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -283,7 +288,6 @@
     .prog-seg.done { background: #22C55E; }
     .prog-seg.active { background: var(--amber); }
 
-    /* Slim Borderless Meters Strip */
     .meters-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -294,7 +298,6 @@
     }
 
     .meter-item { min-width: 0; }
-
     .meter-head {
       display: flex;
       justify-content: space-between;
@@ -303,59 +306,20 @@
       font-weight: 800;
       margin-bottom: 4px;
     }
-
-    .meter-val-wrap {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .meter-delta {
-      font-size: 0.68rem;
-      font-weight: 800;
-      display: none;
-    }
-
+    .meter-val-wrap { display: flex; align-items: center; gap: 4px; }
+    .meter-delta { font-size: 0.68rem; font-weight: 800; display: none; }
     .meter-delta.pos { display: inline; color: var(--green); }
     .meter-delta.neg { display: inline; color: var(--red); }
-
-    .meter-track {
-      height: 6px;
-      background: var(--bg-track);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 50%;
-      border-radius: 999px;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
+    .meter-track { height: 6px; background: var(--bg-track); border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; width: 50%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
     .fill-trust { background: #0EA5E9; }
     .fill-rule { background: #F59E0B; }
     .fill-econ { background: #22C55E; }
 
-    /* Stage Body */
-    .stage-body {
-      padding: 18px 20px 20px;
-      animation: fadeIn 0.2s ease-out;
-    }
+    .stage-body { padding: 18px 20px 20px; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Pill Switcher (Stage 1) */
-    .pill-switcher {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
+    .pill-switcher { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
     .char-pill {
       border: var(--border-ctrl);
       border-radius: 999px;
@@ -371,22 +335,10 @@
       gap: 5px;
       transition: all 0.14s ease;
     }
+    .char-pill.active { border-color: var(--amber); background: var(--bg-soft); font-weight: 800; }
+    .char-pill.verified { border-color: var(--green); background: var(--ok-bg); color: var(--ok-fg); }
 
-    .char-pill.active {
-      border-color: var(--amber);
-      background: var(--bg-soft);
-      font-weight: 800;
-    }
-
-    .char-pill.verified {
-      border-color: var(--green);
-      background: var(--ok-bg);
-      color: var(--ok-fg);
-    }
-
-    /* Clean Dialogue Area */
     .dialogue-area { margin-bottom: 18px; }
-
     .speaker-tag {
       display: inline-block;
       font-size: 0.78rem;
@@ -397,29 +349,9 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-
-    .speaker-quote {
-      margin: 0 0 14px;
-      font-size: 1.02rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--ink);
-    }
-
-    .quiz-prompt {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .quiz-chips {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .speaker-quote { margin: 0 0 14px; font-size: 1.02rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
+    .quiz-prompt { font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 8px; display: block; }
+    .quiz-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .quiz-chip {
       border: var(--border-ctrl);
       border-radius: 10px;
@@ -433,37 +365,15 @@
       color: var(--ink);
       transition: all 0.12s ease;
     }
-
     .quiz-chip:hover { border-color: var(--amber); background: var(--chip-hover); }
     .quiz-chip.correct { border-color: var(--green); background: var(--ok-chip); color: var(--ok-chip-fg); }
     .quiz-chip.wrong { border-color: var(--red); background: var(--wrong-bg); color: var(--wrong-fg); }
-
-    .quiz-feedback {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ok-fg);
-      display: none;
-    }
+    .quiz-feedback { margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--ok-fg); display: none; }
     .quiz-feedback.show { display: block; }
     .quiz-feedback.hint { color: var(--hint-fg); }
 
-    /* Stage 2 */
-    .section-label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
+    .section-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .tap-chip {
       border: var(--border-ctrl);
       background: var(--bg-surface);
@@ -475,20 +385,9 @@
       font-family: var(--font-sans);
       color: var(--ink);
     }
+    .tap-chip.selected { border-color: var(--amber); background: var(--bg-soft); font-weight: 800; }
 
-    .tap-chip.selected {
-      border-color: var(--amber);
-      background: var(--bg-soft);
-      font-weight: 800;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
+    .options-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
     .option-card {
       border: var(--border-ctrl);
       border-radius: 12px;
@@ -501,80 +400,21 @@
       gap: 10px;
       transition: all 0.14s ease;
     }
-
     .option-card:hover { border-color: var(--amber); }
-    .option-card.selected {
-      border: 2px solid var(--amber);
-      background: var(--bg-soft);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .option-head {
-      font-weight: 800;
-      font-size: 0.92rem;
-      margin-bottom: 4px;
-    }
-
-    .option-short {
-      margin: 0;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
-
-    .impact-pills {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .imp-pill {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
+    .option-card.selected { border: 2px solid var(--amber); background: var(--bg-soft); box-shadow: var(--shadow-sm); }
+    .option-head { font-weight: 800; font-size: 0.92rem; margin-bottom: 4px; }
+    .option-short { margin: 0; font-size: 0.8rem; color: var(--ink-muted); }
+    .impact-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .imp-pill { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
     .imp-up { background: var(--ok-chip); color: var(--ok-chip-fg); }
     .imp-down { background: var(--wrong-bg); color: var(--wrong-fg); }
 
-    /* Stage 3 */
-    .news-summary {
-      background: var(--news-bg);
-      border-left: 4px solid var(--amber);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-    }
+    .news-summary { background: var(--news-bg); border-left: 4px solid var(--amber); border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; }
+    .news-kicker { font-size: 0.72rem; font-weight: 800; color: var(--hint-fg); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+    .news-headline { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.25; }
+    .news-body { margin: 0; font-size: 0.84rem; color: var(--ink-muted); }
 
-    .news-kicker {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--hint-fg);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .news-headline {
-      margin: 0 0 6px;
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      line-height: 1.25;
-    }
-
-    .news-body {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-    }
-
-    .field-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     input[type="text"], textarea {
       width: 100%;
       border: var(--border-ctrl);
@@ -585,34 +425,11 @@
       background: var(--bg-surface);
       color: var(--ink);
     }
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--amber); }
+    textarea { min-height: 64px; resize: vertical; margin-bottom: 12px; }
 
-    input[type="text"]:focus, textarea:focus {
-      outline: none;
-      border-color: var(--amber);
-    }
-
-    textarea {
-      min-height: 64px;
-      resize: vertical;
-      margin-bottom: 12px;
-    }
-
-    /* Action Bar */
-    .action-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: var(--border-soft);
-      flex-wrap: wrap;
-    }
-
-    .status-note {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      font-weight: 700;
-    }
+    .action-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: var(--border-soft); flex-wrap: wrap; }
+    .status-note { font-size: 0.8rem; color: var(--ink-muted); font-weight: 700; }
 
     .btn {
       appearance: none;
@@ -632,18 +449,8 @@
       justify-content: center;
       gap: 6px;
     }
-
-    .btn:hover:not(:disabled) {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--shadow-sm);
-    }
-
-    .btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
+    .btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0px #020617; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
     .btn-primary { background: var(--amber); color: #0F172A; }
     .btn-success { background: var(--btn-success); color: #052E16; }
     .btn-sky { background: var(--btn-sky); color: #082F49; }
@@ -665,10 +472,8 @@
       transition: all 0.2s ease;
       z-index: 50;
     }
-
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -694,7 +499,7 @@
     @media (max-width: 680px) {
       .app-shell { padding: 10px 10px 28px; }
       .icon-btn span.lbl { display: none; }
-      .scene-svg-wrap { height: 145px; }
+      .scene-svg-wrap { height: 165px; }
       .meters-strip { gap: 8px; padding: 8px 12px; }
       .meter-head { font-size: 0.72rem; }
       .stage-body { padding: 14px 14px 16px; }
@@ -706,7 +511,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Minimal Topbar -->
     <header class="topbar">
       <div class="brand-wrap">
         <div class="brand-badge" aria-hidden="true">P1</div>
@@ -726,10 +530,12 @@
       </div>
     </header>
 
-    <!-- Unified Game Frame -->
     <main class="game-frame">
-      <!-- Scene Banner -->
-      <div class="scene-svg-wrap">
+      <div class="scene-svg-wrap" id="sceneWrap">
+        <div class="scene-hud-top">
+          <div class="hud-pill" id="scenePromptPill">Ketuk tokoh (!) untuk mendengar suaranya</div>
+          <div class="hud-pill amber" id="sceneStageBadge">1/3 Memahami</div>
+        </div>
         <svg id="sceneSvg" viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Balai Warga RW 04">
           <defs>
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -748,7 +554,6 @@
           <rect x="0" y="194" width="960" height="26" fill="var(--road-fill)" stroke="#1E293B" stroke-width="2" />
           <line x1="20" y1="207" x2="940" y2="207" stroke="#94A3B8" stroke-width="3" stroke-dasharray="22 18" />
 
-          <!-- Balai Warga -->
           <g stroke="#1E293B" stroke-width="2.5">
             <rect x="130" y="102" width="190" height="72" fill="var(--wall-fill)" />
             <polygon points="116,104 225,44 334,104" fill="var(--roof-fill)" />
@@ -759,7 +564,6 @@
             <text x="225" y="92" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--ink)" stroke="none">BALAI WARGA RW 04</text>
           </g>
 
-          <!-- Pak Hendra -->
           <g class="hotspot" data-char="warga" tabindex="0" role="button" aria-label="Pak Hendra">
             <circle cx="378" cy="136" r="14" fill="#FDBA74" stroke="#1E293B" stroke-width="2.5" />
             <rect x="364" y="150" width="28" height="32" rx="6" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5" />
@@ -771,7 +575,6 @@
             </g>
           </g>
 
-          <!-- Stall + Bu Tini -->
           <g id="sceneStalls" stroke="#1E293B" stroke-width="2.5">
             <rect x="490" y="126" width="90" height="48" fill="var(--bg-card)" />
             <polygon points="484,126 535,104 586,126" fill="#EF4444" />
@@ -788,7 +591,6 @@
             </g>
           </g>
 
-          <!-- Papan Aturan -->
           <g class="hotspot" data-char="aturan" tabindex="0" role="button" aria-label="Aturan RW">
             <rect x="748" y="148" width="8" height="30" fill="#92400E" stroke="#1E293B" stroke-width="2" />
             <rect x="712" y="114" width="80" height="42" rx="6" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5" />
@@ -800,7 +602,6 @@
             </g>
           </g>
 
-          <!-- Dynamic Outcome Overlays -->
           <g id="sceneOverflowStall" stroke="#1E293B" stroke-width="2.5" style="display:none;">
             <rect x="414" y="148" width="66" height="40" fill="#FED7AA" />
             <polygon points="408,148 447,130 486,148" fill="#DC2626" />
@@ -815,21 +616,14 @@
             <text x="535" y="147" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991B1B" stroke="none">AREA STERIL PKL</text>
           </g>
         </svg>
-
-        <div class="scene-hud-top">
-          <div class="hud-pill" id="scenePromptPill">Ketuk tokoh (!) untuk mendengar suaranya</div>
-          <div class="hud-pill amber" id="sceneStageBadge">1/3 Memahami</div>
-        </div>
       </div>
 
-      <!-- Thin 3-Stage Progress Bar -->
       <div class="progress-strip" aria-hidden="true">
         <div class="prog-seg active" id="progSeg1"></div>
         <div class="prog-seg" id="progSeg2"></div>
         <div class="prog-seg" id="progSeg3"></div>
       </div>
 
-      <!-- Slim Borderless Meters -->
       <div class="meters-strip">
         <div class="meter-item">
           <div class="meter-head">
@@ -841,7 +635,6 @@
           </div>
           <div class="meter-track"><div class="meter-fill fill-trust" id="fillTrust"></div></div>
         </div>
-
         <div class="meter-item">
           <div class="meter-head">
             <span>⚖️ Aturan</span>
@@ -852,7 +645,6 @@
           </div>
           <div class="meter-track"><div class="meter-fill fill-rule" id="fillRule"></div></div>
         </div>
-
         <div class="meter-item">
           <div class="meter-head">
             <span>🛒 Ekonomi</span>
@@ -865,7 +657,6 @@
         </div>
       </div>
 
-      <!-- STAGE 1 -->
       <section id="stage1" class="stage-body">
         <div class="pill-switcher" id="charPills"></div>
         <div class="dialogue-area" id="dialogueArea"></div>
@@ -875,32 +666,25 @@
         </div>
       </section>
 
-      <!-- STAGE 2 -->
       <section id="stage2" class="stage-body" style="display:none;">
         <span class="section-label" id="reactionLine">Pilih Keputusan Musyawarah:</span>
         <div class="options-grid" id="optionsGrid"></div>
-
         <div class="action-bar">
           <button type="button" class="btn btn-ghost" id="btnBackTo1">← Kembali</button>
           <button type="button" class="btn btn-primary" id="btnConfirmDecision" disabled>Ketok Palu Kesepakatan →</button>
         </div>
       </section>
 
-      <!-- STAGE 3 -->
       <section id="stage3" class="stage-body" style="display:none;">
         <div class="news-summary" id="newsSummary"></div>
-
         <span class="section-label">1. Pihak terdampak &amp; Nilai Pancasila:</span>
         <div class="chip-row" id="impactChips"></div>
         <div class="chip-row" id="valueChips"></div>
-
         <div class="field-row-2">
           <input type="text" id="studentName" placeholder="Nama / Kelompok" aria-label="Nama atau Kelompok" />
           <input type="text" id="studentClass" placeholder="Kelas (mis. XII-A)" aria-label="Kelas" />
         </div>
-
         <textarea id="refNote" placeholder="Catatan refleksi singkat (2–3 kalimat): mengapa keputusan ini adil atau perlu diperbaiki?" aria-label="Catatan Refleksi"></textarea>
-
         <div class="action-bar">
           <button type="button" class="btn btn-sky" id="btnCopySummary">📋 Salin Ringkasan</button>
           <button type="button" class="btn btn-success" id="btnDownloadSummary">⬇ Unduh (.txt)</button>
@@ -909,7 +693,6 @@
     </main>
   </div>
 
-  <!-- Info Modal -->
   <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -927,7 +710,7 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "pancasila_comic_lvl1_v3";
+      const STORAGE_KEY = "pancasila_comic_lvl1_v4";
 
       const CHARACTERS = [
         {
@@ -1200,7 +983,7 @@
 
         const stageNames = { 1: "1/3 Memahami", 2: "2/3 Mengaplikasi", 3: "3/3 Merefleksi" };
         const prompts = {
-          1: "Ketuk tokoh (!) untuk dengar suaranya",
+          1: "Geser / ketuk tokoh (!)",
           2: "Pilih opsi untuk lihat reaksi warga",
           3: "Kabar RW 04 terbit"
         };
@@ -1483,6 +1266,43 @@
       el.infoModal.addEventListener("click", (e) => {
         if (e.target === el.infoModal) el.infoModal.classList.remove("open");
       });
+
+      // Fitur geser (pan/drag) scene SVG dengan mouse & jari
+      const sceneWrap = document.getElementById("sceneWrap");
+      if (sceneWrap) {
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        let moved = false;
+
+        sceneWrap.addEventListener("pointerdown", (e) => {
+          isDown = true;
+          moved = false;
+          startX = e.clientX;
+          scrollLeft = sceneWrap.scrollLeft;
+          sceneWrap.classList.add("dragging");
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDown) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 4) moved = true;
+          sceneWrap.scrollLeft = scrollLeft - dx;
+        });
+
+        window.addEventListener("pointerup", () => {
+          isDown = false;
+          sceneWrap.classList.remove("dragging");
+        });
+
+        sceneWrap.addEventListener("click", (e) => {
+          if (moved) {
+            e.stopPropagation();
+            e.preventDefault();
+            moved = false;
+          }
+        }, true);
+      }
 
       updateView();
     })();
