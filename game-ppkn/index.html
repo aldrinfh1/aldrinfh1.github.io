@@ -11,6 +11,9 @@
       --bg-paper: #FFFBF2;
       --bg-card: #FFFFFF;
       --bg-soft: #FEF3C7;
+      --bg-surface: #F8FAFC;
+      --bg-strip: #FFFDF7;
+      --bg-track: #E2E8F0;
       --ink: #1E293B;
       --ink-muted: #64748B;
       --amber: #F59E0B;
@@ -18,11 +21,92 @@
       --green: #16A34A;
       --red: #DC2626;
       --border: 2px solid #1E293B;
+      --border-frame: 2.5px solid #1E293B;
       --border-soft: 1.5px solid #E2E8F0;
+      --border-ctrl: 1.5px solid #CBD5E1;
       --shadow: 4px 4px 0px #1E293B;
       --shadow-sm: 2px 2px 0px #1E293B;
+      --backdrop: rgba(15, 23, 42, 0.55);
+      --pill-bg: rgba(255, 255, 255, 0.94);
+      --pill-amber: #FEF3C7;
+      --speaker-bg: #E0F2FE;
+      --speaker-fg: #0369A1;
+      --chip-hover: #FFFBEB;
+      --ok-bg: #ECFDF5;
+      --ok-fg: #166534;
+      --ok-chip: #DCFCE7;
+      --ok-chip-fg: #14532D;
+      --wrong-bg: #FEE2E2;
+      --wrong-fg: #991B1B;
+      --hint-fg: #B45309;
+      --news-bg: #FFFBEB;
+      --toast-bg: #1E293B;
+      --toast-fg: #FFFFFF;
+      --btn-success: #4ADE80;
+      --btn-sky: #7DD3FC;
+      --scene-bg: #BAE6FD;
+      --sky-top: #7DD3FC;
+      --sky-bot: #FEF3C7;
+      --sun-fill: #FDE047;
+      --cloud-fill: #FFFFFF;
+      --hill-fill: #86EFAC;
+      --ground-fill: #FDE68A;
+      --road-fill: #CBD5E1;
+      --roof-fill: #EA580C;
+      --wall-fill: #FFFBEB;
+      --win-fill: #BAE6FD;
       --font-sans: "Plus Jakarta Sans", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-display: "Fredoka", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg-paper: #0B1120;
+      --bg-card: #111827;
+      --bg-soft: #3B2606;
+      --bg-surface: #1E293B;
+      --bg-strip: #0F172A;
+      --bg-track: #334155;
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --amber: #F59E0B;
+      --sky: #38BDF8;
+      --green: #4ADE80;
+      --red: #F87171;
+      --border: 2px solid #475569;
+      --border-frame: 2.5px solid #475569;
+      --border-soft: 1.5px solid #1E293B;
+      --border-ctrl: 1.5px solid #334155;
+      --shadow: 4px 4px 0px #020617;
+      --shadow-sm: 2px 2px 0px #020617;
+      --backdrop: rgba(2, 6, 23, 0.78);
+      --pill-bg: rgba(15, 23, 42, 0.92);
+      --pill-amber: #451A03;
+      --speaker-bg: #0C4A6E;
+      --speaker-fg: #7DD3FC;
+      --chip-hover: #272013;
+      --ok-bg: #052E16;
+      --ok-fg: #86EFAC;
+      --ok-chip: #14532D;
+      --ok-chip-fg: #DCFCE7;
+      --wrong-bg: #450A0A;
+      --wrong-fg: #FCA5A5;
+      --hint-fg: #FBBF24;
+      --news-bg: #1E1B12;
+      --toast-bg: #F8FAFC;
+      --toast-fg: #0F172A;
+      --btn-success: #22C55E;
+      --btn-sky: #0284C7;
+      --scene-bg: #0F172A;
+      --sky-top: #0F172A;
+      --sky-bot: #1E293B;
+      --sun-fill: #FBBF24;
+      --cloud-fill: #334155;
+      --hill-fill: #14532D;
+      --ground-fill: #292524;
+      --road-fill: #1E293B;
+      --roof-fill: #C2410C;
+      --wall-fill: #1E293B;
+      --win-fill: #0369A1;
     }
 
     * { box-sizing: border-box; }
@@ -35,6 +119,7 @@
       font-family: var(--font-sans);
       line-height: 1.45;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .app-shell {
@@ -70,6 +155,7 @@
       height: 34px;
       border-radius: 9px;
       background: var(--amber);
+      color: #0F172A;
       border: var(--border);
       box-shadow: var(--shadow-sm);
       display: grid;
@@ -97,9 +183,9 @@
 
     .icon-btn {
       appearance: none;
-      border: 1.5px solid #CBD5E1;
+      border: var(--border-ctrl);
       border-radius: 9px;
-      background: #FFFFFF;
+      background: var(--bg-card);
       color: var(--ink);
       font-family: var(--font-sans);
       font-weight: 700;
@@ -113,14 +199,14 @@
     }
 
     .icon-btn:hover {
-      border-color: var(--ink);
-      background: #F8FAFC;
+      border-color: var(--amber);
+      background: var(--bg-surface);
     }
 
     /* Unified Game Frame */
     .game-frame {
       background: var(--bg-card);
-      border: 2.5px solid var(--ink);
+      border: var(--border-frame);
       border-radius: 18px;
       box-shadow: var(--shadow);
       overflow: hidden;
@@ -131,8 +217,8 @@
       position: relative;
       width: 100%;
       height: 195px;
-      background: #BAE6FD;
-      border-bottom: 2px solid var(--ink);
+      background: var(--scene-bg);
+      border-bottom: var(--border);
     }
 
     .scene-svg-wrap svg {
@@ -170,28 +256,30 @@
     }
 
     .hud-pill {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid var(--ink);
+      background: var(--pill-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border-ctrl);
       border-radius: 999px;
       padding: 3px 10px;
       font-size: 0.74rem;
       font-weight: 800;
     }
 
-    .hud-pill.amber { background: #FEF3C7; }
+    .hud-pill.amber {
+      background: var(--pill-amber);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
 
-    /* Slim Progress Line (Replaces heavy stepper boxes) */
+    /* Slim Progress Line */
     .progress-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       height: 6px;
-      background: #E2E8F0;
+      background: var(--bg-track);
     }
 
-    .prog-seg {
-      transition: background-color 0.25s ease;
-    }
-
+    .prog-seg { transition: background-color 0.25s ease; }
     .prog-seg.done { background: #22C55E; }
     .prog-seg.active { background: var(--amber); }
 
@@ -201,13 +289,11 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       padding: 10px 18px;
-      background: #FFFDF7;
-      border-bottom: 1.5px solid #E2E8F0;
+      background: var(--bg-strip);
+      border-bottom: var(--border-soft);
     }
 
-    .meter-item {
-      min-width: 0;
-    }
+    .meter-item { min-width: 0; }
 
     .meter-head {
       display: flex;
@@ -230,12 +316,12 @@
       display: none;
     }
 
-    .meter-delta.pos { display: inline; color: #16A34A; }
-    .meter-delta.neg { display: inline; color: #DC2626; }
+    .meter-delta.pos { display: inline; color: var(--green); }
+    .meter-delta.neg { display: inline; color: var(--red); }
 
     .meter-track {
       height: 6px;
-      background: #E2E8F0;
+      background: var(--bg-track);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -271,9 +357,9 @@
     }
 
     .char-pill {
-      border: 1.5px solid #CBD5E1;
+      border: var(--border-ctrl);
       border-radius: 999px;
-      background: #F8FAFC;
+      background: var(--bg-surface);
       padding: 5px 12px;
       font-family: var(--font-sans);
       font-size: 0.8rem;
@@ -287,28 +373,26 @@
     }
 
     .char-pill.active {
-      border-color: var(--ink);
+      border-color: var(--amber);
       background: var(--bg-soft);
       font-weight: 800;
     }
 
     .char-pill.verified {
-      border-color: #16A34A;
-      background: #ECFDF5;
-      color: #166534;
+      border-color: var(--green);
+      background: var(--ok-bg);
+      color: var(--ok-fg);
     }
 
     /* Clean Dialogue Area */
-    .dialogue-area {
-      margin-bottom: 18px;
-    }
+    .dialogue-area { margin-bottom: 18px; }
 
     .speaker-tag {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 800;
-      color: #0369A1;
-      background: #E0F2FE;
+      color: var(--speaker-fg);
+      background: var(--speaker-bg);
       padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
@@ -337,9 +421,9 @@
     }
 
     .quiz-chip {
-      border: 1.5px solid #CBD5E1;
+      border: var(--border-ctrl);
       border-radius: 10px;
-      background: #FFFFFF;
+      background: var(--bg-surface);
       padding: 10px 12px;
       font-family: var(--font-sans);
       font-weight: 700;
@@ -350,19 +434,19 @@
       transition: all 0.12s ease;
     }
 
-    .quiz-chip:hover { border-color: var(--ink); background: #FFFBEB; }
-    .quiz-chip.correct { border-color: #16A34A; background: #DCFCE7; color: #14532D; }
-    .quiz-chip.wrong { border-color: #DC2626; background: #FEE2E2; }
+    .quiz-chip:hover { border-color: var(--amber); background: var(--chip-hover); }
+    .quiz-chip.correct { border-color: var(--green); background: var(--ok-chip); color: var(--ok-chip-fg); }
+    .quiz-chip.wrong { border-color: var(--red); background: var(--wrong-bg); color: var(--wrong-fg); }
 
     .quiz-feedback {
       margin-top: 8px;
       font-size: 0.82rem;
       font-weight: 700;
-      color: #166534;
+      color: var(--ok-fg);
       display: none;
     }
     .quiz-feedback.show { display: block; }
-    .quiz-feedback.hint { color: #B45309; }
+    .quiz-feedback.hint { color: var(--hint-fg); }
 
     /* Stage 2 */
     .section-label {
@@ -381,8 +465,8 @@
     }
 
     .tap-chip {
-      border: 1.5px solid #CBD5E1;
-      background: #F8FAFC;
+      border: var(--border-ctrl);
+      background: var(--bg-surface);
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 0.8rem;
@@ -393,7 +477,7 @@
     }
 
     .tap-chip.selected {
-      border-color: var(--ink);
+      border-color: var(--amber);
       background: var(--bg-soft);
       font-weight: 800;
     }
@@ -406,9 +490,9 @@
     }
 
     .option-card {
-      border: 1.5px solid #CBD5E1;
+      border: var(--border-ctrl);
       border-radius: 12px;
-      background: #FFFFFF;
+      background: var(--bg-surface);
       padding: 12px;
       cursor: pointer;
       display: flex;
@@ -418,10 +502,10 @@
       transition: all 0.14s ease;
     }
 
-    .option-card:hover { border-color: var(--ink); }
+    .option-card:hover { border-color: var(--amber); }
     .option-card.selected {
-      border: 2px solid var(--ink);
-      background: #FEF3C7;
+      border: 2px solid var(--amber);
+      background: var(--bg-soft);
       box-shadow: var(--shadow-sm);
     }
 
@@ -450,12 +534,12 @@
       border-radius: 5px;
     }
 
-    .imp-up { background: #DCFCE7; color: #166534; }
-    .imp-down { background: #FEE2E2; color: #991B1B; }
+    .imp-up { background: var(--ok-chip); color: var(--ok-chip-fg); }
+    .imp-down { background: var(--wrong-bg); color: var(--wrong-fg); }
 
     /* Stage 3 */
     .news-summary {
-      background: #FFFBEB;
+      background: var(--news-bg);
       border-left: 4px solid var(--amber);
       border-radius: 8px;
       padding: 12px 14px;
@@ -465,7 +549,7 @@
     .news-kicker {
       font-size: 0.72rem;
       font-weight: 800;
-      color: #B45309;
+      color: var(--hint-fg);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 4px;
@@ -493,18 +577,18 @@
 
     input[type="text"], textarea {
       width: 100%;
-      border: 1.5px solid #CBD5E1;
+      border: var(--border-ctrl);
       border-radius: 9px;
       padding: 8px 10px;
       font-family: var(--font-sans);
       font-size: 0.85rem;
-      background: #FFFFFF;
+      background: var(--bg-surface);
       color: var(--ink);
     }
 
     input[type="text"]:focus, textarea:focus {
       outline: none;
-      border-color: var(--ink);
+      border-color: var(--amber);
     }
 
     textarea {
@@ -520,7 +604,7 @@
       align-items: center;
       gap: 10px;
       padding-top: 12px;
-      border-top: 1.5px solid #F1F5F9;
+      border-top: var(--border-soft);
       flex-wrap: wrap;
     }
 
@@ -534,7 +618,7 @@
       appearance: none;
       border: var(--border);
       border-radius: 10px;
-      background: #FFFFFF;
+      background: var(--bg-surface);
       color: var(--ink);
       font-family: var(--font-sans);
       font-weight: 800;
@@ -551,7 +635,7 @@
 
     .btn:hover:not(:disabled) {
       transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--ink);
+      box-shadow: 3px 3px 0px var(--shadow-sm);
     }
 
     .btn:disabled {
@@ -560,17 +644,17 @@
       box-shadow: none;
     }
 
-    .btn-primary { background: var(--amber); }
-    .btn-success { background: #4ADE80; }
-    .btn-sky { background: #7DD3FC; }
-    .btn-ghost { border-color: #CBD5E1; box-shadow: none; }
+    .btn-primary { background: var(--amber); color: #0F172A; }
+    .btn-success { background: var(--btn-success); color: #052E16; }
+    .btn-sky { background: var(--btn-sky); color: #082F49; }
+    .btn-ghost { border-color: var(--border-ctrl); box-shadow: none; }
 
     .toast {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background: var(--ink);
-      color: #FFFFFF;
+      background: var(--toast-bg);
+      color: var(--toast-fg);
       padding: 8px 14px;
       border-radius: 9px;
       font-size: 0.82rem;
@@ -588,7 +672,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: var(--backdrop);
       display: none;
       place-items: center;
       padding: 16px;
@@ -596,8 +680,9 @@
     }
     .modal-backdrop.open { display: grid; }
     .modal-card {
-      background: #FFFFFF;
-      border: 2.5px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      border: var(--border-frame);
       border-radius: 16px;
       box-shadow: var(--shadow);
       max-width: 520px;
@@ -630,6 +715,9 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btnTheme" aria-pressed="true" aria-label="Ganti Tema">
+          <span id="themeIcon">🌙</span> <span class="lbl" id="themeLabel">Gelap</span>
+        </button>
         <button type="button" class="icon-btn" id="btnInfo" aria-label="Info Kurikulum">📘 <span class="lbl">Info</span></button>
         <button type="button" class="icon-btn" id="btnMute" aria-pressed="true">
           <span id="muteIcon">🔇</span> <span class="lbl" id="muteLabel">Hening</span>
@@ -645,30 +733,30 @@
         <svg id="sceneSvg" viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Balai Warga RW 04">
           <defs>
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7DD3FC" />
-              <stop offset="100%" stop-color="#FEF3C7" />
+              <stop offset="0%" stop-color="var(--sky-top)" />
+              <stop offset="100%" stop-color="var(--sky-bot)" />
             </linearGradient>
           </defs>
           <rect width="960" height="220" fill="url(#skyGrad)" />
-          <circle cx="860" cy="44" r="24" fill="#FDE047" stroke="#1E293B" stroke-width="2.5" />
-          <g fill="#FFFFFF" stroke="#1E293B" stroke-width="2">
+          <circle cx="860" cy="44" r="24" fill="var(--sun-fill)" stroke="#1E293B" stroke-width="2.5" />
+          <g fill="var(--cloud-fill)" stroke="#1E293B" stroke-width="2">
             <path d="M90 56 Q106 36 130 44 Q150 30 170 46 Q188 46 188 62 Q188 72 172 72 L98 72 Q84 72 90 56 Z" />
             <path d="M510 42 Q525 26 546 34 Q564 20 584 36 Q600 36 600 50 Q600 60 584 60 L516 60 Q502 60 510 42 Z" />
           </g>
-          <path d="M0 175 Q180 120 380 165 T760 155 T960 170 L960 220 L0 220 Z" fill="#86EFAC" stroke="#1E293B" stroke-width="2" />
-          <rect x="0" y="172" width="960" height="48" fill="#FDE68A" stroke="#1E293B" stroke-width="2" />
-          <rect x="0" y="194" width="960" height="26" fill="#CBD5E1" stroke="#1E293B" stroke-width="2" />
-          <line x1="20" y1="207" x2="940" y2="207" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="22 18" />
+          <path d="M0 175 Q180 120 380 165 T760 155 T960 170 L960 220 L0 220 Z" fill="var(--hill-fill)" stroke="#1E293B" stroke-width="2" />
+          <rect x="0" y="172" width="960" height="48" fill="var(--ground-fill)" stroke="#1E293B" stroke-width="2" />
+          <rect x="0" y="194" width="960" height="26" fill="var(--road-fill)" stroke="#1E293B" stroke-width="2" />
+          <line x1="20" y1="207" x2="940" y2="207" stroke="#94A3B8" stroke-width="3" stroke-dasharray="22 18" />
 
           <!-- Balai Warga -->
           <g stroke="#1E293B" stroke-width="2.5">
-            <rect x="130" y="102" width="190" height="72" fill="#FFFBEB" />
-            <polygon points="116,104 225,44 334,104" fill="#EA580C" />
+            <rect x="130" y="102" width="190" height="72" fill="var(--wall-fill)" />
+            <polygon points="116,104 225,44 334,104" fill="var(--roof-fill)" />
             <rect x="204" y="130" width="42" height="44" fill="#F59E0B" />
-            <rect x="148" y="122" width="34" height="26" fill="#BAE6FD" />
-            <rect x="268" y="122" width="34" height="26" fill="#BAE6FD" />
-            <rect x="171" y="79" width="108" height="19" rx="4" fill="#FFFFFF" />
-            <text x="225" y="92" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B" stroke="none">BALAI WARGA RW 04</text>
+            <rect x="148" y="122" width="34" height="26" fill="var(--win-fill)" />
+            <rect x="268" y="122" width="34" height="26" fill="var(--win-fill)" />
+            <rect x="171" y="79" width="108" height="19" rx="4" fill="var(--bg-card)" />
+            <text x="225" y="92" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--ink)" stroke="none">BALAI WARGA RW 04</text>
           </g>
 
           <!-- Pak Hendra -->
@@ -685,7 +773,7 @@
 
           <!-- Stall + Bu Tini -->
           <g id="sceneStalls" stroke="#1E293B" stroke-width="2.5">
-            <rect x="490" y="126" width="90" height="48" fill="#FFFFFF" />
+            <rect x="490" y="126" width="90" height="48" fill="var(--bg-card)" />
             <polygon points="484,126 535,104 586,126" fill="#EF4444" />
             <rect x="502" y="142" width="66" height="12" fill="#FDE047" />
           </g>
@@ -886,12 +974,6 @@
         }
       ];
 
-      const REF_OPTIONS = [
-        { id: "warga", label: "Hak & Akses Warga" },
-        { id: "pkl", label: "Ekonomi PKL" },
-        { id: "aturan", label: "Aturan RW (3m / 21.30)" }
-      ];
-
       const POLICIES = [
         {
           id: "A",
@@ -951,9 +1033,9 @@
         activeChar: "warga",
         verified: [],
         quizFeedback: {},
-        refs: [],
         policyId: null,
         muted: true,
+        theme: "dark",
         reflection: { impacts: [], values: [], name: "", kelas: "", note: "" }
       };
 
@@ -986,7 +1068,6 @@
         dialogueArea: document.getElementById("dialogueArea"),
         stage1Hint: document.getElementById("stage1Hint"),
         btnToStage2: document.getElementById("btnToStage2"),
-        refChips: document.getElementById("refChips"),
         reactionLine: document.getElementById("reactionLine"),
         optionsGrid: document.getElementById("optionsGrid"),
         btnBackTo1: document.getElementById("btnBackTo1"),
@@ -999,6 +1080,9 @@
         refNote: document.getElementById("refNote"),
         btnCopySummary: document.getElementById("btnCopySummary"),
         btnDownloadSummary: document.getElementById("btnDownloadSummary"),
+        btnTheme: document.getElementById("btnTheme"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeLabel: document.getElementById("themeLabel"),
         btnReset: document.getElementById("btnReset"),
         btnMute: document.getElementById("btnMute"),
         muteIcon: document.getElementById("muteIcon"),
@@ -1026,6 +1110,14 @@
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        el.themeIcon.textContent = isDark ? "🌙" : "☀️";
+        el.themeLabel.textContent = isDark ? "Gelap" : "Terang";
+        el.btnTheme.setAttribute("aria-pressed", String(isDark));
       }
 
       function showToast(msg) {
@@ -1259,6 +1351,7 @@
       }
 
       function updateView() {
+        applyTheme();
         el.stage1.style.display = state.stage === 1 ? "block" : "none";
         el.stage2.style.display = state.stage === 2 ? "block" : "none";
         el.stage3.style.display = state.stage === 3 ? "block" : "none";
@@ -1309,6 +1402,13 @@
         node.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectChar(); }
         });
+      });
+
+      el.btnTheme.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveState();
+        applyTheme();
+        playChime(state.theme === "dark" ? 440 : 660, 0.06);
       });
 
       el.btnToStage2.addEventListener("click", () => {
@@ -1364,7 +1464,8 @@
       });
 
       el.btnReset.addEventListener("click", () => {
-        state = structuredClone(DEFAULT_STATE);
+        const keepTheme = state.theme;
+        state = { ...structuredClone(DEFAULT_STATE), theme: keepTheme };
         saveState();
         updateView();
         showToast("Level 1 direset (50 / 50 / 50).");
