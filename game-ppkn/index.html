@@ -21,13 +21,13 @@
       <div class="topbar-actions">
         <select id="levelSelect" class="level-select" aria-label="Pilih Level"></select>
         <button type="button" class="icon-btn" id="btnTheme" aria-pressed="true" aria-label="Ganti Tema">
-          <span id="themeIcon">🌙</span> <span class="lbl" id="themeLabel">Gelap</span>
+          <span id="themeIcon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.5Z"/></svg></span> <span class="lbl" id="themeLabel">Gelap</span>
         </button>
-        <button type="button" class="icon-btn" id="btnInfo" aria-label="Info Kurikulum">📘 <span class="lbl">Info</span></button>
+        <button type="button" class="icon-btn" id="btnInfo" aria-label="Info Kurikulum"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.500-5-2-9-1.500v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14c-4-.5-7 0-9 1.500Zm0 0v14"/></svg> <span class="lbl">Info</span></button>
         <button type="button" class="icon-btn" id="btnMute" aria-pressed="true">
-          <span id="muteIcon">🔇</span> <span class="lbl" id="muteLabel">Hening</span>
+          <span id="muteIcon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4.500 5 5m0-5-5 5"/></svg></span> <span class="lbl" id="muteLabel">Hening</span>
         </button>
-        <button type="button" class="icon-btn" id="btnReset" aria-label="Ulangi Level">↺ <span class="lbl">Ulangi</span></button>
+        <button type="button" class="icon-btn" id="btnReset" aria-label="Ulangi Level"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5"/></svg> <span class="lbl">Ulangi</span></button>
       </div>
     </header>
 
@@ -74,7 +74,7 @@
 
       <div class="meters-strip">
         <div class="meter-item meter-trust" id="meterTrust" role="meter" aria-label="Warga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <div class="meter-head"><span class="meter-icon" aria-hidden="true">🤝</span><span class="meter-name">Warga</span></div>
+          <div class="meter-head"><span class="meter-icon" aria-hidden="true"><svg class="ic ic-meter" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.800 3.500 5.500"/></svg></span><span class="meter-name">Warga</span></div>
           <div class="meter-score"><span class="meter-val" id="valTrust">50</span><span class="meter-delta" id="deltaTrust"></span></div>
           <div class="meter-track" style="--target:70%">
             <div class="meter-fill" id="fillTrust"></div>
@@ -84,7 +84,7 @@
           <div class="meter-status" id="statusTrust">Cukup</div>
         </div>
         <div class="meter-item meter-rule" id="meterRule" role="meter" aria-label="Aturan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <div class="meter-head"><span class="meter-icon" aria-hidden="true">⚖️</span><span class="meter-name">Aturan</span></div>
+          <div class="meter-head"><span class="meter-icon" aria-hidden="true"><svg class="ic ic-meter" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7c1 2.500 5 2.500 6 0L5 7Zm14 0-3 7c1 2.500 5 2.500 6 0l-3-7Z"/></svg></span><span class="meter-name">Aturan</span></div>
           <div class="meter-score"><span class="meter-val" id="valRule">50</span><span class="meter-delta" id="deltaRule"></span></div>
           <div class="meter-track" style="--target:70%">
             <div class="meter-fill" id="fillRule"></div>
@@ -94,7 +94,7 @@
           <div class="meter-status" id="statusRule">Cukup</div>
         </div>
         <div class="meter-item meter-econ" id="meterEcon" role="meter" aria-label="Ekonomi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <div class="meter-head"><span class="meter-icon" aria-hidden="true">🛒</span><span class="meter-name">Ekonomi</span></div>
+          <div class="meter-head"><span class="meter-icon" aria-hidden="true"><svg class="ic ic-meter" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.500l2.500 11h10l2.500-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="17" cy="19.500" r="1.300"/></svg></span><span class="meter-name">Ekonomi</span></div>
           <div class="meter-score"><span class="meter-val" id="valEcon">50</span><span class="meter-delta" id="deltaEcon"></span></div>
           <div class="meter-track" style="--target:50%">
             <div class="meter-fill" id="fillEcon"></div>

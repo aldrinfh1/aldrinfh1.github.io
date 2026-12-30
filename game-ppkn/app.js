@@ -122,7 +122,7 @@
   function applyTheme() {
     const isDark = state.theme === "dark";
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    el.themeIcon.textContent = isDark ? "🌙" : "☀️";
+    el.themeIcon.innerHTML = isDark ? "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.5Z\"/></svg>" : "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5\"/></svg>";
     el.themeLabel.textContent = isDark ? "Gelap" : "Terang";
     el.btnTheme.setAttribute("aria-pressed", String(isDark));
   }
@@ -181,6 +181,17 @@
     card.setAttribute("aria-valuetext", `${score}, ${level}${delta ? `, akan menjadi ${next}` : ""}`);
   }
 
+  // Tokoh melambaikan tangan saat dipilih, dan panggung bergeser agar ia terlihat
+  function greet(id) {
+    window.SceneRenderer.wave(id);
+    updateSceneAndMeters();
+    const node = el.sceneCharactersLayer.querySelector(`.hotspot[data-char="${id}"]`);
+    if (!node) return;
+    const wrap = document.getElementById("sceneWrap");
+    const n = node.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    wrap.scrollBy({ left: n.left + n.width / 2 - w.left - w.width / 2, behavior: "smooth" });
+  }
+
   function bindHotspots() {
     el.sceneCharactersLayer.querySelectorAll(".hotspot[data-char]").forEach((node) => {
       const selectChar = () => {
@@ -189,7 +200,7 @@
         playKentongan(420, 0.07);
         saveState();
         renderStage1();
-        updateSceneAndMeters();
+        greet(state.activeChar);
       };
       node.addEventListener("click", selectChar);
       node.addEventListener("keydown", (e) => {
@@ -295,13 +306,13 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "char-pill" + (isActive ? " active" : "") + (isDone ? " verified" : "");
-      btn.textContent = `${c.avatar} ${c.shortName}${isDone ? " ✓" : ""}`;
+      btn.textContent = `${c.shortName}${isDone ? " ✓" : ""}`;
       btn.addEventListener("click", () => {
         state.activeChar = c.id;
         playKentongan(420, 0.06);
         saveState();
         renderStage1();
-        updateSceneAndMeters();
+        greet(c.id);
       });
       el.charPills.appendChild(btn);
     });
@@ -318,7 +329,7 @@
             onerror="this.style.display='none'" />
         </div>
         <div style="min-width:0;">
-          <span class="speaker-tag">${ch.avatar} ${ch.shortName} • ${ch.role}</span>
+          <span class="speaker-tag">${ch.shortName} • ${ch.role}</span>
           <p class="speaker-quote" style="margin:0;">${ch.quote}</p>
         </div>
       </div>
@@ -452,15 +463,15 @@
     el.campaignEndingBox.innerHTML = `
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
         <div style="background:var(--bg-surface); border:var(--border-ctrl); border-radius:10px; padding:10px;">
-          <div style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;">🤝 Warga</div>
+          <div style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;"><svg class="ic ic-inline" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.800 3.500 5.500"/></svg> Warga</div>
           <div style="font-size:1.35rem; font-weight:900; color:var(--sky);">${scores.trust}</div>
         </div>
         <div style="background:var(--bg-surface); border:var(--border-ctrl); border-radius:10px; padding:10px;">
-          <div style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;">⚖️ Aturan</div>
+          <div style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;"><svg class="ic ic-inline" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7c1 2.500 5 2.500 6 0L5 7Zm14 0-3 7c1 2.500 5 2.500 6 0l-3-7Z"/></svg> Aturan</div>
           <div style="font-size:1.35rem; font-weight:900; color:var(--amber);">${scores.rule}</div>
         </div>
         <div style="background:var(--bg-surface); border:var(--border-ctrl); border-radius:10px; padding:10px;">
-          <div style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;">🛒 Ekonomi</div>
+          <div style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;"><svg class="ic ic-inline" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.500l2.500 11h10l2.500-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="17" cy="19.500" r="1.300"/></svg> Ekonomi</div>
           <div style="font-size:1.35rem; font-weight:900; color:var(--green);">${scores.econ}</div>
         </div>
       </div>
@@ -496,7 +507,7 @@
     el.stage2.style.display = state.stage === 2 ? "block" : "none";
     el.stage3.style.display = state.stage === 3 ? "block" : "none";
 
-    el.muteIcon.textContent = state.muted ? "🔇" : "🔊";
+    el.muteIcon.innerHTML = state.muted ? "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5 6 9H3v6h3l5 4V5Zm5 4.500 5 5m0-5-5 5\"/></svg>" : "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5 6 9H3v6h3l5 4V5Zm4.500 4a4 4 0 0 1 0 6M18.500 6a8.500 8.500 0 0 1 0 12\"/></svg>";
     el.muteLabel.textContent = state.muted ? "Hening" : "Aktif";
     el.btnMute.setAttribute("aria-pressed", String(state.muted));
 

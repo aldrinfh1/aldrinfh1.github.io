@@ -64,6 +64,21 @@ window.SceneRenderer = (function () {
     return `assets/chars/${ch.hat || "none"}_body.png`;
   }
 
+  let pendingWave = null;
+  function wave(id) { pendingWave = id; }
+
+  // Lengan dipisah dari sprite (klip), lalu diangkat dan digoyangkan dari bahu
+  function wavingFigure(ch, x, href) {
+    const W = ch.hat === "hijab" ? 112 : 109;
+    const arm = `81,101 ${W},101 ${W},224 75,224 75,170 81,166`;
+    return `<svg x="${x - W * 0.21}" y="60" width="${W * 0.42}" height="126" viewBox="0 0 ${W} 300" overflow="visible">
+      <clipPath id="clipArm"><polygon points="${arm}" /></clipPath>
+      <clipPath id="clipBody"><path clip-rule="evenodd" d="M0 0H${W}V300H0Z M${arm.replace(/ /g, " L")}Z" /></clipPath>
+      <image href="${href}" width="${W}" height="300" clip-path="url(#clipBody)" />
+      <g class="wave-arm"><image href="${href}" width="${W}" height="300" clip-path="url(#clipArm)" /></g>
+    </svg>`;
+  }
+
   function drawEntitySVG(ch, x, isDone, isActive) {
     const badgeFill = isDone ? "#4ADE80" : "#F59E0B";
     const badgeTxt = isDone ? "✓" : "!";
@@ -73,7 +88,8 @@ window.SceneRenderer = (function () {
 
     const isPerson = ch.kind !== "document" && ch.kind !== "object";
     const spriteHref = getSpritePath(ch);
-    const figure = isPerson
+    const waving = isPerson && pendingWave === ch.id;
+    const figure = waving ? wavingFigure(ch, x, spriteHref) : isPerson
       ? `<image href="${spriteHref}" x="${x - 42}" y="60" width="84" height="126" preserveAspectRatio="xMidYMax meet" />`
       : `<image href="${spriteHref}" x="${x - 28}" y="130" width="56" height="56" preserveAspectRatio="xMidYMid meet" />`;
     const badgeY = isPerson ? 72 : 132;
@@ -117,6 +133,7 @@ window.SceneRenderer = (function () {
       const isActive = activeId === ch.id;
       return drawEntitySVG(ch, x, isDone, isActive);
     }).join("");
+    pendingWave = null;
   }
 
   function renderOutcome(layerEl, policy) {
@@ -133,5 +150,5 @@ window.SceneRenderer = (function () {
     `;
   }
 
-  return { renderBackdrop, renderCharacters, renderOutcome, getAssetPath, getSpritePath };
+  return { wave, renderBackdrop, renderCharacters, renderOutcome, getAssetPath, getSpritePath };
 })();

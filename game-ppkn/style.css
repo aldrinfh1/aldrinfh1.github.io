@@ -463,3 +463,28 @@ input[type="text"], textarea { border: 2px solid #1C9FD7; border-image: none; bo
 #stage1:not([style*="none"]), #stage2:not([style*="none"]) { display: flex !important; flex-direction: column; }
 #dialogueArea { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
 #stage2 .action-bar { margin-top: auto; }
+
+/* Ponsel: tombol entitas membungkus mengikuti lebar layar, tidak terpotong */
+@media (max-width: 680px) {
+  .pill-switcher { flex-wrap: wrap; overflow: visible; gap: 8px 6px; padding: 0 0 4px; margin-bottom: 8px; }
+  .char-pill { flex: 1 1 calc(50% - 6px); min-width: 0; justify-content: center; text-align: center; line-height: 1.2; }
+  .scene-svg-wrap { --scene-h: clamp(130px, calc(100vh - 565px), 240px); }
+  @supports (height: 100dvh) { .scene-svg-wrap { --scene-h: clamp(130px, calc(100dvh - 565px), 240px); } }
+}
+
+/* Ikon tombol pengaturan */
+.ic { width: 20px; height: 20px; display: block; }
+.topbar-actions .icon-btn { justify-content: center; gap: 7px; min-width: 44px; min-height: 40px; }
+#themeIcon, #muteIcon { display: flex; }
+.meter-icon { display: flex; color: var(--accent-dark); }
+.ic-meter { width: 1.15em; height: 1.15em; }
+.ic-inline { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; }
+
+/* Lambaian tangan (dada-dada) untuk tokoh manusia */
+.wave-arm { transform-box: view-box; transform-origin: 86px 108px; animation: dada 1.8s ease-in-out both; }
+@keyframes dada {
+  0%, 100% { transform: rotate(0deg); }
+  18%, 46%, 74% { transform: rotate(-125deg); }
+  32%, 60% { transform: rotate(-162deg); }
+}
+@media (prefers-reduced-motion: reduce) { .wave-arm { animation: none; } }
