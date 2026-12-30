@@ -50,10 +50,18 @@ window.SceneRenderer = (function () {
 
   function getAssetPath(ch) {
     if (ch.asset) return ch.asset;
-    if (ch.kind === "document") return "assets/items/document.png";
-    if (ch.kind === "object") return "assets/items/object.png";
+    if (ch.kind === "document" || ch.kind === "object") {
+      const slug = String(ch.shortName).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      return `assets/items/${slug}.png`;
+    }
     const hat = ch.hat || "none";
     return `assets/chars/${hat}.png`;
+  }
+
+  function getSpritePath(ch) {
+    if (ch.sprite) return ch.sprite;
+    if (ch.kind === "document" || ch.kind === "object") return getAssetPath(ch);
+    return `assets/chars/${ch.hat || "none"}_body.png`;
   }
 
   function drawEntitySVG(ch, x, isDone, isActive) {
@@ -63,14 +71,22 @@ window.SceneRenderer = (function () {
     const activeCls = isActive ? "active-entity" : "";
     const assetHref = getAssetPath(ch);
 
+    const isPerson = ch.kind !== "document" && ch.kind !== "object";
+    const spriteHref = getSpritePath(ch);
+    const figure = isPerson
+      ? `<image href="${spriteHref}" x="${x - 42}" y="60" width="84" height="126" preserveAspectRatio="xMidYMax meet" />`
+      : `<image href="${spriteHref}" x="${x - 28}" y="130" width="56" height="56" preserveAspectRatio="xMidYMid meet" />`;
+    const badgeY = isPerson ? 72 : 132;
+
     return `
       <g class="hotspot ${activeCls}" data-char="${ch.id}" tabindex="0" role="button" aria-label="${ch.shortName}">
-        <rect x="${x - 34}" y="114" width="68" height="68" rx="12" fill="var(--bg-card)" stroke="#1E293B" stroke-width="2.5" />
-        <image href="${assetHref}" x="${x - 30}" y="118" width="60" height="60" preserveAspectRatio="xMidYMid slice" />
-        <text x="${x}" y="194" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--ink)" stroke="none">${ch.shortName}</text>
+        <rect x="${x - 40}" y="58" width="80" height="150" fill="transparent" />
+        <ellipse cx="${x}" cy="187" rx="26" ry="5" fill="#1E293B" opacity="0.22" />
+        ${figure}
+        <text x="${x + (x > 600 ? -1 : 1) * (isPerson ? 24 : 30)}" y="${isPerson ? 130 : 162}" text-anchor="${x > 600 ? "end" : "start"}" font-size="10" font-weight="800" fill="#1E293B" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${ch.shortName}</text>
         <g class="${bobCls}" id="badge-${ch.id}">
-          <circle cx="${x + 24}" cy="118" r="10" fill="${badgeFill}" stroke="#1E293B" stroke-width="2" />
-          <text x="${x + 24}" y="122" text-anchor="middle" font-size="11" font-weight="900" fill="#1E293B">${badgeTxt}</text>
+          <circle cx="${x + 30}" cy="${badgeY}" r="10" fill="${badgeFill}" stroke="#1E293B" stroke-width="2" />
+          <text x="${x + 30}" y="${badgeY + 4}" text-anchor="middle" font-size="11" font-weight="900" fill="#1E293B">${badgeTxt}</text>
         </g>
       </g>
     `;
@@ -117,5 +133,5 @@ window.SceneRenderer = (function () {
     `;
   }
 
-  return { renderBackdrop, renderCharacters, renderOutcome, getAssetPath };
+  return { renderBackdrop, renderCharacters, renderOutcome, getAssetPath, getSpritePath };
 })();

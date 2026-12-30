@@ -158,10 +158,27 @@
 
   function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
 
-  function setDelta(node, val) {
-    if (!val) { node.className = "meter-delta"; node.textContent = ""; return; }
-    node.className = "meter-delta " + (val > 0 ? "pos" : "neg");
-    node.textContent = (val > 0 ? "+" : "") + val;
+  // key: "Trust" | "Rule" | "Econ"; delta = 0 berarti tidak ada pratinjau
+  function setMeter(key, score, delta) {
+    const card = document.getElementById("meter" + key);
+    const chip = el["delta" + key];
+    const preview = document.getElementById("preview" + key);
+    const status = document.getElementById("status" + key);
+    const next = clamp(score + delta, 0, 100);
+    const level = score < 45 ? "Rawan" : score >= 70 ? "Kuat" : "Cukup";
+
+    el["val" + key].textContent = score;
+    el["fill" + key].style.width = score + "%";
+    preview.style.left = Math.min(score, next) + "%";
+    preview.style.width = Math.abs(next - score) + "%";
+    preview.className = "meter-preview" + (delta > 0 ? " pos" : delta < 0 ? " neg" : "");
+    chip.className = "meter-delta" + (delta > 0 ? " pos" : delta < 0 ? " neg" : "");
+    chip.textContent = delta ? (delta > 0 ? "+" : "") + delta : "";
+    status.textContent = delta ? `Jadi ${next}` : level;
+    card.classList.toggle("is-low", score < 45);
+    card.classList.toggle("is-high", score >= 70);
+    card.setAttribute("aria-valuenow", score);
+    card.setAttribute("aria-valuetext", `${score}, ${level}${delta ? `, akan menjadi ${next}` : ""}`);
   }
 
   function bindHotspots() {
@@ -243,17 +260,10 @@
       bindHotspots();
     }
 
-    el.valTrust.textContent = liveScores.trust;
-    el.valRule.textContent = liveScores.rule;
-    el.valEcon.textContent = liveScores.econ;
-    el.fillTrust.style.width = liveScores.trust + "%";
-    el.fillRule.style.width = liveScores.rule + "%";
-    el.fillEcon.style.width = liveScores.econ + "%";
-
     const showDelta = state.stage === 2 && policy && !state.confirmedInLevel;
-    setDelta(el.deltaTrust, showDelta ? policy.deltas.trust : 0);
-    setDelta(el.deltaRule, showDelta ? policy.deltas.rule : 0);
-    setDelta(el.deltaEcon, showDelta ? policy.deltas.econ : 0);
+    setMeter("Trust", liveScores.trust, showDelta ? policy.deltas.trust || 0 : 0);
+    setMeter("Rule", liveScores.rule, showDelta ? policy.deltas.rule || 0 : 0);
+    setMeter("Econ", liveScores.econ, showDelta ? policy.deltas.econ || 0 : 0);
 
     const isFinal = lvl.id === LEVELS.length;
     const stageNames = isFinal
@@ -301,13 +311,17 @@
     const fb = state.quizFeedback[ch.id];
 
     el.dialogueArea.innerHTML = `
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-        <img src="${window.SceneRenderer ? window.SceneRenderer.getAssetPath(ch) : ''}" alt="${ch.shortName}"
-          style="width:42px; height:42px; border-radius:10px; border:var(--border-ctrl); object-fit:cover; flex-shrink:0;"
-          onerror="this.style.display='none'" />
-        <span class="speaker-tag" style="margin:0;">${ch.avatar} ${ch.shortName} • ${ch.role}</span>
+      <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:14px;">
+        <div style="position:relative; align-self:stretch; flex:0 0 clamp(64px, 18%, 104px); min-height:96px;">
+          <img src="${window.SceneRenderer ? window.SceneRenderer.getSpritePath(ch) : ''}" alt="${ch.shortName}"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center;"
+            onerror="this.style.display='none'" />
+        </div>
+        <div style="min-width:0;">
+          <span class="speaker-tag">${ch.avatar} ${ch.shortName} • ${ch.role}</span>
+          <p class="speaker-quote" style="margin:0;">${ch.quote}</p>
+        </div>
       </div>
-      <p class="speaker-quote">${ch.quote}</p>
       <span class="quiz-prompt">${ch.question}</span>
       <div class="quiz-chips">
         ${ch.choices.map((opt, idx) => {

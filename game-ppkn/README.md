@@ -4,7 +4,7 @@
 * **Folder `assets/` Siap Pakai (Jalur Cepat):**
   * `assets/bg/*.png` — 6 latar cepat (Balai Joglo, Irigasi, Sekolah, Ruang Digital, Alun-Alun, TPS 3R).
   * `assets/chars/*.png` — 5 potret karakter (disusun dari Kenney Modular Characters; peci, hijab, topi, dan helm digambar sendiri) (`peci`, `hijab`, `cap`, `helmet`, `none`) yang juga muncul di kotak dialog Tahap 1.
-  * `assets/items/*.png` — Ikon bukti dokumen dan bukti fisik.
+  * `assets/items/*.png` — 17 ikon dokumen dan benda, digambar sendiri bergaya Kenney UI Pack
 * **Mudah Diganti Aset Nyata:** Tinggal timpa berkas di folder `assets/` dengan PNG/SVG/WebP hasil unduhan (Kenney, Itch.io, OpenGameArt, atau ilustrasi kustom) memakai nama yang sama, atau tambahkan properti `asset` per karakter di `levels.js`.
 * **Mode Kampanye 1–10 Tetap Aktif:** Tiga nilai (`Warga`, `Aturan`, `Ekonomi`) terakumulasi dari Level 1 hingga Level 10, dengan **Laporan Akhir & Refleksi** di Level 10.
 

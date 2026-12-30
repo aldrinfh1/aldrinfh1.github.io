@@ -6,6 +6,7 @@
   <title>Pancasila: The Consequence — v7 (Kampanye 10 Level)</title>
   <meta name="description" content="Simulasi musyawarah & dilema publik Desa Sumberjati (Ponorogo) — Pendidikan Pancasila Kelas XII (v4)." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230284C7' stroke='%231E293B' stroke-width='5'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='30' fill='%23FFFFFF'>P1</text></svg>" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -72,41 +73,42 @@
       </div>
 
       <div class="meters-strip">
-        <div class="meter-item">
-          <div class="meter-head">
-            <span>🤝 Warga</span>
-            <span class="meter-val-wrap">
-              <span class="meter-delta" id="deltaTrust"></span>
-              <span id="valTrust">50</span>
-            </span>
+        <div class="meter-item meter-trust" id="meterTrust" role="meter" aria-label="Warga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="meter-head"><span class="meter-icon" aria-hidden="true">🤝</span><span class="meter-name">Warga</span></div>
+          <div class="meter-score"><span class="meter-val" id="valTrust">50</span><span class="meter-delta" id="deltaTrust"></span></div>
+          <div class="meter-track" style="--target:70%">
+            <div class="meter-fill" id="fillTrust"></div>
+            <div class="meter-preview" id="previewTrust"></div>
+            <div class="meter-target" title="Target ending terbaik: 70"></div>
           </div>
-          <div class="meter-track"><div class="meter-fill fill-trust" id="fillTrust"></div></div>
+          <div class="meter-status" id="statusTrust">Cukup</div>
         </div>
-        <div class="meter-item">
-          <div class="meter-head">
-            <span>⚖️ Aturan</span>
-            <span class="meter-val-wrap">
-              <span class="meter-delta" id="deltaRule"></span>
-              <span id="valRule">50</span>
-            </span>
+        <div class="meter-item meter-rule" id="meterRule" role="meter" aria-label="Aturan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="meter-head"><span class="meter-icon" aria-hidden="true">⚖️</span><span class="meter-name">Aturan</span></div>
+          <div class="meter-score"><span class="meter-val" id="valRule">50</span><span class="meter-delta" id="deltaRule"></span></div>
+          <div class="meter-track" style="--target:70%">
+            <div class="meter-fill" id="fillRule"></div>
+            <div class="meter-preview" id="previewRule"></div>
+            <div class="meter-target" title="Target ending terbaik: 70"></div>
           </div>
-          <div class="meter-track"><div class="meter-fill fill-rule" id="fillRule"></div></div>
+          <div class="meter-status" id="statusRule">Cukup</div>
         </div>
-        <div class="meter-item">
-          <div class="meter-head">
-            <span>🛒 Ekonomi</span>
-            <span class="meter-val-wrap">
-              <span class="meter-delta" id="deltaEcon"></span>
-              <span id="valEcon">50</span>
-            </span>
+        <div class="meter-item meter-econ" id="meterEcon" role="meter" aria-label="Ekonomi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="meter-head"><span class="meter-icon" aria-hidden="true">🛒</span><span class="meter-name">Ekonomi</span></div>
+          <div class="meter-score"><span class="meter-val" id="valEcon">50</span><span class="meter-delta" id="deltaEcon"></span></div>
+          <div class="meter-track" style="--target:50%">
+            <div class="meter-fill" id="fillEcon"></div>
+            <div class="meter-preview" id="previewEcon"></div>
+            <div class="meter-target" title="Target ending terbaik: 50"></div>
           </div>
-          <div class="meter-track"><div class="meter-fill fill-econ" id="fillEcon"></div></div>
+          <div class="meter-status" id="statusEcon">Cukup</div>
         </div>
+        <p class="meter-legend"><span class="legend-mark" aria-hidden="true"></span>Garis target untuk ending terbaik</p>
       </div>
 
       <section id="stage1" class="stage-body">
-        <div class="pill-switcher" id="charPills"></div>
         <div class="dialogue-area" id="dialogueArea"></div>
+        <div class="pill-switcher" id="charPills"></div>
         <div class="action-bar">
           <span class="status-note" id="stage1Hint">Bukti terverifikasi: 0 / 0</span>
           <button type="button" class="btn btn-primary" id="btnToStage2" disabled>Masuk Musyawarah →</button>
@@ -162,5 +164,14 @@
   <script src="scene-renderer.js"></script>
   <script src="levels.js"></script>
   <script src="app.js"></script>
+<script>
+(function () {
+  var mq = window.matchMedia("(max-width: 680px)");
+  var svg = document.getElementById("sceneSvg");
+  function fit() { svg.setAttribute("preserveAspectRatio", mq.matches ? "xMidYMid meet" : "xMidYMid slice"); }
+  if (mq.addEventListener) mq.addEventListener("change", fit);
+  fit();
+})();
+</script>
 </body>
 </html>
